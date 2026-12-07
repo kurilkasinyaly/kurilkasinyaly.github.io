@@ -6705,55 +6705,68 @@ var PERK_CHARACTERS = [
 ];
 
 var PERKS = [
-    { id: 'chain', char: 'gom', name: 'РАЗОРВАННАЯ ЦЕПЬ',
+    { id: 'chain', img: 'cards/перк-разорванная цепь.webp', char: 'gom', name: 'РАЗОРВАННАЯ ЦЕПЬ',
       desc: 'Убирает эффект негативной карты «КРОВНЫЕ УЗЫ» (для владельца), а также убирает вариатор «СИЛЬНЕЕ ВМЕСТЕ». Одновременно можно отменить действие только одного усложнителя: карты или вариатора.' },
-    { id: 'eco', char: 'gom', name: 'ЭКО-ЩИТ',
+    { id: 'eco', img: 'cards/перк-эко-щит.webp', char: 'gom', name: 'ЭКО-ЩИТ',
       desc: 'Убирает вариаторы «ЕГЕРЬ» и «БОЛЬШЕ ПРИТВОРЩИКОВ» из списка выпавших вариаторов.' },
-    { id: 'leader', char: 'gom', name: 'ПРИРОЖДЕННЫЙ ЛИДЕР', alt: ['ПРИРОЖДЁННЫЙ ЛИДЕР'],
+    { id: 'leader', img: 'cards/перк-прирожденный лидер.webp', char: 'gom', name: 'ПРИРОЖДЕННЫЙ ЛИДЕР', alt: ['ПРИРОЖДЁННЫЙ ЛИДЕР'],
       desc: 'Позволяет всей команде пропустить выбор карт судьбы, чтобы избежать их эффекта.' },
-    { id: 'kulibin', char: 'lili', name: 'КУЛИБИН',
+    { id: 'kulibin', img: 'cards/перк-кулибин.webp', char: 'lili', name: 'КУЛИБИН',
       desc: 'Позволяет владельцу сменить своё снаряжение на другое.' },
-    { id: 'tape', char: 'lili', name: 'СИНЯЯ ИЗОЛЕНТА',
+    { id: 'tape', img: 'cards/перк-синяя изолента.webp', char: 'lili', name: 'СИНЯЯ ИЗОЛЕНТА',
       desc: 'Убирает вариатор «БЕЗ ТЕХНИЧЕСКИХ ПРЕДМЕТОВ» из списка выпавших вариаторов.' },
-    { id: 'static', char: 'lili', name: 'СТАТИЧЕСКИЙ ЗАРЯД',
+    { id: 'static', img: 'cards/перк-статический заряд.webp', char: 'lili', name: 'СТАТИЧЕСКИЙ ЗАРЯД',
       desc: 'Убирает вариаторы «БЕЗ СНАРЯЖЕНИЯ» и «УВЕЛИЧЕННАЯ ПЕРЕЗАРЯДКА СНАРЯЖЕНИЯ» из списка выпавших вариаторов.' },
-    { id: 'defib', char: 'despektr', name: 'ДЕФИБРИЛЛЯТОР',
+    { id: 'defib', img: 'cards/перк-дефибриллятор.webp', char: 'despektr', name: 'ДЕФИБРИЛЛЯТОР',
       desc: 'Даёт возможность вернуться в испытание ещё раз при проигрыше всех участников.' },
-    { id: 'liker', char: 'despektr', name: 'ЛИКЁР',
+    { id: 'liker', img: 'cards/перк-ликёр.webp', char: 'despektr', name: 'ЛИКЁР',
       desc: 'Снимает эффект всех негативных карт — у владельца или у всех участников (выбор за владельцем).' },
-    { id: 'heart', char: 'despektr', name: 'ПОКА БЬЁТСЯ СЕРДЦЕ',
+    { id: 'heart', img: 'cards/перк-пока бьётся сердце.webp', char: 'despektr', name: 'ПОКА БЬЁТСЯ СЕРДЦЕ',
       desc: 'Убирает вариаторы «БЕЗ МЕДИЦИНСКИХ СНАРЯЖЕНИЙ» и «БЕЗ РЕЦЕПТОВ». Если выпали оба, отменить можно только один из них.' },
-    { id: 'rack', char: 'sugar', name: 'РАКИРОВКА',
+    { id: 'rack', img: 'cards/перк-ракировка.webp', char: 'sugar', name: 'РАКИРОВКА',
       desc: 'Меняет эффект негативной карты на положительный для владельца или одного участника команды (выбор за владельцем).' },
-    { id: 'bluff', char: 'sugar', name: 'БЛЕФ',
+    { id: 'bluff', img: 'cards/перк-блеф.webp', char: 'sugar', name: 'БЛЕФ',
       desc: 'Позволяет владельцу отменить один нежелательный вариатор для следующего испытания.' },
-    { id: 'fish', char: 'sugar', name: 'СЧАСТЛИВЫЙ ФИШ',
+    { id: 'fish', img: 'cards/перк-счастливый фиш.webp', char: 'sugar', name: 'СЧАСТЛИВЫЙ ФИШ',
       desc: 'Позволяет владельцу сменить все свои карты судьбы с положительным эффектом на другие.' },
-    { id: 'seen', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
+    { id: 'seen', img: 'cards/перк-я всё видел.webp', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
       desc: 'Позволяет увидеть свои карты и карты всех напарников по команде. После просмотра карты «ПУСТО!» и карты с негативным эффектом сразу сгорают — остаются только карты с положительным эффектом.' },
-    { id: 'paranoia', char: 'shade', name: 'ПАРАНОЙЯ', alt: ['ПАРАНОЯ'],
+    { id: 'paranoia', img: 'cards/перк-паранойя.webp', char: 'shade', name: 'ПАРАНОЙЯ', alt: ['ПАРАНОЯ'],
       desc: 'Позволяет владельцу отказаться от эффекта одной негативной карты. Кроме того, другие игроки не могут передавать свои карты и ставить свои усложнения на 2 следующих выбора.' },
-    { id: 'case', char: 'shade', name: 'ДЕЛО РАСКРЫТО',
+    { id: 'case', img: 'cards/перк-делораскрыто.webp', char: 'shade', name: 'ДЕЛО РАСКРЫТО',
       desc: 'Позволяет сменить карту (задание) для следующего испытания.' }
 ];
 
 function perkSlugs(p) {
+    // основной вариант: дефис только после слова «перк», в самом названии дефисов и пробелов нет (перк-экощит);
+    // запасные: с пробелами, с дефисами, с «_»
     var names = [p.name].concat(p.alt || []), out = [];
+    function add(x) { [x, x.replace(/ё/g, 'е')].forEach(function(y) { if (out.indexOf(y) === -1) out.push(y); }); }
     names.forEach(function(n) {
-        var s = 'перк-' + n.toLowerCase().replace(/\s+/g, '-');
-        [s, s.replace(/ё/g, 'е')].forEach(function(x) { if (out.indexOf(x) === -1) out.push(x); });
+        var l = n.toLowerCase();
+        add('перк-' + l.replace(/[\s-]+/g, ''));
+    });
+    names.forEach(function(n) {
+        var l = n.toLowerCase();
+        add('перк-' + l);
+        add('перк-' + l.replace(/\s+/g, '-'));
+        add('перк-' + l.replace(/[\s-]+/g, '_'));
     });
     return out;
 }
-PERKS.forEach(function(p) { p.files = perkSlugs(p); });
+// явный путь к картинке (поле img) пробуется первым, дальше — запасные варианты написания
+function perkFileBase(path) { return path.replace(PERK_IMG_DIR, '').replace(/\.webp$/, ''); }
+PERKS.forEach(function(p) { p.files = [perkFileBase(p.img)].concat(perkSlugs(p)); });
+var PERK_PORTRAITS = { gom: 'cards/персонаж-Майор-Гом.webp', lili: 'cards/персонаж-Lili.webp', despektr: 'cards/персонаж-Despektr.webp', sugar: 'cards/персонаж-Sugar.webp', shade: 'cards/персонаж-Shade.webp' };
 PERK_CHARACTERS.forEach(function(c) {
+    c.img = PERK_PORTRAITS[c.id];
     c.perks = PERKS.filter(function(p) { return p.char === c.id; }).map(function(p) { return p.id; });
     // портреты: персонаж-Lili, персонаж-Майор-Гом (имя с большой буквы), плюс запасные варианты
     var n = c.name, out = [];
     [n.replace(/\s+/g, '-'), n, n.replace(/\s+/g, '_'), n.toLowerCase().replace(/\s+/g, '-')].forEach(function(b) {
         ['персонаж-' + b, b].forEach(function(x) { if (out.indexOf(x) === -1) out.push(x); });
     });
-    c.files = out;
+    c.files = [perkFileBase(c.img)].concat(out);
 });
 
 function perkById(id) { return PERKS.filter(function(p) { return p.id === id; })[0] || null; }
