@@ -1857,18 +1857,17 @@
         #breakModal .amp-modal, .fate-intro { overflow:visible !important; }
         .fate-card.dimmed { filter:grayscale(.7) !important; }
         /* ====== ПЕРКИ ПЕРСОНАЖЕЙ ====== */
-        .perk-img { position:relative; display:inline-flex; align-items:center; justify-content:center; background:rgba(0,0,0,.35); border:1px solid rgba(220,90,50,.35); border-radius:14px; overflow:hidden; flex-shrink:0; }
-        .perk-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-        .perk-img-fb { color:rgba(225,109,72,.55); font-size:1.4rem; }
-        .perk-img.chip { width:96px; height:96px; }
-        .perk-img.slot { width:44px; height:44px; border-radius:10px; }
-        .perk-img.mini { width:46px; height:46px; border-radius:10px; }
-        .perk-img.tiny { width:24px; height:24px; border-radius:6px; }
-        .perk-img.tiny.cd, .perk-block-item.cooldown .perk-img { filter:grayscale(.85) brightness(.7); }
-        .perk-img.big { width:120px; height:120px; border-radius:18px; border-color:#e16d48; box-shadow:0 0 28px rgba(225,109,72,.35); }
-        .perk-img.portrait { width:170px; height:230px; border-radius:16px; }
+        .perk-img { position:relative; display:inline-flex; align-items:center; justify-content:center; background:none; border:none; border-radius:0; overflow:visible; flex-shrink:0; }
+        .perk-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+        .perk-img-fb { color:rgba(225,109,72,.55); font-size:1.6rem; }
+        .perk-img.chip { width:128px; height:128px; }
+        .perk-img.slot { width:52px; height:52px; }
+        .perk-img.mini { width:60px; height:60px; }
+        .perk-block-item.cooldown .perk-img { filter:grayscale(.85) brightness(.7); }
+        .perk-img.big { width:140px; height:140px; filter:drop-shadow(0 0 18px rgba(225,109,72,.5)); }
+        .perk-img.portrait { width:170px; height:230px; border-radius:16px; overflow:hidden; background:rgba(0,0,0,.35); border:1px solid rgba(220,90,50,.35); }
+        .perk-img.portrait img { object-fit:cover; }
         .perk-img.portrait .perk-img-fb { font-size:3rem; }
-        .perk-head-icons { display:inline-flex; gap:4px; margin-left:6px; flex-shrink:0; }
 
         #perkTip { position:fixed; z-index:6000; display:none; max-width:300px; pointer-events:none; background:linear-gradient(145deg,#1a1a2e,#2a1a3e); border:1px solid #e16d48; border-radius:12px; padding:10px 14px; box-shadow:0 10px 30px #000; font-family:'Plus Jakarta Sans',sans-serif; }
         #perkTip .pt-type { font-size:.6rem; color:#888; letter-spacing:1px; }
@@ -1898,10 +1897,10 @@
         .perk-divider:before { content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(220,90,50,.3); }
         .perk-divider span { position:relative; background:#060509; padding:0 16px; color:#e16d48; font-weight:900; letter-spacing:4px; }
         .perk-row { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; padding-bottom:10px; }
-        .perk-pick { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; width:110px; transition:transform .25s; }
+        .perk-pick { display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; width:140px; transition:transform .25s; }
         .perk-pick:hover { transform:translateY(-4px); }
-        .perk-pick-name { font-size:.66rem; font-weight:700; color:#c2b9d4; text-align:center; line-height:1.2; }
-        .perk-pick.selected .perk-img { border-color:#2ecc71; box-shadow:0 0 22px rgba(46,204,113,.5); }
+        .perk-pick-name { font-size:.72rem; font-weight:700; color:#c2b9d4; text-align:center; line-height:1.2; }
+        .perk-pick.selected .perk-img { filter:drop-shadow(0 0 10px #2ecc71) drop-shadow(0 0 4px #2ecc71); }
         .perk-pick.selected .perk-pick-name { color:#2ecc71; }
         .perk-dots { display:flex; justify-content:center; gap:8px; }
         .perk-dot { width:10px; height:10px; border-radius:50%; border:none; background:rgba(255,255,255,.2); cursor:pointer; padding:0; }
@@ -1909,10 +1908,10 @@
         .perk-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
         .perk-col { background:rgba(0,0,0,.28); border:1px solid rgba(220,90,50,.12); border-radius:16px; padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:14px; }
         .perk-col-title { color:#e16d48; font-weight:800; font-size:.85rem; }
-        .perk-selbar { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:rgba(0,0,0,.3); border-radius:16px; padding:12px 16px; border:1px solid rgba(220,90,50,.15); }
+        .perk-selbar { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:rgba(0,0,0,.3); border-radius:16px; padding:12px 16px; border:none; }
         .perk-slots { display:flex; gap:10px; flex-wrap:wrap; }
-        .perk-slot { display:flex; align-items:center; gap:8px; min-width:150px; min-height:52px; padding:4px 10px 4px 4px; border-radius:12px; border:1px dashed rgba(255,255,255,.2); color:#666; font-size:.75rem; }
-        .perk-slot.filled { border:1px solid rgba(46,204,113,.5); background:rgba(46,204,113,.08); cursor:pointer; }
+        .perk-slot { display:flex; align-items:center; gap:8px; min-width:150px; min-height:52px; padding:4px 10px 4px 4px; border-radius:12px; border:none; color:#666; font-size:.75rem; }
+        .perk-slot.filled { background:none; cursor:pointer; }
         .perk-slot-name { color:#ffbc9a; font-weight:700; font-size:.7rem; }
         .perk-slot-empty { margin:auto; }
         .perk-selbar-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
@@ -1936,10 +1935,10 @@
         .perk-eq img { width:52px; height:52px; object-fit:contain; display:block; margin:0 auto 6px; }
         .perk-eq:hover, .perk-eq.sel { border-color:#e16d48; background:rgba(220,90,50,.18); }
 
-        .perk-block { padding:10px 14px; background:rgba(142,68,173,.08); border:1px solid rgba(142,68,173,.35); border-radius:12px; margin-bottom:12px; }
+        .perk-block { padding:10px 14px; background:none; border:none; margin-bottom:12px; }
         .perk-block-title { font-size:.6rem; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; } .perk-block-title i { color:#b07cd8; }
         .perk-block-row { display:flex; gap:12px; flex-wrap:wrap; }
-        .perk-block-item { display:flex; flex-direction:column; align-items:center; gap:3px; width:84px; }
+        .perk-block-item { display:flex; flex-direction:column; align-items:center; gap:3px; width:96px; }
         .perk-block-name { font-size:.58rem; font-weight:700; color:#ffbc9a; text-align:center; line-height:1.15; }
         .perk-block-state { font-size:.55rem; color:#2ecc71; } .perk-block-item.cooldown .perk-block-state { color:#f1c40f; }
         .perk-block-empty { color:#555; font-size:.75rem; }
@@ -3281,7 +3280,8 @@ function saveEscalation() {
                 perks: JSON.parse(JSON.stringify(escState.perks || {})),
                 perkUse: JSON.parse(JSON.stringify(escState.perkUse || {})),
                 perkRound: escState.perkRound || 0,
-                perkParanoia: escState.perkParanoia ? JSON.parse(JSON.stringify(escState.perkParanoia)) : null
+                perkParanoia: escState.perkParanoia ? JSON.parse(JSON.stringify(escState.perkParanoia)) : null,
+                perkBluff: escState.perkBluff ? JSON.parse(JSON.stringify(escState.perkBluff)) : null
             },
             collectedRecords: JSON.parse(JSON.stringify(collectedRecords))
         };
@@ -3368,6 +3368,7 @@ function applySavedEscalation(data) {
     escState.perkUse = s.perkUse || {};
     escState.perkRound = s.perkRound || 0;
     escState.perkParanoia = s.perkParanoia || null;
+    escState.perkBluff = s.perkBluff || null;
 
     collectedRecords = (data.collectedRecords || []).slice();
 
@@ -3869,6 +3870,11 @@ function generateEscResult() {
         perkPhaseVariators(function() {
             showPreviewModal(trial.name, map.name, escState.variators, escState.level);
             prepareFullResult(map.name, map.image, trial, d);
+            // [PERKS] БЛЕФ: сразу даём выбрать вариатор в блоке «ВАРИАТОРЫ»
+            if (escState.perkBluff) {
+                replaceState.mode = 'bluff'; replaceState.active = true; replaceState.selectedIndex = null;
+                renderResultVariators();
+            }
         });
     });
 }
@@ -3935,7 +3941,7 @@ function renderResultVariators(swapIndex) {
     rv.innerHTML = '';
     escState.variators.forEach(function(v, idx) {
         var locked = false;
-        var silent = (replaceState.mode !== 'cancel' && (NON_REPLACEABLE_VARIATORS.indexOf(v.name) !== -1 || isLateLockedVariator(v))) || v.name === 'Психохирургия' || v.name === 'Двойные задания';
+        var silent = (replaceState.mode === 'bluff' && perkVarMandatory(v)) || (replaceState.mode !== 'cancel' && (NON_REPLACEABLE_VARIATORS.indexOf(v.name) !== -1 || isLateLockedVariator(v))) || v.name === 'Психохирургия' || v.name === 'Двойные задания';
         var item = document.createElement('div');
         item.className = 'var-item';
         if (v.replaced) item.classList.add('replaced');
@@ -3986,6 +3992,16 @@ function renderVariatorControls() {
             });
         });
         row0.appendChild(open);
+        if (escState.perkBluff) {
+            var bluffB = document.createElement('button');
+            bluffB.className = 'vc-btn gold';
+            bluffB.innerHTML = '<i class="fas fa-mask"></i> Убрать вариатор (БЛЕФ)';
+            bluffB.addEventListener('click', function() {
+                replaceState.mode = 'bluff'; replaceState.active = true; replaceState.selectedIndex = null;
+                renderResultVariators();
+            });
+            row0.appendChild(bluffB);
+        }
         if (fateReprieveAvailable()) {
             var cancelV = document.createElement('button');
             cancelV.className = 'vc-btn gold';
@@ -4000,11 +4016,11 @@ function renderVariatorControls() {
         c.appendChild(row0);
         return;
     }
-    var isCancel = replaceState.mode === 'cancel';
+    var isCancel = replaceState.mode === 'cancel' || replaceState.mode === 'bluff';
     var hint = document.createElement('div');
     hint.className = 'vc-hint';
     hint.textContent = replaceState.selectedIndex === null
-        ? (isCancel ? 'Карта «ОТСРОЧКА»: выберите вариатор, который нужно отменить' : 'Нажмите на несовместимый вариатор, чтобы выделить его')
+        ? (isCancel ? (replaceState.mode === 'bluff' ? 'Перк «БЛЕФ»: выберите вариатор, который нужно убрать (обязательные убрать нельзя)' : 'Карта «ОТСРОЧКА»: выберите вариатор, который нужно отменить') : 'Нажмите на несовместимый вариатор, чтобы выделить его')
         : 'Выбран: ' + escState.variators[replaceState.selectedIndex].name;
     c.appendChild(hint);
     var row = document.createElement('div');
@@ -4024,6 +4040,7 @@ function renderVariatorControls() {
 }
 
 function performVariatorCancel() {
+    if (replaceState.mode === 'bluff') { perkBluffCancel(); return; }
     var idx = replaceState.selectedIndex;
     if (idx === null || !escState.variators[idx] || !fateReprieveAvailable()) return;
     var v = escState.variators[idx];
@@ -4157,7 +4174,6 @@ function renderEscResultPlayers() {
             </div>
         `;
         section.appendChild(toggle);
-        perkHeaderIcons(toggle, idx);   // [PERKS]
 
         // [NEW] Кнопка удаления игрока
         var removeBtn = document.createElement('button');
@@ -6121,21 +6137,16 @@ function showBreakModal() {
                     countdownSwap([reason], card, function() { afterFinal(); });
                 }
                 if (off.pid === 'liker') {
-                    perkOfferModal({
-                        idx: off.o, perkId: 'liker', text: txt + ' Снять эффект негативных карт?',
-                        choices: [
-                            { label: 'Только у владельца', value: 'self', cls: 'next-btn' },
-                            { label: 'У всех участников', value: 'all', cls: 'vc-btn gold' },
-                            { label: 'Не использовать', value: null, cls: 'vc-btn' }
-                        ],
-                        onChoice: function(sc) {
-                            if (!sc) { next(i + 1); return; }
-                            perkMarkUsed(off.o, 'liker');
-                            var targets = sc === 'all' ? escState.players.map(function(_, j) { return j; }) : [off.o];
-                            targets.forEach(function(j) { fateCancelBad(j); });
-                            if (targets.indexOf(idx) !== -1) swapTo(fateEmpty(), 'ЛИКЁР');
-                            else next(i + 1);
-                        }
+                    perkLikerOffer(off.o, { idx: idx, card: badCard }, function(res) {
+                        if (!res) { next(i + 1); return; }
+                        if (res.targets.indexOf(idx) !== -1) swapTo(fateEmpty(), 'ЛИКЁР'); else next(i + 1);
+                    });
+                    return;
+                }
+                if (off.pid === 'rack') {
+                    perkRackOffer(off.o, { idx: idx, card: badCard }, function(res) {
+                        if (!res) { next(i + 1); return; }
+                        if (res.target === idx) swapTo(res.card, 'РАКИРОВКА'); else next(i + 1);
                     });
                     return;
                 }
@@ -6143,12 +6154,7 @@ function showBreakModal() {
                     idx: off.o, perkId: off.pid, text: txt + ' Использовать перк?',
                     onChoice: function(use) {
                         if (!use) { next(i + 1); return; }
-                        if (off.pid === 'rack') {
-                            var g2 = fateRandom('good', FATE_INTERACTIVE.concat(['bonus_card']));
-                            if (!g2) { showToast('Не удалось подобрать положительную карту (перк не потрачен)', '#e74c3c'); next(i + 1); return; }
-                            perkMarkUsed(off.o, 'rack');
-                            swapTo(g2, 'РАКИРОВКА');
-                        } else if (off.pid === 'paranoia') {
+                        if (off.pid === 'paranoia') {
                             perkMarkUsed(off.o, 'paranoia');
                             escState.perkParanoia = { owner: off.o, start: escState.perkRound };
                             swapTo(fateEmpty(), 'ПАРАНОЯ');
@@ -7088,15 +7094,6 @@ function perkBlockEl(idx) {
     }
     return wrap;
 }
-function perkHeaderIcons(toggle, idx) {
-    var ids = perkOf(idx);
-    if (!ids.length) return;
-    var holder = perkEl('span', 'perk-head-icons');
-    ids.forEach(function(id) { holder.appendChild(perkIcon(perkById(id), 'tiny' + (perkCooldownLeft(idx, id) > 0 ? ' cd' : ''), idx)); });
-    var left = toggle.firstElementChild;
-    if (left) left.appendChild(holder);
-}
-
 // ============================================================
 // ЛОГИКА ПЕРКОВ
 // ============================================================
@@ -7150,12 +7147,28 @@ function perkRemoveVariators(list) {
     escState.variators = escState.variators.filter(function(v) { return names.indexOf(v.name) === -1; });
     showToast('Убраны вариаторы: ' + names.join(', '), '#2ecc71');
 }
-function perkVarLocked(v) {
-    return v.name === 'Психохирургия' || v.name === 'Двойные задания' || isLateLockedVariator(v);
+// обязательные вариаторы (сложность, психохирургия, двойные задания) убирать нельзя
+function perkVarMandatory(v) {
+    var n = perkNorm(v.name);
+    return ['психохирургия', 'двойные задания', 'враги сильнее', 'враги сильнее ii'].indexOf(n) !== -1 ||
+        NON_REPLACEABLE_VARIATORS.map(perkNorm).indexOf(n) !== -1 || isLateLockedVariator(v);
+}
+// БЛЕФ: после согласия игрок сам выбирает вариатор в блоке «ВАРИАТОРЫ»
+function perkBluffCancel() {
+    var i = replaceState.selectedIndex;
+    var v = i === null ? null : escState.variators[i];
+    if (!v || !escState.perkBluff) return;
+    if (perkVarMandatory(v)) { showToast('Обязательный вариатор убрать нельзя', '#e74c3c'); return; }
+    escState.variators.splice(i, 1);
+    escState.perkBluff = null;
+    replaceState.active = false; replaceState.selectedIndex = null; replaceState.mode = 'replace';
+    renderResultVariators();
+    showToast('БЛЕФ: вариатор «' + v.name + '» убран', '#2ecc71');
 }
 
 function perkPhaseVariators(done) {
     perkEnsure();
+    escState.perkBluff = null;
     var declined = {};
     (function loop() {
         var found = null;
@@ -7164,7 +7177,7 @@ function perkPhaseVariators(done) {
             perkOwners(pid).forEach(function(idx) {
                 if (found || declined[idx + ':' + pid]) return;
                 if (pid === 'bluff') {
-                    if ((escState.variators || []).some(function(v) { return !perkVarLocked(v); })) found = { idx: idx, pid: pid };
+                    if ((escState.variators || []).some(function(v) { return !perkVarMandatory(v); })) found = { idx: idx, pid: pid };
                 } else if (perkVarMatches(pid).length) found = { idx: idx, pid: pid };
             });
         });
@@ -7173,17 +7186,11 @@ function perkPhaseVariators(done) {
         var idx = found.idx, pid = found.pid;
 
         if (pid === 'bluff') {
-            var cand = escState.variators.filter(function(v) { return !perkVarLocked(v); });
-            var choices = cand.map(function(v) { return { label: escapeHtml(v.name), value: v.name, cls: 'vc-btn gold' }; });
-            choices.push({ label: 'Не использовать', value: null, cls: 'vc-btn' });
             perkOfferModal({
-                idx: idx, perkId: pid, choices: choices,
-                text: 'Выберите вариатор, который нужно отменить на это испытание:',
-                onChoice: function(name) {
-                    if (name) {
-                        var v = escState.variators.filter(function(x) { return x.name === name; })[0];
-                        if (v) { perkRemoveVariators([v]); perkMarkUsed(idx, pid); }
-                    }
+                idx: idx, perkId: pid,
+                text: 'Если вы согласитесь, нужный вариатор вы выберете в блоке «ВАРИАТОРЫ». Обязательные вариаторы (Враги сильнее, Психохирургия, Двойные задания) убрать нельзя.',
+                onChoice: function(use) {
+                    if (use) { perkMarkUsed(idx, pid); escState.perkBluff = { idx: idx }; }
                     loop();
                 }
             });
@@ -7260,11 +7267,17 @@ function perkPhaseBreak(done) {
             if (found) return;
             if (perkReady(idx, 'kulibin') && !declined[idx + ':kulibin']) found = { idx: idx, pid: 'kulibin' };
             else if (perkReady(idx, 'fish') && !declined[idx + ':fish'] && perkGoodCards(idx).length) found = { idx: idx, pid: 'fish' };
+            else if (perkReady(idx, 'liker') && !declined[idx + ':liker'] && perkBadHolders().length) found = { idx: idx, pid: 'liker' };
+            else if (perkReady(idx, 'rack') && !declined[idx + ':rack'] && perkBadHolders().length) found = { idx: idx, pid: 'rack' };
         });
         if (!found) { done(); return; }
         declined[found.idx + ':' + found.pid] = true;
         var idx = found.idx, pid = found.pid;
-        if (pid === 'kulibin') {
+        if (pid === 'liker') {
+            perkLikerOffer(idx, null, function() { loop(); });
+        } else if (pid === 'rack') {
+            perkRackOffer(idx, null, function() { loop(); });
+        } else if (pid === 'kulibin') {
             perkOfferModal({
                 idx: idx, perkId: pid,
                 text: 'Текущее снаряжение: <b>' + escapeHtml(escState.equipSelections[idx] || '—') + '</b>. Сменить его на другое?',
@@ -7300,6 +7313,69 @@ function perkPhaseBreak(done) {
             });
         }
     })();
+}
+
+// игроки, у которых сейчас действует негативная карта
+function perkBadHolders() {
+    var r = [];
+    escState.players.forEach(function(_, j) { if (fateLastBad(j)) r.push(j); });
+    return r;
+}
+// ЛИКЁР: выбор области действия — только владелец или все участники.
+//   curIdx / curCard — игрок и негативная карта, которая только что выпала (может быть null)
+//   cb(res): res = null (не использовали) или { targets: [индексы] }
+function perkLikerOffer(owner, cur, cb) {
+    var ownerHas = !!fateLastBad(owner) || (cur && cur.idx === owner);
+    var anyOther = escState.players.some(function(_, j) { return fateLastBad(j) || (cur && cur.idx === j); });
+    var choices = [];
+    if (ownerHas) choices.push({ label: 'Только у владельца', value: 'self', cls: 'next-btn' });
+    if (anyOther) choices.push({ label: 'У всех участников', value: 'all', cls: 'vc-btn gold' });
+    if (!choices.length) { cb(null); return; }
+    choices.push({ label: 'Не использовать', value: null, cls: 'vc-btn' });
+    var lines = [];
+    escState.players.forEach(function(n, j) {
+        var b = fateLastBad(j);
+        var name = b ? b.name : (cur && cur.idx === j ? cur.card.name : null);
+        if (name) lines.push(escapeHtml(n) + ': ' + escapeHtml(name));
+    });
+    perkOfferModal({
+        idx: owner, perkId: 'liker', choices: choices,
+        text: 'Негативные карты: <b>' + lines.join('; ') + '</b>.<br>Снять эффект только у владельца или у всех участников?',
+        onChoice: function(sc) {
+            if (!sc) { cb(null); return; }
+            perkMarkUsed(owner, 'liker');
+            var targets = sc === 'all' ? escState.players.map(function(_, j) { return j; }) : [owner];
+            targets.forEach(function(j) { fateCancelBad(j); });
+            cb({ targets: targets });
+        }
+    });
+}
+// РАКИРОВКА: владелец выбирает, кому (себе или одному участнику) негативная карта станет положительной.
+//   cb(res): res = null или { target: idx } (для текущей выпавшей карты замену делает вызывающий)
+function perkRackOffer(owner, cur, cb) {
+    var choices = [];
+    escState.players.forEach(function(n, j) {
+        var b = fateLastBad(j);
+        var name = b ? b.name : (cur && cur.idx === j ? cur.card.name : null);
+        if (name) choices.push({ label: escapeHtml(n) + (j === owner ? ' (владелец)' : '') + ' — «' + escapeHtml(name) + '»', value: j, cls: 'vc-btn gold' });
+    });
+    if (!choices.length) { cb(null); return; }
+    choices.push({ label: 'Не использовать', value: null, cls: 'vc-btn' });
+    perkOfferModal({
+        idx: owner, perkId: 'rack', choices: choices,
+        text: 'Выберите игрока (себя или одного участника команды), у которого негативная карта станет положительной:',
+        onChoice: function(t) {
+            if (t === null) { cb(null); return; }
+            var good = fateRandom('good', FATE_INTERACTIVE.concat(['bonus_card']));
+            if (!good) { showToast('Не удалось подобрать положительную карту (перк не потрачен)', '#e74c3c'); cb(null); return; }
+            perkMarkUsed(owner, 'rack');
+            if (!(cur && cur.idx === t)) {
+                var old = fateLastBad(t);
+                if (old) { fateRemoveCard(t, old); fateGive(t, good); showToast('РАКИРОВКА: ' + escState.players[t] + ' получает «' + good.name + '»', '#2ecc71'); }
+            }
+            cb({ target: t, card: good });
+        }
+    });
 }
 
 // --- 4. ПЕРЕРОЖДЁННЫЙ ЛИДЕР: команда пропускает выбор карт судьбы ---
