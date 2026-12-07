@@ -5455,8 +5455,8 @@ var FATE_TARGET = {
 };
 
 function playerPickReason(mode, from, t) {
-    // [PERKS] ПАРАНОЯ: другие игроки не могут передавать карты и ставить усложнения
-    if (['give', 'swap', 'trade', 'puppet', 'bear'].indexOf(mode) !== -1 && perkParanoiaBlocks(from)) return 'ПАРАНОЯ';
+    // [PERKS] ПАРАНОЙЯ: другие игроки не могут передавать карты и ставить усложнения
+    if (['give', 'swap', 'trade', 'puppet', 'bear'].indexOf(mode) !== -1 && perkParanoiaBlocks(from)) return 'ПАРАНОЙЯ';
     if (t !== from && fateHasShield(t)) return 'Иммунитет';
     if ((mode === 'give' || mode === 'trade') && fateActive(t).length >= FATE_MAX_CARDS) return 'Уже ' + FATE_MAX_CARDS + ' карты';
     if ((mode === 'swap' || mode === 'copy') && !fateLastCopyable(t)) return 'Нет подходящих карт';
@@ -6103,7 +6103,7 @@ function showBreakModal() {
                     onNone: function() {}
                 });
             });
-            passB.disabled = have < passPrice || perkParanoiaBlocks(idx);   // [PERKS] ПАРАНОЯ
+            passB.disabled = have < passPrice || perkParanoiaBlocks(idx);   // [PERKS] ПАРАНОЙЯ
             bs.push(passB);
             bs.push(addChoice('Принять карту', 'vc-btn', function() {
                 clearChoices(bs);
@@ -6113,7 +6113,7 @@ function showBreakModal() {
             }));
         }
 
-        // [PERKS] перки против негативной карты: РАЗОРВАННАЯ ЦЕПЬ, РАКИРОВКА, ЛИКЁР, ПАРАНОЯ
+        // [PERKS] перки против негативной карты: РАЗОРВАННАЯ ЦЕПЬ, РАКИРОВКА, ЛИКЁР, ПАРАНОЙЯ
         var perkCheckedId = null;
         function perkCardHook() {
             if (!final || final.type !== 'bad' || perkCheckedId === final.id) return false;
@@ -6157,7 +6157,7 @@ function showBreakModal() {
                         if (off.pid === 'paranoia') {
                             perkMarkUsed(off.o, 'paranoia');
                             escState.perkParanoia = { owner: off.o, start: escState.perkRound };
-                            swapTo(fateEmpty(), 'ПАРАНОЯ');
+                            swapTo(fateEmpty(), 'ПАРАНОЙЯ');
                         } else {
                             perkMarkUsed(off.o, 'chain');
                             swapTo(fateEmpty(), 'РАЗОРВАННАЯ ЦЕПЬ');
@@ -6733,7 +6733,7 @@ var PERKS = [
       desc: 'Позволяет владельцу сменить все свои карты судьбы с положительным эффектом на другие.' },
     { id: 'seen', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
       desc: 'Позволяет увидеть свои карты и карты всех напарников по команде. После просмотра карты «ПУСТО!» и карты с негативным эффектом сразу сгорают — остаются только карты с положительным эффектом.' },
-    { id: 'paranoia', char: 'shade', name: 'ПАРАНОЯ',
+    { id: 'paranoia', char: 'shade', name: 'ПАРАНОЙЯ', alt: ['ПАРАНОЯ'],
       desc: 'Позволяет владельцу отказаться от эффекта одной негативной карты. Кроме того, другие игроки не могут передавать свои карты и ставить свои усложнения на 2 следующих выбора.' },
     { id: 'case', char: 'shade', name: 'ДЕЛО РАСКРЫТО',
       desc: 'Позволяет сменить карту (задание) для следующего испытания.' }
@@ -6750,8 +6750,12 @@ function perkSlugs(p) {
 PERKS.forEach(function(p) { p.files = perkSlugs(p); });
 PERK_CHARACTERS.forEach(function(c) {
     c.perks = PERKS.filter(function(p) { return p.char === c.id; }).map(function(p) { return p.id; });
-    var base = c.name.toLowerCase().replace(/\s+/g, '-');
-    c.files = [base, 'персонаж-' + base];
+    // портреты: персонаж-Lili, персонаж-Майор-Гом (имя с большой буквы), плюс запасные варианты
+    var n = c.name, out = [];
+    [n.replace(/\s+/g, '-'), n, n.replace(/\s+/g, '_'), n.toLowerCase().replace(/\s+/g, '-')].forEach(function(b) {
+        ['персонаж-' + b, b].forEach(function(x) { if (out.indexOf(x) === -1) out.push(x); });
+    });
+    c.files = out;
 });
 
 function perkById(id) { return PERKS.filter(function(p) { return p.id === id; })[0] || null; }
@@ -7090,7 +7094,7 @@ function perkBlockEl(idx) {
     });
     wrap.appendChild(row);
     if (perkParanoiaActive() && escState.perkParanoia.owner === idx) {
-        wrap.appendChild(perkEl('div', 'perk-block-note', '<i class="fas fa-eye"></i> ПАРАНОЯ активна: другие игроки не могут передавать карты и ставить усложнения'));
+        wrap.appendChild(perkEl('div', 'perk-block-note', '<i class="fas fa-eye"></i> ПАРАНОЙЯ активна: другие игроки не могут передавать карты и ставить усложнения'));
     }
     return wrap;
 }
