@@ -1856,6 +1856,101 @@
         .fate-grid { padding:40px 16px; margin:-14px 0 -6px; overflow:visible !important; }
         #breakModal .amp-modal, .fate-intro { overflow:visible !important; }
         .fate-card.dimmed { filter:grayscale(.7) !important; }
+        /* ====== ПЕРКИ ПЕРСОНАЖЕЙ ====== */
+        .perk-img { position:relative; display:inline-flex; align-items:center; justify-content:center; background:rgba(0,0,0,.35); border:1px solid rgba(220,90,50,.35); border-radius:14px; overflow:hidden; flex-shrink:0; }
+        .perk-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .perk-img-fb { color:rgba(225,109,72,.55); font-size:1.4rem; }
+        .perk-img.chip { width:96px; height:96px; }
+        .perk-img.slot { width:44px; height:44px; border-radius:10px; }
+        .perk-img.mini { width:46px; height:46px; border-radius:10px; }
+        .perk-img.tiny { width:24px; height:24px; border-radius:6px; }
+        .perk-img.tiny.cd, .perk-block-item.cooldown .perk-img { filter:grayscale(.85) brightness(.7); }
+        .perk-img.big { width:120px; height:120px; border-radius:18px; border-color:#e16d48; box-shadow:0 0 28px rgba(225,109,72,.35); }
+        .perk-img.portrait { width:170px; height:230px; border-radius:16px; }
+        .perk-img.portrait .perk-img-fb { font-size:3rem; }
+        .perk-head-icons { display:inline-flex; gap:4px; margin-left:6px; flex-shrink:0; }
+
+        #perkTip { position:fixed; z-index:6000; display:none; max-width:300px; pointer-events:none; background:linear-gradient(145deg,#1a1a2e,#2a1a3e); border:1px solid #e16d48; border-radius:12px; padding:10px 14px; box-shadow:0 10px 30px #000; font-family:'Plus Jakarta Sans',sans-serif; }
+        #perkTip .pt-type { font-size:.6rem; color:#888; letter-spacing:1px; }
+        #perkTip .pt-name { font-size:.95rem; font-weight:800; color:#ffbc9a; margin:2px 0; }
+        #perkTip .pt-char { font-size:.72rem; color:#e16d48; font-weight:600; margin-bottom:6px; }
+        #perkTip .pt-desc { font-size:.75rem; color:#c2b9d4; line-height:1.45; }
+        #perkTip .pt-status { margin-top:8px; font-size:.7rem; font-weight:700; }
+        #perkTip .pt-status.ok { color:#2ecc71; } #perkTip .pt-status.cd { color:#f1c40f; }
+
+        .perk-picker { width:100%; max-width:1000px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+        .perk-picker-head { text-align:center; color:#ffbc9a; font-weight:700; font-size:1.05rem; }
+        .perk-picker-head i { color:#e16d48; margin-right:6px; }
+        .perk-story { display:flex; align-items:stretch; gap:10px; }
+        .perk-arrow { width:46px; flex-shrink:0; border-radius:14px; border:1px solid rgba(220,90,50,.35); background:rgba(220,90,50,.12); color:#ffbc9a; font-size:1.2rem; cursor:pointer; transition:all .25s; }
+        .perk-arrow:hover { background:rgba(220,90,50,.3); border-color:#e16d48; }
+        .perk-story-main { flex:1; min-width:0; display:grid; grid-template-columns:190px 1fr; gap:18px; background:rgba(0,0,0,.28); border:1px solid rgba(220,90,50,.12); border-radius:18px; padding:18px; }
+        .perk-portrait { display:flex; flex-direction:column; align-items:center; align-self:start; gap:8px; }
+        .perk-portrait-name { font-weight:800; color:#ffbc9a; text-align:center; }
+        .perk-portrait-role { font-size:.75rem; color:#888; text-align:center; text-transform:uppercase; letter-spacing:1px; }
+        .perk-story-scroll { max-height:440px; overflow-y:auto; padding-right:10px; text-align:left; }
+        .perk-story-scroll h3 { color:#e16d48; margin:0 0 8px; font-size:1.15rem; } .perk-story-scroll h3 span { color:#ffbc9a; font-weight:400; font-size:.9rem; }
+        .perk-story-scroll h4 { color:#888; font-size:.7rem; text-transform:uppercase; letter-spacing:2px; margin:12px 0 6px; }
+        .perk-story-scroll p { color:#c2b9d4; font-size:.86rem; line-height:1.6; margin:0 0 10px; }
+        .perk-story-scroll p.perk-trait { color:#ffbc9a; border-left:3px solid #e16d48; padding-left:10px; }
+        .perk-story-scroll::-webkit-scrollbar { width:6px; } .perk-story-scroll::-webkit-scrollbar-thumb { background:rgba(220,90,50,.45); border-radius:6px; }
+        .perk-divider { text-align:center; margin:22px 0 14px; position:relative; }
+        .perk-divider:before { content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(220,90,50,.3); }
+        .perk-divider span { position:relative; background:#060509; padding:0 16px; color:#e16d48; font-weight:900; letter-spacing:4px; }
+        .perk-row { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; padding-bottom:10px; }
+        .perk-pick { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; width:110px; transition:transform .25s; }
+        .perk-pick:hover { transform:translateY(-4px); }
+        .perk-pick-name { font-size:.66rem; font-weight:700; color:#c2b9d4; text-align:center; line-height:1.2; }
+        .perk-pick.selected .perk-img { border-color:#2ecc71; box-shadow:0 0 22px rgba(46,204,113,.5); }
+        .perk-pick.selected .perk-pick-name { color:#2ecc71; }
+        .perk-dots { display:flex; justify-content:center; gap:8px; }
+        .perk-dot { width:10px; height:10px; border-radius:50%; border:none; background:rgba(255,255,255,.2); cursor:pointer; padding:0; }
+        .perk-dot.on { background:#e16d48; transform:scale(1.3); }
+        .perk-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+        .perk-col { background:rgba(0,0,0,.28); border:1px solid rgba(220,90,50,.12); border-radius:16px; padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+        .perk-col-title { color:#e16d48; font-weight:800; font-size:.85rem; }
+        .perk-selbar { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:rgba(0,0,0,.3); border-radius:16px; padding:12px 16px; border:1px solid rgba(220,90,50,.15); }
+        .perk-slots { display:flex; gap:10px; flex-wrap:wrap; }
+        .perk-slot { display:flex; align-items:center; gap:8px; min-width:150px; min-height:52px; padding:4px 10px 4px 4px; border-radius:12px; border:1px dashed rgba(255,255,255,.2); color:#666; font-size:.75rem; }
+        .perk-slot.filled { border:1px solid rgba(46,204,113,.5); background:rgba(46,204,113,.08); cursor:pointer; }
+        .perk-slot-name { color:#ffbc9a; font-weight:700; font-size:.7rem; }
+        .perk-slot-empty { margin:auto; }
+        .perk-selbar-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+        .perk-count { color:#888; font-size:.8rem; }
+        .perk-btns { display:flex; gap:10px; }
+        .perk-confirm:disabled { opacity:.4; cursor:not-allowed; }
+
+        .perk-overlay { position:fixed; inset:0; z-index:3500; background:rgba(0,0,0,.9); display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto; }
+        .perk-overlay-box { width:100%; max-width:1050px; margin:auto; background:linear-gradient(145deg,#1a1a2e,#2a1a3e); border:1px solid rgba(220,90,50,.4); border-radius:24px; padding:24px; }
+
+        .perk-offer { max-width:460px !important; }
+        .perk-offer-img { display:flex; justify-content:center; margin-bottom:10px; }
+        .perk-offer-tag { font-size:.65rem; letter-spacing:2px; color:#888; }
+        .perk-offer h2 { margin:4px 0 6px; color:#ffbc9a; font-size:1.4rem; }
+        .perk-offer-owner { color:#e16d48; font-weight:700; margin-bottom:10px; }
+        .perk-offer-desc { color:#c2b9d4; font-size:.85rem; line-height:1.5; margin-bottom:12px; }
+        .perk-offer-ctx { color:#ffbc9a; font-size:.85rem; background:rgba(220,90,50,.1); border:1px dashed rgba(220,90,50,.4); border-radius:12px; padding:10px 12px; margin-bottom:14px; line-height:1.5; }
+        .perk-offer-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+        .perk-eq-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin:14px 0; }
+        .perk-eq { cursor:pointer; padding:10px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); font-size:.75rem; color:#ffbc9a; }
+        .perk-eq img { width:52px; height:52px; object-fit:contain; display:block; margin:0 auto 6px; }
+        .perk-eq:hover, .perk-eq.sel { border-color:#e16d48; background:rgba(220,90,50,.18); }
+
+        .perk-block { padding:10px 14px; background:rgba(142,68,173,.08); border:1px solid rgba(142,68,173,.35); border-radius:12px; margin-bottom:12px; }
+        .perk-block-title { font-size:.6rem; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; } .perk-block-title i { color:#b07cd8; }
+        .perk-block-row { display:flex; gap:12px; flex-wrap:wrap; }
+        .perk-block-item { display:flex; flex-direction:column; align-items:center; gap:3px; width:84px; }
+        .perk-block-name { font-size:.58rem; font-weight:700; color:#ffbc9a; text-align:center; line-height:1.15; }
+        .perk-block-state { font-size:.55rem; color:#2ecc71; } .perk-block-item.cooldown .perk-block-state { color:#f1c40f; }
+        .perk-block-empty { color:#555; font-size:.75rem; }
+        .perk-block-note { margin-top:8px; font-size:.65rem; color:#f1c40f; }
+
+        @media (max-width:760px) {
+            .perk-story-main { grid-template-columns:1fr; }
+            .perk-img.portrait { width:120px; height:160px; }
+            .perk-arrow { width:34px; }
+            .perk-grid { grid-template-columns:1fr 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1959,6 +2054,15 @@
             </div>
         </div>
 
+        <div class="step-container hidden" id="escStepPerks">
+            <div class="step-title">
+                <span class="step-number">Шаг 6</span>
+                <i class="fas fa-star"></i> Выбор перков
+            </div>
+            <div class="step-subtitle" id="escPerksSubtitle">Выберите 3 перка персонажей</div>
+            <div id="escPerksContent"></div>
+        </div>
+
         <div class="escalation-result" id="escResult">
             <div style="text-align: center; margin-bottom: 1.5rem;">
                 <span style="background: rgba(220,90,50,0.2); padding: 0.3rem 1.5rem; border-radius: 30px; color: #e16d48; font-size: 0.85rem; font-weight: 600;">
@@ -2048,6 +2152,11 @@
                 <label><i class="fas fa-clock"></i> Время прохождения</label>
                 <input type="text" id="infoTime" placeholder="ММ:СС, например 02:46" maxlength="5" inputmode="numeric" autocomplete="off">
                 <div class="info-form-hint" id="infoTimeHint">Введите время в формате ММ:СС (например 02:46)</div>
+            </div>
+
+            <div class="info-form-group full-width" id="infoDefibRow" style="display:none;">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:8px;"><input type="checkbox" id="infoDefibChk"> <i class="fas fa-heartbeat"></i> Все участники проиграли испытание</label>
+                <div class="info-form-hint">Доступен перк «ДЕФИБРИЛЛЯТОР»: можно вернуться в испытание ещё раз</div>
             </div>
 
             <div class="info-form-group full-width" id="infoGradesGroup">
@@ -3107,11 +3216,11 @@ function getDifficultyByLevel(level) {
 
 function goToEscStep(step) {
     escState.currentStep = step;
-    var steps = { 1: 'escStep1', 2: 'escStep2', 3: 'escStep3', 4: 'escStep4', 5: 'escStep5' };
+    var steps = { 1: 'escStep1', 2: 'escStep2', 3: 'escStep3', 4: 'escStep4', 5: 'escStep5', 5.5: 'escStepPerks' };
     var result = document.getElementById('escResult');
     for (var key in steps) {
         var el = document.getElementById(steps[key]);
-        if (el) el.classList.toggle('hidden', parseInt(key) !== step);
+        if (el) el.classList.toggle('hidden', parseFloat(key) !== step);
     }
     if (result) { result.classList.remove('active'); result.style.display = 'none'; }
 }
@@ -3168,7 +3277,11 @@ function saveEscalation() {
                 reprieve: escState.reprieve ? JSON.parse(JSON.stringify(escState.reprieve)) : null,
                 points: JSON.parse(JSON.stringify(escState.points || {})),
                 fatePrepared: JSON.parse(JSON.stringify(escState.fatePrepared || {})),
-                trialLevel: escState.trialLevel || null
+                trialLevel: escState.trialLevel || null,
+                perks: JSON.parse(JSON.stringify(escState.perks || {})),
+                perkUse: JSON.parse(JSON.stringify(escState.perkUse || {})),
+                perkRound: escState.perkRound || 0,
+                perkParanoia: escState.perkParanoia ? JSON.parse(JSON.stringify(escState.perkParanoia)) : null
             },
             collectedRecords: JSON.parse(JSON.stringify(collectedRecords))
         };
@@ -3251,6 +3364,10 @@ function applySavedEscalation(data) {
     escState.points = s.points || {};
     escState.fatePrepared = s.fatePrepared || {};
     escState.trialLevel = s.trialLevel || null;
+    escState.perks = s.perks || {};
+    escState.perkUse = s.perkUse || {};
+    escState.perkRound = s.perkRound || 0;
+    escState.perkParanoia = s.perkParanoia || null;
 
     collectedRecords = (data.collectedRecords || []).slice();
 
@@ -3518,7 +3635,9 @@ function renderEscAmps() {
     }
 
     if (escState.currentAmpPlayerIndex >= escState.playerCount) {
-        generateEscResult();
+        // [PERKS] после снаряжения и амф — выбор перков персонажей
+        goToEscStep(5.5);
+        renderEscPerks();
         return;
     }
 
@@ -3737,15 +3856,21 @@ function generateEscResult() {
     escState.currentStep = 6;
     escState.trialLevel = escState.level;
 
-    // [MOD] при кооперативе используем актуальный состав
-    var effectiveCount = isCoopMode() ? escState.players.length : 1;
-    escState.variators = getVariatorsForLevel(escState.level, sel.mapName, effectiveCount);
-    escState.replaceLeft = 2;   // 2 попытки замены на каждое испытание
-
     document.querySelectorAll('.step-container').forEach(function(el) { el.classList.add('hidden'); });
 
-    showPreviewModal(sel.trial.name, sel.mapName, escState.variators, escState.level);
-    prepareFullResult(sel.mapName, sel.mapImage, sel.trial, d);
+    // [PERKS] ДЕЛО РАСКРЫТО (смена испытания) -> вариаторы -> перки вариаторов
+    perkPhaseTrial(function() {
+        var map = escState.map, trial = escState.trial;
+        // [MOD] при кооперативе используем актуальный состав
+        var effectiveCount = isCoopMode() ? escState.players.length : 1;
+        escState.variators = getVariatorsForLevel(escState.level, map.name, effectiveCount);
+        escState.replaceLeft = 2;   // 2 попытки замены на каждое испытание
+
+        perkPhaseVariators(function() {
+            showPreviewModal(trial.name, map.name, escState.variators, escState.level);
+            prepareFullResult(map.name, map.image, trial, d);
+        });
+    });
 }
 
 function prepareFullResult(mapName, mapImage, trial, difficulty) {
@@ -4032,6 +4157,7 @@ function renderEscResultPlayers() {
             </div>
         `;
         section.appendChild(toggle);
+        perkHeaderIcons(toggle, idx);   // [PERKS]
 
         // [NEW] Кнопка удаления игрока
         var removeBtn = document.createElement('button');
@@ -4126,6 +4252,8 @@ function renderEscResultPlayers() {
                 }
             });
         });
+
+        inner.appendChild(perkBlockEl(idx));   // [PERKS]
 
         var ampsGrid = document.createElement('div');
         ampsGrid.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;';
@@ -4252,6 +4380,7 @@ function addPlayerDuringEscalation() {
         for (var r = 0; r < catchUpAmpRounds; r++) {
             escState.catchUpQueue.push({ type: 'amp' });
         }
+        escState.catchUpQueue.push({ type: 'perks' });   // [PERKS]
 
         escState.pendingNewPlayer = { index: newIndex, name: name };
         escState.catchUpMode = null;
@@ -4294,6 +4423,9 @@ function removePlayerDuringEscalation(idx) {
     escState.skipAmp         = remap(escState.skipAmp || {});
     escState.points          = remap(escState.points || {});
     escState.fatePrepared    = remap(escState.fatePrepared || {});
+    escState.perks           = remap(escState.perks || {});
+    escState.perkUse         = remap(escState.perkUse || {});
+    if (escState.perkParanoia) { if (escState.perkParanoia.owner === idx) escState.perkParanoia = null; else if (escState.perkParanoia.owner > idx) escState.perkParanoia.owner -= 1; }
     escState.fatePending = (escState.fatePending || []).filter(function(e) { return e.idx !== idx; }).map(function(e) { if (e.idx > idx) e.idx -= 1; return e; });
 
     if (escState.pendingNewPlayer && escState.pendingNewPlayer.index === idx) {
@@ -4329,6 +4461,8 @@ function processCatchUpQueue() {
         openCatchUpPlatformModal();
     } else if (step.type === 'equip') {
         openCatchUpEquipModal();
+    } else if (step.type === 'perks') {
+        openCatchUpPerksModal();
     } else {
         openCatchUpAmpModal();
     }
@@ -4559,6 +4693,7 @@ function openInfoModal() {
     renderGradeInputs();
     renderReadonlyVariators();
     updateInfoModalSaveButton();
+    perkSetupInfoModal();   // [PERKS]
 
     modal.classList.add('active');
 }
@@ -5304,6 +5439,8 @@ var FATE_TARGET = {
 };
 
 function playerPickReason(mode, from, t) {
+    // [PERKS] ПАРАНОЯ: другие игроки не могут передавать карты и ставить усложнения
+    if (['give', 'swap', 'trade', 'puppet', 'bear'].indexOf(mode) !== -1 && perkParanoiaBlocks(from)) return 'ПАРАНОЯ';
     if (t !== from && fateHasShield(t)) return 'Иммунитет';
     if ((mode === 'give' || mode === 'trade') && fateActive(t).length >= FATE_MAX_CARDS) return 'Уже ' + FATE_MAX_CARDS + ' карты';
     if ((mode === 'swap' || mode === 'copy') && !fateLastCopyable(t)) return 'Нет подходящих карт';
@@ -5650,6 +5787,15 @@ function openTrialPicker(onPick) {
 // ПЕРЕРЫВ
 // ============================================================
 function showBreakModal() {
+    // [PERKS] каждый перерыв = один «выбор»; перед ним можно использовать КУЛИБИН / СЧАСТЛИВЫЙ ФИШ
+    perkEnsure();
+    if (!escState._perkBreakGo) {
+        escState._perkBreakGo = true;
+        escState.perkRound = (escState.perkRound || 0) + 1;
+        perkPhaseBreak(function() { showBreakModal(); });
+        return;
+    }
+    escState._perkBreakGo = false;
     var oldModal = document.getElementById('breakModal');
     if (oldModal) oldModal.remove();
 
@@ -5663,6 +5809,7 @@ function showBreakModal() {
     var cardMode = escState.players.length >= 3;
     var ampBreak = cardMode ? (escState.level % 2 === 0) : true;
     var anyCardStep = false;
+    var perkLeaderAsked = false, perkLeaderSkip = false;   // [PERKS]
 
     if (!cardMode) {
         var anyAmps = false;
@@ -5723,6 +5870,13 @@ function showBreakModal() {
         if (!escState.fateIntroShown) {
             escState.fateIntroShown = true;
             showFateIntro(function() { renderStep(); });
+            return;
+        }
+        // [PERKS] ПЕРЕРОЖДЁННЫЙ ЛИДЕР: команда может пропустить выбор карт судьбы
+        if (perkLeaderSkip) { nextPlayer(); return; }
+        if (!perkLeaderAsked) {
+            perkLeaderAsked = true;
+            perkOfferLeader(function(skip) { perkLeaderSkip = skip; renderStep(); });
             return;
         }
         anyCardStep = true;
@@ -5821,8 +5975,23 @@ function showBreakModal() {
     // карта судьбы
     function renderCardStep(idx, pickNo, ctx) {
         var player = escState.players[idx];
-        if (pickNo === 1) ctx = fateBuildCtx(idx);
-        var draw = fateDrawFor(ctx);
+        if (pickNo === 1 && !ctx) ctx = fateBuildCtx(idx);
+        var draw = ctx.fixedDraw || fateDrawFor(ctx);
+        ctx.fixedDraw = null;
+        // [PERKS] Я ВСЁ ВИДЕЛ
+        if (!ctx.perkSeeAsked && draw.length > 1 && !ctx.forced && perkReady(idx, 'seen')) {
+            ctx.perkSeeAsked = true;
+            ctx.fixedDraw = draw;
+            perkOfferModal({
+                idx: idx, perkId: 'seen',
+                text: 'Посмотреть свои карты и карты всех напарников? Пустые и негативные карты сгорят.',
+                onChoice: function(use) {
+                    if (use) { perkMarkUsed(idx, 'seen'); ctx.fixedDraw = perkSeeAll(idx, draw); }
+                    renderCardStep(idx, pickNo, ctx);
+                }
+            });
+            return;
+        }
         var single = draw.length === 1;
 
         var sub = single ? 'Нажмите на карту, чтобы открыть её' : 'Выберите одну из трёх карт';
@@ -5918,7 +6087,7 @@ function showBreakModal() {
                     onNone: function() {}
                 });
             });
-            passB.disabled = have < passPrice;
+            passB.disabled = have < passPrice || perkParanoiaBlocks(idx);   // [PERKS] ПАРАНОЯ
             bs.push(passB);
             bs.push(addChoice('Принять карту', 'vc-btn', function() {
                 clearChoices(bs);
@@ -5928,9 +6097,75 @@ function showBreakModal() {
             }));
         }
 
+        // [PERKS] перки против негативной карты: РАЗОРВАННАЯ ЦЕПЬ, РАКИРОВКА, ЛИКЁР, ПАРАНОЯ
+        var perkCheckedId = null;
+        function perkCardHook() {
+            if (!final || final.type !== 'bad' || perkCheckedId === final.id) return false;
+            perkCheckedId = final.id;
+            var offers = [];
+            ['chain', 'paranoia', 'rack', 'liker'].forEach(function(pid) {
+                perkOwners(pid).forEach(function(o) {
+                    if (pid === 'chain' && !(final.group === 'blood_ties' && o === idx)) return;
+                    if (pid === 'paranoia' && o !== idx) return;
+                    offers.push({ o: o, pid: pid });
+                });
+            });
+            if (!offers.length) return false;
+            var badCard = final;
+            (function next(i) {
+                if (i >= offers.length) { afterFinal(); return; }
+                var off = offers[i], who = escapeHtml(escState.players[idx]);
+                var txt = 'Игроку «' + who + '» выпала негативная карта <b>' + escapeHtml(badCard.name) + '</b>.';
+                function swapTo(card, reason) {
+                    final = card;
+                    countdownSwap([reason], card, function() { afterFinal(); });
+                }
+                if (off.pid === 'liker') {
+                    perkOfferModal({
+                        idx: off.o, perkId: 'liker', text: txt + ' Снять эффект негативных карт?',
+                        choices: [
+                            { label: 'Только у владельца', value: 'self', cls: 'next-btn' },
+                            { label: 'У всех участников', value: 'all', cls: 'vc-btn gold' },
+                            { label: 'Не использовать', value: null, cls: 'vc-btn' }
+                        ],
+                        onChoice: function(sc) {
+                            if (!sc) { next(i + 1); return; }
+                            perkMarkUsed(off.o, 'liker');
+                            var targets = sc === 'all' ? escState.players.map(function(_, j) { return j; }) : [off.o];
+                            targets.forEach(function(j) { fateCancelBad(j); });
+                            if (targets.indexOf(idx) !== -1) swapTo(fateEmpty(), 'ЛИКЁР');
+                            else next(i + 1);
+                        }
+                    });
+                    return;
+                }
+                perkOfferModal({
+                    idx: off.o, perkId: off.pid, text: txt + ' Использовать перк?',
+                    onChoice: function(use) {
+                        if (!use) { next(i + 1); return; }
+                        if (off.pid === 'rack') {
+                            var g2 = fateRandom('good', FATE_INTERACTIVE.concat(['bonus_card']));
+                            if (!g2) { showToast('Не удалось подобрать положительную карту (перк не потрачен)', '#e74c3c'); next(i + 1); return; }
+                            perkMarkUsed(off.o, 'rack');
+                            swapTo(g2, 'РАКИРОВКА');
+                        } else if (off.pid === 'paranoia') {
+                            perkMarkUsed(off.o, 'paranoia');
+                            escState.perkParanoia = { owner: off.o, start: escState.perkRound };
+                            swapTo(fateEmpty(), 'ПАРАНОЯ');
+                        } else {
+                            perkMarkUsed(off.o, 'chain');
+                            swapTo(fateEmpty(), 'РАЗОРВАННАЯ ЦЕПЬ');
+                        }
+                    }
+                });
+            })(0);
+            return true;
+        }
+
         function afterFinal() {
             var g = final.group;
             if (tradeAvailable()) { showTradeOffer(); return; }
+            if (perkCardHook()) return;
             if (g === 'trump') { showTrumpChoice(); return; }
             if (g === 'out_of_script') { showTrialButton(); return; }
             if (g === 'bankrupt') { showBankruptChoice(); return; }
@@ -6344,6 +6579,780 @@ function showBreakModal() {
 // ============================================================
 // ИНИЦИАЛИЗАЦИЯ
 // ============================================================
+// ============================================================
+// ПЕРКИ ПЕРСОНАЖЕЙ
+// ============================================================
+// Картинки перков лежат в папке cards/ и называются так же, как перк: перк-эко-щит.webp и т.д.
+// (пробуются расширения webp / png / jpg). Портреты персонажей: cards/майор-гом.webp, cards/lili.webp ...
+var PERK_COOLDOWN = 1;        // после использования перк недоступен на 1 следующий выбор (перерыв)
+var PERK_PICK_COUNT = 3;      // сколько перков выбирает участник
+var PERK_IMG_DIR = 'cards/';
+var PERK_IMG_EXT = ['webp', 'png', 'jpg', 'jpeg'];
+
+var PERK_CHARACTERS = [
+ {
+  "id": "gom",
+  "name": "Майор Гом",
+  "role": "экоактивистка",
+  "story": [
+   "Предыстория",
+   "Майор Гом с юности была человеком, которого невозможно было оставить равнодушным к несправедливости. Её интерес к экологии появился ещё в детстве, когда она часто проводила время за городом и наблюдала за природой. Она болезненно воспринимала загрязнение окружающей среды и постепенно начала интересоваться деятельностью промышленных предприятий.",
+   "После получения образования она присоединилась к экологическим организациям, участвовала в общественных движениях и занималась расследованием случаев загрязнения окружающей среды. Со временем она стала одной из активных участниц местного экологического движения, организовывала протесты и собирала доказательства незаконной деятельности крупных предприятий.",
+   "Однако её принципиальность постепенно стала причиной серьёзных проблем. Во время одной из кампаний против промышленной корпорации она вместе с другими активистами попыталась добиться закрытия предприятия, которое годами загрязняло местные водоёмы.",
+   "Протест закончился столкновениями с охраной и полицией. Несколько участников движения были задержаны, а сама Майор Гом получила судебные и финансовые проблемы из-за организации незаконных акций.",
+   "После этого её репутация оказалась испорчена. Многие организации перестали сотрудничать с ней, а постоянного источника дохода у неё не осталось.",
+   "Несмотря на это, она продолжала борьбу. Однако со временем финансовое положение стало критическим: накопились долги, появились проблемы с жильём, а прежние соратники постепенно отдалились от неё.",
+   "Однажды ей предложили работу в исследовательском центре, который якобы занимался изучением воздействия промышленных загрязнителей на окружающую среду и здоровье человека. Представители Murkoff утверждали, что организация располагает огромными ресурсами и готова финансировать исследования.",
+   "Для Майор Гом это выглядело как возможность продолжить свою деятельность, получить деньги и наконец-то добиться результатов, которых она не могла достичь самостоятельно.",
+   "Она согласилась на предложение, даже не подозревая, что её убеждения и жизненный опыт станут частью психологического эксперимента.",
+   "В Синьяле она быстро поняла, что организация, обещавшая ей возможность изменить мир, сама является воплощением всего, против чего она боролась.",
+   "Теперь ей предстояло выживать среди людей, которые не видели в человеческой жизни никакой ценности.",
+   "Личная особенность: Майор Гом не переносит бессмысленную жестокость и особенно остро реагирует на издевательства над беззащитными. Даже в Синьяле она пытается сопротивляться системе, хотя понимает, насколько ничтожны её шансы."
+  ]
+ },
+ {
+  "id": "lili",
+  "name": "Lili",
+  "role": "инженер-учёная",
+  "story": [
+   "Предыстория",
+   "Lili выросла в семье учёного. Её отец был известным исследователем в той же научной области, в которой впоследствии решила работать она. С самого детства он знакомил дочь с миром науки, рассказывал о своих исследованиях, показывал лабораторное оборудование и объяснял принципы работы различных механизмов.",
+   "Для Lili отец был не просто родителем, а главным примером для подражания. Она проводила много времени в его кабинете, читала научные журналы и пыталась самостоятельно повторять простые эксперименты. Именно благодаря ему у неё появился интерес к инженерии и исследовательской деятельности.",
+   "Повзрослев, Lili поступила на инженерное направление и впоследствии получила образование в области научных исследований и разработки технических систем. Она стремилась стать специалистом не хуже своего отца, а возможно, однажды даже превзойти его достижения.",
+   "Однако научная карьера оказалась значительно сложнее, чем она ожидала. Несмотря на образование и способности, ей было трудно найти хорошо оплачиваемую работу. Многие перспективные проекты требовали финансирования, а небольшие исследовательские лаборатории не могли обеспечить стабильный доход.",
+   "После смерти отца Lili осталась с финансовыми обязательствами, которые прежде частично покрывались его заработком. Кроме того, ей хотелось продолжить некоторые незавершённые исследования отца.",
+   "Вскоре её лаборатория столкнулась с сокращением финансирования и закрылась. Lili потеряла работу, а накопившиеся долги начали становиться серьёзной проблемой.",
+   "Именно тогда ей поступило предложение от Murkoff. Организация искала талантливых инженеров и исследователей для работы в закрытом научном комплексе. Ей обещали современное оборудование, достойную зарплату и возможность заниматься исследованиями, которые были недоступны обычным научным учреждениям.",
+   "Lili согласилась, надеясь не только решить финансовые проблемы, но и продолжить научное дело своей семьи.",
+   "Однако после прибытия в Синьялу она поняла, что попала совсем не в тот исследовательский центр, который ей описывали. Её знания и навыки оказались никому не нужны в привычном смысле. Теперь она сама стала частью эксперимента.",
+   "Самым тяжёлым для неё было осознание того, что наука, которой её научил отец, здесь используется для совершенно противоположных целей.",
+   "Личная особенность: Lili до сих пор хранит небольшую вещь, принадлежавшую отцу, и воспринимает свои знания как единственное, что связывает её с прежней жизнью."
+  ]
+ },
+ {
+  "id": "despektr",
+  "name": "Despektr",
+  "role": "бывший хирург",
+  "story": [
+   "Предыстория",
+   "Despektr когда-то был талантливым хирургом, который с ранних лет мечтал заниматься медициной. Его интерес к профессии во многом был связан с матерью, которая страдала от тяжёлого хронического заболевания.",
+   "В детстве он часто видел, как мать переносит боль, проходит обследования и принимает лекарства. Он не мог понять, почему врачи не способны полностью избавить её от страданий. Именно тогда у него появилась мечта стать хирургом, чтобы однажды иметь возможность помогать ей и другим людям с похожими проблемами.",
+   "После окончания медицинского университета Despektr устроился в больницу и быстро зарекомендовал себя как перспективный специалист. Он был внимательным, точным и хладнокровным врачом, способным проводить сложные операции.",
+   "Несмотря на профессиональные успехи, его жизнь постепенно превращалась в постоянную борьбу за деньги. Лечение матери требовало огромных расходов. Лекарства, обследования, медицинские процедуры и регулярные госпитализации поглощали практически весь его заработок.",
+   "Он брал дополнительные смены, соглашался на сложные операции и практически перестал отдыхать. Его собственная жизнь отошла на второй план, поскольку он считал, что не имеет права останавливаться, пока мать нуждается в помощи.",
+   "Но со временем постоянное напряжение начало сказываться на его состоянии.",
+   "После нескольких неудачных операций и трагических случаев Despektr стал всё чаще винить себя в том, что не способен спасти всех пациентов. Постепенно он начал употреблять алкоголь, сначала пытаясь снять стресс после тяжёлых смен, а затем уже не мог обходиться без него.",
+   "Его профессиональная деятельность начала разрушаться. Он допускал ошибки, конфликтовал с коллегами и пропускал работу. В конечном итоге больница отстранила его от хирургической практики, а медицинская лицензия оказалась под угрозой.",
+   "Лишившись основного источника дохода, Despektr оказался в ещё более тяжёлом положении. Долги за лечение матери продолжали расти, а возможности заработать становились всё меньше.",
+   "В этот период он получил предложение от Murkoff. Ему обещали крупное вознаграждение за участие в закрытой медицинской программе. В документах говорилось о проведении психологических и физических испытаний, которые якобы помогали изучать реакции человеческого организма.",
+   "Despektr понимал, что предложение подозрительное, но у него практически не осталось выбора. Он согласился, рассчитывая получить достаточно денег, чтобы оплатить лечение матери и хотя бы ненадолго вернуть себе прежнюю жизнь.",
+   "Однако после прибытия в Синьялу он понял, что оказался в ловушке.",
+   "Человек, который когда-то посвятил жизнь спасению других, теперь сам стал объектом жестоких медицинских экспериментов. Его знания больше не помогали ему контролировать ситуацию, а воспоминания о матери постоянно напоминали, ради чего он вообще согласился на эту работу.",
+   "Личная особенность: Despektr особенно тяжело переносит ситуации, в которых видит страдания других людей. Несмотря на алкогольную зависимость, циничность и потерю прежнего себя, внутри него ещё сохранилось желание помогать окружающим."
+  ]
+ },
+ {
+  "id": "sugar",
+  "name": "Sugar",
+  "role": "бывший крупье казино",
+  "story": [
+   "Предыстория",
+   "Sugar выросла в семье, где деньги всегда были источником конфликтов. Её родители постоянно спорили из-за финансов, а сама она с раннего возраста мечтала о жизни, в которой не придётся беспокоиться о завтрашнем дне.",
+   "Она рано научилась общаться с людьми, замечать их слабости и подстраиваться под различные ситуации. После окончания школы устроилась работать в казино, где быстро освоила профессию крупье.",
+   "Работа ей нравилась. Sugar умела поддерживать разговор, располагать к себе посетителей и создавать впечатление, будто каждый человек за игровым столом является её хорошим знакомым.",
+   "Она хорошо зарабатывала, приобрела множество знакомств и наконец смогла позволить себе жизнь, о которой мечтала.",
+   "Но постепенно азартные игры стали частью её собственной жизни. Поначалу она просто наблюдала за посетителями, однако со временем начала делать ставки самостоятельно.",
+   "Ей нравилось чувство риска. Она была уверена, что благодаря своему опыту и умению читать людей способна предугадывать исход событий лучше остальных.",
+   "Однажды она познакомилась с постоянным посетителем казино, который предложил ей вложить деньги в перспективное предприятие. Sugar доверилась ему и вложила практически все свои накопления.",
+   "Спустя несколько месяцев выяснилось, что никакого предприятия не существовало. Мужчина исчез вместе с деньгами.",
+   "Пытаясь вернуть потерянное, Sugar начала занимать деньги и всё чаще играть, надеясь на крупный выигрыш. Однако ситуация только ухудшалась.",
+   "Вскоре руководство казино узнало о её финансовых проблемах и подозрительных связях с некоторыми посетителями. После конфликта Sugar потеряла работу.",
+   "Оставшись без постоянного заработка, с огромными долгами и практически без поддержки знакомых, она начала искать любые возможности заработать.",
+   "Именно тогда с ней связались представители Murkoff. Ей предложили участие в закрытой программе психологических исследований с высокой оплатой.",
+   "Sugar решила, что это очередная возможность выбраться из неприятностей. Она не слишком интересовалась подробностями контракта, поскольку сумма вознаграждения казалась ей достаточно привлекательной.",
+   "Но в Синьяле она впервые оказалась в ситуации, где невозможно было договориться, обмануть соперника или просто покинуть игровой стол.",
+   "Личная особенность: Sugar старается сохранять улыбку даже в опасных ситуациях. Она привыкла скрывать собственные проблемы за дружелюбием и шутками, поэтому окружающим бывает трудно понять, когда ей действительно страшно."
+  ]
+ },
+ {
+  "id": "shade",
+  "name": "Shade",
+  "role": "бывший частный детектив",
+  "story": [
+   "Предыстория",
+   "Shade никогда не был человеком, которому легко доверять. Ещё в молодости он предпочитал наблюдать за окружающими со стороны, редко рассказывал о себе и старался не привлекать лишнего внимания.",
+   "После нескольких лет работы в различных организациях, связанных с расследованиями, он решил стать частным детективом.",
+   "Его специализацией стали поиски пропавших людей, наблюдение за подозреваемыми и расследование личных дел. Shade не отличался разговорчивостью, но обладал хорошей памятью и вниманием к мелочам.",
+   "Он мог часами следить за человеком, не выдавая своего присутствия, замечал странности в поведении и быстро находил несоответствия в показаниях.",
+   "Однако однажды он взялся за расследование, которое изменило его жизнь.",
+   "К нему обратился состоятельный клиент с просьбой собрать информацию о деятельности одного влиятельного человека. Расследование оказалось гораздо опаснее, чем предполагал Shade. Вскоре он обнаружил, что за объектом наблюдения стоят люди с серьёзными связями.",
+   "После того как некоторые материалы расследования попали в чужие руки, Shade начали угрожать. Его агентство потеряло клиентов, оборудование и документы, а сам он оказался втянут в судебные разбирательства.",
+   "Чтобы оплатить адвокатов и сохранить остатки своего бизнеса, он начал занимать деньги. Долги постепенно росли, а профессиональная репутация разрушалась.",
+   "В итоге ему пришлось закрыть агентство. Он остался практически без средств к существованию.",
+   "Однажды Shade получил предложение от неизвестной организации, представившейся исследовательским учреждением. Ему предложили высокооплачиваемую работу, связанную с наблюдением за людьми, анализом поведения и обеспечением конфиденциальности.",
+   "Предложение показалось ему подозрительно знакомым, но финансовая ситуация не оставляла большого выбора.",
+   "Он согласился.",
+   "После прибытия в Синьялу Shade понял, что Murkoff заинтересовалась не столько его профессиональными навыками, сколько его психологическими особенностями. Его привычка наблюдать, скрываться и не доверять окружающим оказалась полезным материалом для экспериментов.",
+   "Вскоре он понял, что здесь невозможно оставаться незамеченным. За ним постоянно наблюдали, его действия записывали, а любое проявление самостоятельности пресекалось.",
+   "Человек, который всю жизнь пытался оставаться в тени, оказался в месте, где от него ничего нельзя было скрыть.",
+   "Личная особенность: Shade практически никогда не рассказывает о своём прошлом. Даже после долгого пребывания в Синьяле другие участники знают о нём крайне мало. Он предпочитает слушать, наблюдать и делать собственные выводы."
+  ]
+ }
+];
+
+var PERKS = [
+    { id: 'chain', char: 'gom', name: 'РАЗОРВАННАЯ ЦЕПЬ',
+      desc: 'Убирает эффект негативной карты «КРОВНЫЕ УЗЫ» (для владельца), а также убирает вариатор «СИЛЬНЕЕ ВМЕСТЕ». Одновременно можно отменить действие только одного усложнителя: карты или вариатора.' },
+    { id: 'eco', char: 'gom', name: 'ЭКО-ЩИТ',
+      desc: 'Убирает вариаторы «ЕГЕРЬ» и «БОЛЬШЕ ПРИТВОРЩИКОВ» из списка выпавших вариаторов.' },
+    { id: 'leader', char: 'gom', name: 'ПЕРЕРОЖДЁННЫЙ ЛИДЕР', alt: ['ПРЕРАЖДЕННЫЙ ЛИДЕР', 'ПРЕРОЖДЕННЫЙ ЛИДЕР'],
+      desc: 'Позволяет всей команде пропустить выбор карт судьбы, чтобы избежать их эффекта.' },
+    { id: 'kulibin', char: 'lili', name: 'КУЛИБИН',
+      desc: 'Позволяет владельцу сменить своё снаряжение на другое.' },
+    { id: 'tape', char: 'lili', name: 'СИНЯЯ ИЗОЛЕНТА',
+      desc: 'Убирает вариатор «БЕЗ ТЕХНИЧЕСКИХ ПРЕДМЕТОВ» из списка выпавших вариаторов.' },
+    { id: 'static', char: 'lili', name: 'СТАТИЧЕСКИЙ ЗАРЯД',
+      desc: 'Убирает вариаторы «БЕЗ СНАРЯЖЕНИЯ» и «УВЕЛИЧЕННАЯ ПЕРЕЗАРЯДКА СНАРЯЖЕНИЯ» из списка выпавших вариаторов.' },
+    { id: 'defib', char: 'despektr', name: 'ДЕФИБРИЛЛЯТОР',
+      desc: 'Даёт возможность вернуться в испытание ещё раз при проигрыше всех участников.' },
+    { id: 'liker', char: 'despektr', name: 'ЛИКЁР',
+      desc: 'Снимает эффект всех негативных карт — у владельца или у всех участников (выбор за владельцем).' },
+    { id: 'heart', char: 'despektr', name: 'ПОКА БЬЁТСЯ СЕРДЦЕ',
+      desc: 'Убирает вариаторы «БЕЗ МЕДИЦИНСКИХ СНАРЯЖЕНИЙ» и «БЕЗ РЕЦЕПТОВ». Если выпали оба, отменить можно только один из них.' },
+    { id: 'rack', char: 'sugar', name: 'РАКИРОВКА',
+      desc: 'Меняет эффект негативной карты на положительный для владельца или одного участника команды (выбор за владельцем).' },
+    { id: 'bluff', char: 'sugar', name: 'БЛЕФ',
+      desc: 'Позволяет владельцу отменить один нежелательный вариатор для следующего испытания.' },
+    { id: 'fish', char: 'sugar', name: 'СЧАСТЛИВЫЙ ФИШ',
+      desc: 'Позволяет владельцу сменить все свои карты судьбы с положительным эффектом на другие.' },
+    { id: 'seen', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
+      desc: 'Позволяет увидеть свои карты и карты всех напарников по команде. После просмотра карты «ПУСТО!» и карты с негативным эффектом сразу сгорают — остаются только карты с положительным эффектом.' },
+    { id: 'paranoia', char: 'shade', name: 'ПАРАНОЯ',
+      desc: 'Позволяет владельцу отказаться от эффекта одной негативной карты. Кроме того, другие игроки не могут передавать свои карты и ставить свои усложнения на 2 следующих выбора.' },
+    { id: 'case', char: 'shade', name: 'ДЕЛО РАСКРЫТО',
+      desc: 'Позволяет сменить карту (задание) для следующего испытания.' }
+];
+
+function perkSlugs(p) {
+    var names = [p.name].concat(p.alt || []), out = [];
+    names.forEach(function(n) {
+        var s = 'перк-' + n.toLowerCase().replace(/\s+/g, '-');
+        [s, s.replace(/ё/g, 'е')].forEach(function(x) { if (out.indexOf(x) === -1) out.push(x); });
+    });
+    return out;
+}
+PERKS.forEach(function(p) { p.files = perkSlugs(p); });
+PERK_CHARACTERS.forEach(function(c) {
+    c.perks = PERKS.filter(function(p) { return p.char === c.id; }).map(function(p) { return p.id; });
+    var base = c.name.toLowerCase().replace(/\s+/g, '-');
+    c.files = [base, 'персонаж-' + base];
+});
+
+function perkById(id) { return PERKS.filter(function(p) { return p.id === id; })[0] || null; }
+function perkCharById(id) { return PERK_CHARACTERS.filter(function(c) { return c.id === id; })[0] || null; }
+
+// ---------- состояние перков ----------
+function perkEnsure() {
+    if (!escState.perks) escState.perks = {};
+    if (!escState.perkUse) escState.perkUse = {};
+    if (typeof escState.perkRound !== 'number') escState.perkRound = 0;
+}
+function perkOf(idx) { perkEnsure(); return escState.perks[idx] || []; }
+// сколько выборов осталось до перезарядки (0 — перк готов)
+function perkCooldownLeft(idx, id) {
+    perkEnsure();
+    var u = escState.perkUse[idx] && escState.perkUse[idx][id];
+    if (u == null) return 0;
+    return Math.max(0, u + PERK_COOLDOWN + 1 - escState.perkRound);
+}
+function perkReady(idx, id) { return perkOf(idx).indexOf(id) !== -1 && perkCooldownLeft(idx, id) === 0; }
+function perkOwners(id) {
+    var r = [];
+    escState.players.forEach(function(_, i) { if (perkReady(i, id)) r.push(i); });
+    return r;
+}
+function perkMarkUsed(idx, id) {
+    perkEnsure();
+    if (!escState.perkUse[idx]) escState.perkUse[idx] = {};
+    escState.perkUse[idx][id] = escState.perkRound;
+    var p = perkById(id);
+    showToast('Перк «' + p.name + '» использован: ' + escState.players[idx] + ' · перезарядка 1 выбор', '#8e44ad');
+}
+function perkParanoiaActive() {
+    var p = escState.perkParanoia;
+    return !!(p && escState.perkRound > p.start && escState.perkRound <= p.start + 2);
+}
+function perkParanoiaBlocks(idx) { return perkParanoiaActive() && idx !== escState.perkParanoia.owner; }
+
+function perkNorm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+
+// ---------- картинки ----------
+function perkImgEl(bases, alt, cls) {
+    var wrap = document.createElement('span');
+    wrap.className = 'perk-img ' + (cls || '');
+    var fb = document.createElement('i');
+    fb.className = 'fas fa-star perk-img-fb';
+    wrap.appendChild(fb);
+    var cands = [];
+    bases.forEach(function(b) { PERK_IMG_EXT.forEach(function(e) { cands.push(PERK_IMG_DIR + b + '.' + e); }); });
+    var k = 0, img = document.createElement('img');
+    img.alt = alt || '';
+    img.onerror = function() { k++; if (k < cands.length) img.src = cands[k]; else img.style.display = 'none'; };
+    img.src = cands[0];
+    wrap.appendChild(img);
+    return wrap;
+}
+function perkIcon(p, cls, ownerIdx) {
+    var el = perkImgEl(p.files, p.name, cls);
+    el.setAttribute('data-perk-tip', p.id);
+    if (ownerIdx != null) el.setAttribute('data-perk-owner', ownerIdx);
+    return el;
+}
+
+// ---------- подсказка при наведении ----------
+(function perkTipInit() {
+    var tip = null;
+    function get() {
+        if (!tip) { tip = document.createElement('div'); tip.id = 'perkTip'; document.body.appendChild(tip); }
+        return tip;
+    }
+    document.addEventListener('mouseover', function(e) {
+        var el = e.target.closest && e.target.closest('[data-perk-tip]');
+        if (!el) return;
+        var p = perkById(el.getAttribute('data-perk-tip'));
+        if (!p) return;
+        var ch = perkCharById(p.char);
+        var own = el.getAttribute('data-perk-owner');
+        var status = '';
+        if (own !== null && own !== '') {
+            var left = perkCooldownLeft(parseInt(own, 10), p.id);
+            status = left > 0
+                ? '<div class="pt-status cd"><i class="fas fa-hourglass-half"></i> Перезарядка: доступен через ' + left + ' выб.</div>'
+                : '<div class="pt-status ok"><i class="fas fa-check-circle"></i> Готов к использованию</div>';
+        }
+        var t = get();
+        t.innerHTML = '<div class="pt-type">[ПЕРК]</div><div class="pt-name">' + escapeHtml(p.name) + '</div>' +
+            '<div class="pt-char"><i class="fas fa-user"></i> ' + escapeHtml(ch.name) + '</div>' +
+            '<div class="pt-desc">' + escapeHtml(p.desc) + '</div>' + status;
+        t.style.display = 'block';
+        var r = el.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
+        var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+        var y = r.top - th - 10;
+        if (y < 8) y = r.bottom + 10;
+        t.style.left = x + 'px';
+        t.style.top = y + 'px';
+    });
+    document.addEventListener('mouseout', function(e) {
+        var el = e.target.closest && e.target.closest('[data-perk-tip]');
+        if (el && tip) tip.style.display = 'none';
+    });
+})();
+
+// ---------- окно «использовать перк?» ----------
+//   o: { idx, perkId, text, choices: [{label, value, cls}], onChoice(value) }
+function perkOfferModal(o) {
+    var p = perkById(o.perkId), ch = perkCharById(p.char);
+    var ov = document.createElement('div');
+    ov.className = 'fate-intro-overlay perk-offer-ov';
+    ov.style.zIndex = '4200';
+    ov.innerHTML =
+        '<div class="fate-intro perk-offer">' +
+            '<div class="perk-offer-img"></div>' +
+            '<div class="perk-offer-tag">ПЕРК · ' + escapeHtml(ch.name) + '</div>' +
+            '<h2>' + escapeHtml(p.name) + '</h2>' +
+            '<div class="perk-offer-owner"><i class="fas fa-user"></i> ' + escapeHtml(escState.players[o.idx]) + '</div>' +
+            '<div class="perk-offer-desc">' + escapeHtml(p.desc) + '</div>' +
+            (o.text ? '<div class="perk-offer-ctx">' + o.text + '</div>' : '') +
+            '<div class="perk-offer-btns"></div>' +
+        '</div>';
+    ov.querySelector('.perk-offer-img').appendChild(perkImgEl(p.files, p.name, 'big'));
+    var box = ov.querySelector('.perk-offer-btns');
+    var choices = o.choices || [
+        { label: '<i class="fas fa-bolt"></i> Использовать', value: true, cls: 'next-btn' },
+        { label: 'Не использовать', value: false, cls: 'vc-btn' }
+    ];
+    choices.forEach(function(c) {
+        var b = document.createElement('button');
+        b.className = c.cls || 'vc-btn';
+        b.innerHTML = c.label;
+        b.addEventListener('click', function() { ov.remove(); o.onChoice(c.value); });
+        box.appendChild(b);
+    });
+    document.body.appendChild(ov);
+}
+
+// ============================================================
+// ВЫБОР ПЕРКОВ (истории + перки)
+// ============================================================
+function perkEl(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+}
+
+function renderPerkPicker(root, idx, onDone) {
+    var st = { view: 'story', ch: 0, sel: [] };
+    var player = escState.players[idx];
+    var selbar = null;
+
+    function toggle(id) {
+        var i = st.sel.indexOf(id);
+        if (i !== -1) st.sel.splice(i, 1);
+        else if (st.sel.length < PERK_PICK_COUNT) st.sel.push(id);
+        else { showToast('Уже выбрано ' + PERK_PICK_COUNT + ' перка — уберите один', '#e74c3c'); return; }
+        refresh();
+    }
+
+    function chip(p, withName) {
+        var d = perkEl('div', 'perk-pick');
+        d.setAttribute('data-id', p.id);
+        d.appendChild(perkIcon(p, 'chip'));
+        if (withName) d.appendChild(perkEl('div', 'perk-pick-name', escapeHtml(p.name)));
+        d.addEventListener('click', function() { toggle(p.id); });
+        return d;
+    }
+
+    function refresh() {
+        root.querySelectorAll('.perk-pick').forEach(function(el) {
+            el.classList.toggle('selected', st.sel.indexOf(el.getAttribute('data-id')) !== -1);
+        });
+        if (!selbar) return;
+        selbar.querySelector('.perk-slots').innerHTML = '';
+        var slots = selbar.querySelector('.perk-slots');
+        for (var k = 0; k < PERK_PICK_COUNT; k++) {
+            var s = perkEl('div', 'perk-slot');
+            var pid = st.sel[k];
+            if (pid) {
+                (function(p) {
+                    s.classList.add('filled');
+                    s.appendChild(perkIcon(p, 'slot'));
+                    s.appendChild(perkEl('span', 'perk-slot-name', escapeHtml(p.name)));
+                    s.title = 'Нажмите, чтобы убрать';
+                    s.addEventListener('click', function() { toggle(p.id); });
+                })(perkById(pid));
+            } else {
+                s.innerHTML = '<span class="perk-slot-empty">пусто</span>';
+            }
+            slots.appendChild(s);
+        }
+        selbar.querySelector('.perk-count').textContent = 'Выбрано ' + st.sel.length + ' из ' + PERK_PICK_COUNT;
+        selbar.querySelector('.perk-confirm').disabled = st.sel.length !== PERK_PICK_COUNT;
+    }
+
+    function confirmPick() {
+        var ov = perkEl('div', 'fate-intro-overlay');
+        ov.style.zIndex = '4200';
+        ov.innerHTML = '<div class="fate-intro perk-offer"><h2>Подтвердить выбор?</h2>' +
+            '<div class="perk-offer-desc">Выбранные перки нельзя будет поменять до полного завершения эскалации.</div>' +
+            '<div class="perk-offer-btns"></div></div>';
+        var box = ov.querySelector('.perk-offer-btns');
+        var ok = perkEl('button', 'next-btn', 'Подтвердить');
+        var no = perkEl('button', 'vc-btn', 'Назад');
+        ok.addEventListener('click', function() {
+            ov.remove();
+            perkEnsure();
+            escState.perks[idx] = st.sel.slice();
+            showToast('Перки выбраны: ' + player, '#8e44ad');
+            onDone();
+        });
+        no.addEventListener('click', function() { ov.remove(); });
+        box.appendChild(ok); box.appendChild(no);
+        document.body.appendChild(ov);
+    }
+
+    function draw() {
+        root.innerHTML = '';
+        var box = perkEl('div', 'perk-picker');
+        box.appendChild(perkEl('div', 'perk-picker-head',
+            '<i class="fas fa-user"></i> ' + escapeHtml(player) + ' — выберите ' + PERK_PICK_COUNT + ' перка'));
+
+        if (st.view === 'story') {
+            var ch = PERK_CHARACTERS[st.ch];
+            var story = perkEl('div', 'perk-story');
+            var left = perkEl('button', 'perk-arrow left', '<i class="fas fa-chevron-left"></i>');
+            var right = perkEl('button', 'perk-arrow right', '<i class="fas fa-chevron-right"></i>');
+            left.title = 'Предыдущий персонаж'; right.title = 'Следующий персонаж';
+            left.addEventListener('click', function() { st.ch = (st.ch + PERK_CHARACTERS.length - 1) % PERK_CHARACTERS.length; draw(); });
+            right.addEventListener('click', function() { st.ch = (st.ch + 1) % PERK_CHARACTERS.length; draw(); });
+
+            var main = perkEl('div', 'perk-story-main');
+            var portrait = perkEl('div', 'perk-portrait');
+            portrait.appendChild(perkImgEl(ch.files, ch.name, 'portrait'));
+            portrait.appendChild(perkEl('div', 'perk-portrait-name', escapeHtml(ch.name)));
+            portrait.appendChild(perkEl('div', 'perk-portrait-role', escapeHtml(ch.role)));
+            main.appendChild(portrait);
+
+            var scroll = perkEl('div', 'perk-story-scroll');
+            scroll.appendChild(perkEl('h3', '', escapeHtml(ch.name) + ' <span>— ' + escapeHtml(ch.role) + '</span>'));
+            ch.story.forEach(function(t) {
+                if (t === 'Предыстория') scroll.appendChild(perkEl('h4', '', 'Предыстория'));
+                else if (t.indexOf('Личная особенность') === 0) scroll.appendChild(perkEl('p', 'perk-trait', escapeHtml(t)));
+                else scroll.appendChild(perkEl('p', '', escapeHtml(t)));
+            });
+            scroll.appendChild(perkEl('div', 'perk-divider', '<span>ПЕРКИ</span>'));
+            var row = perkEl('div', 'perk-row');
+            ch.perks.forEach(function(id) { row.appendChild(chip(perkById(id), true)); });
+            scroll.appendChild(row);
+            main.appendChild(scroll);
+
+            story.appendChild(left); story.appendChild(main); story.appendChild(right);
+            box.appendChild(story);
+
+            var dots = perkEl('div', 'perk-dots');
+            PERK_CHARACTERS.forEach(function(c, i) {
+                var dt = perkEl('button', 'perk-dot' + (i === st.ch ? ' on' : ''));
+                dt.title = c.name;
+                dt.addEventListener('click', function() { st.ch = i; draw(); });
+                dots.appendChild(dt);
+            });
+            box.appendChild(dots);
+        } else {
+            var grid = perkEl('div', 'perk-grid');
+            PERK_CHARACTERS.forEach(function(c) {
+                var col = perkEl('div', 'perk-col');
+                col.appendChild(perkEl('div', 'perk-col-title', escapeHtml(c.name)));
+                c.perks.forEach(function(id) { col.appendChild(chip(perkById(id), true)); });
+                grid.appendChild(col);
+            });
+            box.appendChild(grid);
+        }
+
+        selbar = perkEl('div', 'perk-selbar',
+            '<div class="perk-slots"></div><div class="perk-selbar-right"><div class="perk-count"></div>' +
+            '<div class="perk-btns"></div></div>');
+        var btns = selbar.querySelector('.perk-btns');
+        var sw = perkEl('button', 'back-btn',
+            st.view === 'story' ? 'Пропустить <i class="fas fa-forward"></i>' : '<i class="fas fa-book-open"></i> К историям');
+        sw.addEventListener('click', function() { st.view = st.view === 'story' ? 'grid' : 'story'; draw(); });
+        var cf = perkEl('button', 'next-btn perk-confirm', 'Подтвердить →');
+        cf.addEventListener('click', confirmPick);
+        btns.appendChild(sw); btns.appendChild(cf);
+        box.appendChild(selbar);
+
+        root.appendChild(box);
+        refresh();
+    }
+    draw();
+}
+
+// шаг 5.5 — выбор перков по очереди для каждого игрока
+function renderEscPerks() {
+    perkEnsure();
+    var container = document.getElementById('escPerksContent');
+    if (!container) { generateEscResult(); return; }
+    container.innerHTML = '';
+    var idx = -1;
+    for (var i = 0; i < escState.players.length; i++) {
+        if (perkOf(i).length < PERK_PICK_COUNT) { idx = i; break; }
+    }
+    if (idx === -1) { generateEscResult(); return; }
+    escState.currentStep = 5.5;
+    var sub = document.getElementById('escPerksSubtitle');
+    if (sub) sub.innerHTML = 'Перки для <strong style="color:#e16d48;">' + escapeHtml(escState.players[idx]) +
+        '</strong> — выберите ' + PERK_PICK_COUNT + ' из 15. Менять их нельзя до полного завершения эскалации';
+    renderPerkPicker(container, idx, function() { renderEscPerks(); });
+}
+
+// выбор перков для игрока, добавленного во время эскалации
+function openCatchUpPerksModal() {
+    var idx = escState.pendingNewPlayer.index;
+    var ov = perkEl('div', 'perk-overlay');
+    ov.id = 'catchUpModal';
+    var box = perkEl('div', 'perk-overlay-box');
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    renderPerkPicker(box, idx, function() { ov.remove(); processCatchUpQueue(); });
+}
+
+// ============================================================
+// ПЕРКИ В БЛОКЕ «УЧАСТНИКИ»
+// ============================================================
+function perkBlockEl(idx) {
+    var wrap = perkEl('div', 'perk-block');
+    wrap.appendChild(perkEl('div', 'perk-block-title', '<i class="fas fa-star"></i> Перки'));
+    var row = perkEl('div', 'perk-block-row');
+    var ids = perkOf(idx);
+    if (!ids.length) row.appendChild(perkEl('div', 'perk-block-empty', 'не выбраны'));
+    ids.forEach(function(id) {
+        var p = perkById(id), left = perkCooldownLeft(idx, id);
+        var it = perkEl('div', 'perk-block-item' + (left > 0 ? ' cooldown' : ''));
+        it.appendChild(perkIcon(p, 'mini', idx));
+        it.appendChild(perkEl('div', 'perk-block-name', escapeHtml(p.name)));
+        it.appendChild(perkEl('div', 'perk-block-state', left > 0 ? 'ещё ' + left + ' выб.' : 'готов'));
+        row.appendChild(it);
+    });
+    wrap.appendChild(row);
+    if (perkParanoiaActive() && escState.perkParanoia.owner === idx) {
+        wrap.appendChild(perkEl('div', 'perk-block-note', '<i class="fas fa-eye"></i> ПАРАНОЯ активна: другие игроки не могут передавать карты и ставить усложнения'));
+    }
+    return wrap;
+}
+function perkHeaderIcons(toggle, idx) {
+    var ids = perkOf(idx);
+    if (!ids.length) return;
+    var holder = perkEl('span', 'perk-head-icons');
+    ids.forEach(function(id) { holder.appendChild(perkIcon(perkById(id), 'tiny' + (perkCooldownLeft(idx, id) > 0 ? ' cd' : ''), idx)); });
+    var left = toggle.firstElementChild;
+    if (left) left.appendChild(holder);
+}
+
+// ============================================================
+// ЛОГИКА ПЕРКОВ
+// ============================================================
+// --- 1. Перед испытанием: ДЕЛО РАСКРЫТО (смена испытания) ---
+function perkPhaseTrial(done) {
+    perkEnsure();
+    var declined = {};
+    (function loop() {
+        var owners = perkOwners('case').filter(function(i) { return !declined[i]; });
+        if (!owners.length || !escState.trial) { done(); return; }
+        var idx = owners[0];
+        declined[idx] = true;
+        perkOfferModal({
+            idx: idx, perkId: 'case',
+            text: 'Выпало испытание: <b>' + escapeHtml(escState.trial.name) + '</b> · ' + escapeHtml(escState.map ? escState.map.name : '') + '. Сменить его?',
+            onChoice: function(use) {
+                if (use) {
+                    var old = escState.trial.name;
+                    var sel = getMapAndTrial(escState.level);
+                    if (sel && sel.trial && sel.trial.name !== old) {
+                        escState.map = { name: sel.mapName, image: sel.mapImage };
+                        escState.trial = sel.trial;
+                        perkMarkUsed(idx, 'case');
+                        showToast('Новое испытание: «' + sel.trial.name + '»', '#2ecc71');
+                    } else {
+                        showToast('Не удалось подобрать другое испытание (перк не потрачен)', '#e74c3c');
+                    }
+                }
+                loop();
+            }
+        });
+    })();
+}
+
+// --- 2. Вариаторы: РАЗОРВАННАЯ ЦЕПЬ, ЭКО-ЩИТ, СИНЯЯ ИЗОЛЕНТА, СТАТИЧЕСКИЙ ЗАРЯД, ПОКА БЬЁТСЯ СЕРДЦЕ, БЛЕФ ---
+var PERK_VAR_RULES = {
+    chain:  ['сильнее вместе'],
+    eco:    ['егерь', 'больше притворщиков'],
+    tape:   ['без технических предметов', 'без технических снаряжений'],
+    static: ['без снаряжения', 'увеличенная перезарядка снаряжения'],
+    heart:  ['без медицинских снаряжений', 'без медицинских снаряжении', 'без медицинских предметов', 'без рецептов']
+};
+var PERK_VAR_ORDER = ['chain', 'eco', 'tape', 'static', 'heart', 'bluff'];
+
+function perkVarMatches(id) {
+    var rule = PERK_VAR_RULES[id];
+    return (escState.variators || []).filter(function(v) { return rule.indexOf(perkNorm(v.name)) !== -1; });
+}
+function perkRemoveVariators(list) {
+    var names = list.map(function(v) { return v.name; });
+    escState.variators = escState.variators.filter(function(v) { return names.indexOf(v.name) === -1; });
+    showToast('Убраны вариаторы: ' + names.join(', '), '#2ecc71');
+}
+function perkVarLocked(v) {
+    return v.name === 'Психохирургия' || v.name === 'Двойные задания' || isLateLockedVariator(v);
+}
+
+function perkPhaseVariators(done) {
+    perkEnsure();
+    var declined = {};
+    (function loop() {
+        var found = null;
+        PERK_VAR_ORDER.forEach(function(pid) {
+            if (found) return;
+            perkOwners(pid).forEach(function(idx) {
+                if (found || declined[idx + ':' + pid]) return;
+                if (pid === 'bluff') {
+                    if ((escState.variators || []).some(function(v) { return !perkVarLocked(v); })) found = { idx: idx, pid: pid };
+                } else if (perkVarMatches(pid).length) found = { idx: idx, pid: pid };
+            });
+        });
+        if (!found) { done(); return; }
+        declined[found.idx + ':' + found.pid] = true;
+        var idx = found.idx, pid = found.pid;
+
+        if (pid === 'bluff') {
+            var cand = escState.variators.filter(function(v) { return !perkVarLocked(v); });
+            var choices = cand.map(function(v) { return { label: escapeHtml(v.name), value: v.name, cls: 'vc-btn gold' }; });
+            choices.push({ label: 'Не использовать', value: null, cls: 'vc-btn' });
+            perkOfferModal({
+                idx: idx, perkId: pid, choices: choices,
+                text: 'Выберите вариатор, который нужно отменить на это испытание:',
+                onChoice: function(name) {
+                    if (name) {
+                        var v = escState.variators.filter(function(x) { return x.name === name; })[0];
+                        if (v) { perkRemoveVariators([v]); perkMarkUsed(idx, pid); }
+                    }
+                    loop();
+                }
+            });
+            return;
+        }
+
+        var m = perkVarMatches(pid);
+        if (pid === 'heart' && m.length > 1) {
+            // выпали оба — можно отменить только один
+            var ch2 = m.map(function(v) { return { label: 'Убрать «' + escapeHtml(v.name) + '»', value: v.name, cls: 'vc-btn gold' }; });
+            ch2.push({ label: 'Не использовать', value: null, cls: 'vc-btn' });
+            perkOfferModal({
+                idx: idx, perkId: pid, choices: ch2,
+                text: 'Выпали оба вариатора. Отменить можно только один:',
+                onChoice: function(name) {
+                    if (name) {
+                        var v = m.filter(function(x) { return x.name === name; })[0];
+                        perkRemoveVariators([v]); perkMarkUsed(idx, pid);
+                    }
+                    loop();
+                }
+            });
+            return;
+        }
+        perkOfferModal({
+            idx: idx, perkId: pid,
+            text: 'Выпали вариаторы: <b>' + m.map(function(v) { return escapeHtml(v.name); }).join(', ') + '</b>. Убрать их?',
+            onChoice: function(use) {
+                if (use) { perkRemoveVariators(m); perkMarkUsed(idx, pid); }
+                loop();
+            }
+        });
+    })();
+}
+
+// --- 3. Перед выбором (перерыв): КУЛИБИН, СЧАСТЛИВЫЙ ФИШ ---
+function perkPickEquipment(idx, cb) {
+    var cur = escState.equipSelections[idx];
+    var list = (typeof equipmentData !== 'undefined' ? equipmentData : []).filter(function(e) { return e.name !== cur; });
+    var ov = perkEl('div', 'fate-intro-overlay');
+    ov.style.zIndex = '4300';
+    ov.innerHTML = '<div class="fate-intro perk-offer" style="max-width:720px;"><h2>КУЛИБИН</h2>' +
+        '<div class="perk-offer-desc">Выберите новое снаряжение для «' + escapeHtml(escState.players[idx]) + '» (сейчас: ' + escapeHtml(cur || '—') + ')</div>' +
+        '<div class="perk-eq-grid"></div><div class="perk-offer-btns"></div></div>';
+    var grid = ov.querySelector('.perk-eq-grid'), chosen = null;
+    list.forEach(function(eq) {
+        var c = perkEl('div', 'perk-eq');
+        c.innerHTML = '<img src="' + eq.image + '" alt="" onerror="this.style.display=\'none\'"><div>' + escapeHtml(eq.name) + '</div>';
+        c.addEventListener('click', function() {
+            grid.querySelectorAll('.perk-eq').forEach(function(x) { x.classList.remove('sel'); });
+            c.classList.add('sel'); chosen = eq.name; ok.disabled = false;
+        });
+        grid.appendChild(c);
+    });
+    var box = ov.querySelector('.perk-offer-btns');
+    var ok = perkEl('button', 'next-btn', 'Сменить'); ok.disabled = true;
+    var no = perkEl('button', 'vc-btn', 'Отмена');
+    ok.addEventListener('click', function() { ov.remove(); cb(chosen); });
+    no.addEventListener('click', function() { ov.remove(); cb(null); });
+    box.appendChild(ok); box.appendChild(no);
+    document.body.appendChild(ov);
+}
+
+function perkGoodCards(idx) {
+    return fateActive(idx).filter(function(c) { return c.type === 'good' && c.group !== 'bonus_card'; });
+}
+
+function perkPhaseBreak(done) {
+    perkEnsure();
+    var declined = {};
+    (function loop() {
+        var found = null;
+        escState.players.forEach(function(_, idx) {
+            if (found) return;
+            if (perkReady(idx, 'kulibin') && !declined[idx + ':kulibin']) found = { idx: idx, pid: 'kulibin' };
+            else if (perkReady(idx, 'fish') && !declined[idx + ':fish'] && perkGoodCards(idx).length) found = { idx: idx, pid: 'fish' };
+        });
+        if (!found) { done(); return; }
+        declined[found.idx + ':' + found.pid] = true;
+        var idx = found.idx, pid = found.pid;
+        if (pid === 'kulibin') {
+            perkOfferModal({
+                idx: idx, perkId: pid,
+                text: 'Текущее снаряжение: <b>' + escapeHtml(escState.equipSelections[idx] || '—') + '</b>. Сменить его на другое?',
+                onChoice: function(use) {
+                    if (!use) { loop(); return; }
+                    perkPickEquipment(idx, function(name) {
+                        if (name) {
+                            escState.equipSelections[idx] = name;
+                            perkMarkUsed(idx, pid);
+                        }
+                        loop();
+                    });
+                }
+            });
+        } else {
+            var cards = perkGoodCards(idx);
+            perkOfferModal({
+                idx: idx, perkId: pid,
+                text: 'Положительные карты: <b>' + cards.map(function(c) { return escapeHtml(c.name); }).join(', ') + '</b>. Сменить их на другие?',
+                onChoice: function(use) {
+                    if (use) {
+                        var res = [];
+                        cards.forEach(function(c) {
+                            var n = fateRandom('good', FATE_INTERACTIVE.concat(['bonus_card', c.group]));
+                            fateRemoveCard(idx, c);
+                            if (n) { fateGive(idx, n); res.push(n.name); }
+                        });
+                        perkMarkUsed(idx, pid);
+                        showToast('СЧАСТЛИВЫЙ ФИШ: ' + (res.join(', ') || 'карты сняты'), '#2ecc71');
+                    }
+                    loop();
+                }
+            });
+        }
+    })();
+}
+
+// --- 4. ПЕРЕРОЖДЁННЫЙ ЛИДЕР: команда пропускает выбор карт судьбы ---
+function perkOfferLeader(cb) {
+    var owners = perkOwners('leader');
+    (function next(i) {
+        if (i >= owners.length) { cb(false); return; }
+        perkOfferModal({
+            idx: owners[i], perkId: 'leader',
+            text: 'Начинается выбор карт судьбы. Пропустить его всей командой?',
+            onChoice: function(use) {
+                if (use) { perkMarkUsed(owners[i], 'leader'); cb(true); } else next(i + 1);
+            }
+        });
+    })(0);
+}
+
+// --- 5. Я ВСЁ ВИДЕЛ: показать карты и сжечь пустые / негативные ---
+function perkSeeAll(idx, draw) {
+    var good = draw.filter(function(c) { return c.type === 'good'; });
+    var keep = good.length ? good : draw;
+    openPeekOverlay('Я ВСЁ ВИДЕЛ', 'Ваши карты. «ПУСТО!» и негативные карты сгорают — остаются только положительные', draw);
+    escState.fatePrepared = escState.fatePrepared || {};
+    escState.players.forEach(function(nick, t) {
+        if (t === idx) return;
+        var prep = escState.fatePrepared[t] || getFateCardDraw({ excludeGroups: escState.reprieve ? ['reprieve'] : [] });
+        var g = prep.filter(function(c) { return c.type === 'good'; });
+        escState.fatePrepared[t] = g.length ? g : prep;
+        openPeekOverlay('Я ВСЁ ВИДЕЛ', 'Карты игрока «' + nick + '». «ПУСТО!» и негативные карты сгорают — останутся только положительные', prep);
+    });
+    return keep;
+}
+
+// --- 6. ДЕФИБРИЛЛЯТОР: все участники проиграли ---
+function perkOfferDefib(cb) {
+    var owners = perkOwners('defib');
+    (function next(i) {
+        if (i >= owners.length) { cb(false); return; }
+        perkOfferModal({
+            idx: owners[i], perkId: 'defib',
+            text: 'Все участники проиграли испытание. Вернуться в него ещё раз?',
+            onChoice: function(use) {
+                if (use) { perkMarkUsed(owners[i], 'defib'); cb(true); } else next(i + 1);
+            }
+        });
+    })(0);
+}
+function perkSetupInfoModal() {
+    var row = document.getElementById('infoDefibRow'), chk = document.getElementById('infoDefibChk');
+    if (chk) chk.checked = false;
+    if (row) row.style.display = perkOwners('defib').length ? '' : 'none';
+}
+
 function initEscalation() {
     if (!checkDataLoaded()) {
         var checkInterval = setInterval(function() {
@@ -6371,6 +7380,9 @@ function checkSavedOnStart() {
                 } else if (escState.currentStep === 5) {
                     goToEscStep(5);
                     renderEscAmps();
+                } else if (escState.currentStep === 5.5) {
+                    goToEscStep(5.5);
+                    renderEscPerks();
                 } else if (escState.currentStep >= 6 && escState.trial && escState.map) {
                     document.querySelectorAll('.step-container').forEach(function(el) { el.classList.add('hidden'); });
                     // сначала готовим карточку испытания (она скрывает блок), потом показываем
@@ -6570,6 +7582,22 @@ function doInit() {
                 alert('Выберите оценку для каждого игрока.');
                 return;
             }
+            // [PERKS] ДЕФИБРИЛЛЯТОР: все участники проиграли
+            var defibChk = document.getElementById('infoDefibChk');
+            if (defibChk && defibChk.checked && !infoFormState._defibAsked) {
+                infoFormState._defibAsked = true;
+                perkOfferDefib(function(used) {
+                    if (used) {
+                        infoFormState._defibAsked = false;
+                        closeInfoModal();
+                        showToast('ДЕФИБРИЛЛЯТОР: испытание проходится ещё раз', '#8e44ad');
+                    } else {
+                        infoModalSave.click();
+                    }
+                });
+                return;
+            }
+            infoFormState._defibAsked = false;
             var pointsParts = awardTrialPoints();
 
             var record = {
