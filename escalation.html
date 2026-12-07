@@ -1919,6 +1919,12 @@
         .perk-btns { display:flex; gap:10px; }
         .perk-confirm:disabled { opacity:.4; cursor:not-allowed; }
 
+        .perk-intro { background:rgba(0,0,0,.28); border:1px solid rgba(220,90,50,.12); border-radius:18px; padding:22px 26px; text-align:left; }
+        .perk-intro h3 { text-align:center; color:#e16d48; margin:0 0 16px; font-size:1.3rem; letter-spacing:1px; }
+        .perk-intro-item { display:flex; gap:14px; margin-bottom:14px; }
+        .perk-intro-ic { width:40px; height:40px; flex-shrink:0; border-radius:50%; background:rgba(220,90,50,.15); color:#e16d48; display:flex; align-items:center; justify-content:center; }
+        .perk-intro-item h4 { margin:0 0 3px; color:#ffbc9a; font-size:.95rem; }
+        .perk-intro-item p { margin:0; color:#c2b9d4; font-size:.85rem; line-height:1.55; }
         .perk-overlay { position:fixed; inset:0; z-index:3500; background:rgba(0,0,0,.9); display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto; }
         .perk-overlay-box { width:100%; max-width:1050px; margin:auto; background:linear-gradient(145deg,#1a1a2e,#2a1a3e); border:1px solid rgba(220,90,50,.4); border-radius:24px; padding:24px; }
 
@@ -6705,31 +6711,31 @@ var PERK_CHARACTERS = [
 ];
 
 var PERKS = [
-    { id: 'chain', img: 'cards/перк-разорванная цепь.webp', char: 'gom', name: 'РАЗОРВАННАЯ ЦЕПЬ',
+    { id: 'chain', img: 'cards/перк-разорваннаяцепь.webp', char: 'gom', name: 'РАЗОРВАННАЯ ЦЕПЬ',
       desc: 'Убирает эффект негативной карты «КРОВНЫЕ УЗЫ» (для владельца), а также убирает вариатор «СИЛЬНЕЕ ВМЕСТЕ». Одновременно можно отменить действие только одного усложнителя: карты или вариатора.' },
-    { id: 'eco', img: 'cards/перк-эко-щит.webp', char: 'gom', name: 'ЭКО-ЩИТ',
+    { id: 'eco', img: 'cards/перк-экощит.webp', char: 'gom', name: 'ЭКО-ЩИТ',
       desc: 'Убирает вариаторы «ЕГЕРЬ» и «БОЛЬШЕ ПРИТВОРЩИКОВ» из списка выпавших вариаторов.' },
-    { id: 'leader', img: 'cards/перк-прирожденный лидер.webp', char: 'gom', name: 'ПРИРОЖДЕННЫЙ ЛИДЕР', alt: ['ПРИРОЖДЁННЫЙ ЛИДЕР'],
+    { id: 'leader', img: 'cards/перк-прирожденныйлидер.webp', char: 'gom', name: 'ПРИРОЖДЕННЫЙ ЛИДЕР', alt: ['ПРИРОЖДЁННЫЙ ЛИДЕР'],
       desc: 'Позволяет всей команде пропустить выбор карт судьбы, чтобы избежать их эффекта.' },
     { id: 'kulibin', img: 'cards/перк-кулибин.webp', char: 'lili', name: 'КУЛИБИН',
       desc: 'Позволяет владельцу сменить своё снаряжение на другое.' },
-    { id: 'tape', img: 'cards/перк-синяя изолента.webp', char: 'lili', name: 'СИНЯЯ ИЗОЛЕНТА',
+    { id: 'tape', img: 'cards/перк-синяяизолента.webp', char: 'lili', name: 'СИНЯЯ ИЗОЛЕНТА',
       desc: 'Убирает вариатор «БЕЗ ТЕХНИЧЕСКИХ ПРЕДМЕТОВ» из списка выпавших вариаторов.' },
-    { id: 'static', img: 'cards/перк-статический заряд.webp', char: 'lili', name: 'СТАТИЧЕСКИЙ ЗАРЯД',
+    { id: 'static', img: 'cards/перк-статическийзаряд.webp', char: 'lili', name: 'СТАТИЧЕСКИЙ ЗАРЯД',
       desc: 'Убирает вариаторы «БЕЗ СНАРЯЖЕНИЯ» и «УВЕЛИЧЕННАЯ ПЕРЕЗАРЯДКА СНАРЯЖЕНИЯ» из списка выпавших вариаторов.' },
     { id: 'defib', img: 'cards/перк-дефибриллятор.webp', char: 'despektr', name: 'ДЕФИБРИЛЛЯТОР',
       desc: 'Даёт возможность вернуться в испытание ещё раз при проигрыше всех участников.' },
     { id: 'liker', img: 'cards/перк-ликёр.webp', char: 'despektr', name: 'ЛИКЁР',
       desc: 'Снимает эффект всех негативных карт — у владельца или у всех участников (выбор за владельцем).' },
-    { id: 'heart', img: 'cards/перк-пока бьётся сердце.webp', char: 'despektr', name: 'ПОКА БЬЁТСЯ СЕРДЦЕ',
+    { id: 'heart', img: 'cards/перк-покабьётсясердце.webp', char: 'despektr', name: 'ПОКА БЬЁТСЯ СЕРДЦЕ',
       desc: 'Убирает вариаторы «БЕЗ МЕДИЦИНСКИХ СНАРЯЖЕНИЙ» и «БЕЗ РЕЦЕПТОВ». Если выпали оба, отменить можно только один из них.' },
     { id: 'rack', img: 'cards/перк-ракировка.webp', char: 'sugar', name: 'РАКИРОВКА',
       desc: 'Меняет эффект негативной карты на положительный для владельца или одного участника команды (выбор за владельцем).' },
     { id: 'bluff', img: 'cards/перк-блеф.webp', char: 'sugar', name: 'БЛЕФ',
       desc: 'Позволяет владельцу отменить один нежелательный вариатор для следующего испытания.' },
-    { id: 'fish', img: 'cards/перк-счастливый фиш.webp', char: 'sugar', name: 'СЧАСТЛИВЫЙ ФИШ',
+    { id: 'fish', img: 'cards/перк-счастливыйфиш.webp', char: 'sugar', name: 'СЧАСТЛИВЫЙ ФИШ',
       desc: 'Позволяет владельцу сменить все свои карты судьбы с положительным эффектом на другие.' },
-    { id: 'seen', img: 'cards/перк-я всё видел.webp', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
+    { id: 'seen', img: 'cards/перк-явсёвидел.webp', char: 'shade', name: 'Я ВСЁ ВИДЕЛ', alt: ['Я ВСЕ ВИДЕЛ'],
       desc: 'Позволяет увидеть свои карты и карты всех напарников по команде. После просмотра карты «ПУСТО!» и карты с негативным эффектом сразу сгорают — остаются только карты с положительным эффектом.' },
     { id: 'paranoia', img: 'cards/перк-паранойя.webp', char: 'shade', name: 'ПАРАНОЙЯ', alt: ['ПАРАНОЯ'],
       desc: 'Позволяет владельцу отказаться от эффекта одной негативной карты. Кроме того, другие игроки не могут передавать свои карты и ставить свои усложнения на 2 следующих выбора.' },
@@ -6923,7 +6929,7 @@ function perkEl(tag, cls, html) {
 }
 
 function renderPerkPicker(root, idx, onDone) {
-    var st = { view: 'story', ch: 0, sel: [] };
+    var st = { view: 'intro', ch: 0, sel: [] };
     var player = escState.players[idx];
     var selbar = null;
 
@@ -6998,6 +7004,37 @@ function renderPerkPicker(root, idx, onDone) {
         box.appendChild(perkEl('div', 'perk-picker-head',
             '<i class="fas fa-user"></i> ' + escapeHtml(player) + ' — выберите ' + PERK_PICK_COUNT + ' перка'));
 
+        if (st.view === 'intro') {
+            selbar = null;
+            var blocks = [
+                ['fa-user-friends', 'Кто эти персонажи',
+                 'Майор Гом, Lili, Despektr, Sugar и Shade — пять реагентов, которых Murkoff заманила в Синьялу обещаниями работы и денег. У каждого за плечами своя жизнь: долги, потери, сломанная карьера. Именно этот опыт помогает им выживать в эскалации.<br>Корпорация тщательно скрывает информацию о судьбах этих персонажей, но мы с вами хорошо знаем, чего они смогли добиться. Теперь они хотят передать свои знания и умения вам, новым реагентам, чтобы облегчить ваше прохождение.'],
+                ['fa-book-open', 'Зачем знакомство',
+                 'Сначала вы прочитаете историю каждого персонажа: кем он был, как попал в Синьялу и что для него важно. Так проще понять, почему именно такие способности достались ему. Истории можно листать стрелками, а если вы их уже читали — нажмите «Пропустить».'],
+                ['fa-star', 'Что такое перки',
+                 'Перк — особая способность персонажа. У каждого из пяти персонажей по 3 перка, всего 15. Каждый участник выбирает ровно 3 перка. Выбор постоянный: менять перки нельзя до полного завершения эскалации.'],
+                ['fa-bolt', 'Как пользоваться',
+                 'Когда у вас появляется возможность применить перк, сайт покажет окно с его названием и описанием, а вы решаете: использовать или нет. Использованный перк перезаряжается 1 выбор — он вернётся только через один перерыв. Если эффект можно направить на себя или на всех (или на одного напарника), выбор тоже за владельцем перка.'],
+                ['fa-eye', 'Где смотреть перки',
+                 'Выбранные перки каждого участника видны в блоке «Участники» после раскрытия карточки игрока. Наведите курсор на перк, чтобы увидеть, что он делает и готов ли он к использованию.']
+            ];
+            var intro = perkEl('div', 'perk-intro');
+            intro.appendChild(perkEl('h3', '', '<i class="fas fa-star"></i> Перки персонажей'));
+            blocks.forEach(function(b) {
+                intro.appendChild(perkEl('div', 'perk-intro-item',
+                    '<div class="perk-intro-ic"><i class="fas ' + b[0] + '"></i></div><div><h4>' + b[1] + '</h4><p>' + b[2] + '</p></div>'));
+            });
+            var ib = perkEl('div', 'perk-offer-btns');
+            var go = perkEl('button', 'next-btn', 'Познакомиться с персонажами →');
+            var sk = perkEl('button', 'back-btn', 'Пропустить <i class="fas fa-forward"></i>');
+            go.addEventListener('click', function() { st.view = 'story'; draw(); });
+            sk.addEventListener('click', function() { st.view = 'grid'; draw(); });
+            ib.appendChild(sk); ib.appendChild(go);
+            intro.appendChild(ib);
+            box.appendChild(intro);
+            root.appendChild(box);
+            return;
+        }
         if (st.view === 'story') {
             var ch = PERK_CHARACTERS[st.ch];
             var story = perkEl('div', 'perk-story');
