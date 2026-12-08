@@ -2221,7 +2221,7 @@
     if (!kind) watchBtn.style.display = 'none';
 
     var playing = false, ducked = false, failTimer = null, hideTimer = null;
-    var vid = null;
+    var vid = null, watchdog = null;
 
     function duckMusic() {                                   // на время трейлера ставим фоновую музыку сайта на паузу
         try { if (mainAudioStarted && currentAudioElement && !currentAudioElement.paused) { currentAudioElement.pause(); ducked = true; } } catch (e) {}
@@ -2231,11 +2231,11 @@
         ducked = false;
     }
     function reveal() {                                      // видео реально пошло — плавно убираем постер
-        clearTimeout(failTimer); clearTimeout(hideTimer);
+        clearTimeout(failTimer); clearTimeout(watchdog); clearTimeout(hideTimer);
         videoLayer.classList.add('on'); poster.classList.add('hide'); duckMusic(); refreshNext();
     }
     function finish() {                                      // видео закончилось — плавно возвращаем постер
-        clearTimeout(failTimer);
+        clearTimeout(failTimer); clearTimeout(watchdog);
         playing = false; soundBtn.classList.remove('show');
         poster.classList.remove('hide'); restoreMusic();
         hideTimer = setTimeout(function () {
@@ -2310,9 +2310,9 @@
             vid.addEventListener('error', fail);
             videoLayer.appendChild(vid);
         }
-        vid.currentTime = 0; vid.muted = false;
+        vid.currentTime = 0; vid.muted = true;               // всегда стартуем без звука, звук включает зритель
         var p = vid.play();
-        if (p && p.catch) p.catch(function () { vid.muted = true; var q = vid.play(); if (q && q.catch) q.catch(fail); });
+        if (p && p.catch) p.catch(function () {});
         failTimer = setTimeout(function () { if (vid.paused) fail(); }, 8000);
     }
 
@@ -2321,7 +2321,7 @@
         if (!manual && (document.hidden || !$('mainContent').classList.contains('active'))) return;
         playing = true;
         clearTimeout(failTimer);
-        failTimer = setTimeout(function () { if (playing) { fail({ data: 'нет ответа от плеера' }); } }, 12000);   // страховка: не висеть вечно
+        watchdog = setTimeout(function () { if (playing) fail({ data: 'нет ответа от плеера' }); }, 15000);   // страховка: не висеть вечно
         if (kind === 'yt') playYT(); else playFile();
     }
     watchBtn.addEventListener('click', function () { playTrailer(true); });
