@@ -921,6 +921,84 @@
             .volume-dropdown { min-width: 170px; padding: 0.8rem 1rem; }
         }
 
+        /* ===== 📺 КУРИЛКА LIVE ===== */
+        .live-block {
+            position: relative; margin: 0 auto 3rem; max-width: 1200px; width: 100%;
+            background: rgba(18, 12, 28, 0.5); backdrop-filter: blur(12px);
+            border-radius: 48px; border: 1px solid rgba(220, 90, 50, 0.2);
+            padding: 1.6rem 2.5rem 2.5rem; overflow: hidden;
+        }
+        .live-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+        .live-title { display: flex; align-items: center; gap: 0.7rem; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+        .live-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 12px #ff3b3b; animation: livePulse 1.4s ease-in-out infinite; }
+        @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+        .live-title b { background: linear-gradient(135deg, #ffbc9a, #e25d32); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .live-head-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .live-next { font-size: 0.78rem; color: #8a7a9a; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+        .live-next b { color: #ffbc9a; font-weight: 700; }
+        .live-watch {
+            display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 60px; cursor: pointer;
+            border: 1px solid rgba(220, 90, 50, 0.45); background: rgba(188, 74, 40, 0.35); color: #fff;
+            font-family: inherit; font-weight: 700; font-size: 0.82rem; transition: all 0.3s;
+        }
+        .live-watch:hover { background: #e25d32; transform: translateY(-2px); }
+
+        .live-stage {
+            position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 650px; border-radius: 24px; overflow: hidden;
+            background: #0a0710; border: 1px solid rgba(200, 100, 50, 0.2);
+        }
+        .live-video { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; z-index: 1; }
+        .live-video.on { opacity: 1; pointer-events: auto; }
+        .live-video iframe, .live-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+        .live-poster {
+            position: absolute; inset: 0; z-index: 2; opacity: 1; transition: opacity 1.2s ease;
+            background: radial-gradient(ellipse at 50% 30%, #2a1630 0%, #0f0a18 70%);
+        }
+        .live-poster.hide { opacity: 0; pointer-events: none; }
+        .live-poster > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .live-poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(8, 6, 15, 0.88) 0%, rgba(8, 6, 15, 0.25) 45%, rgba(8, 6, 15, 0.1) 100%); }
+        .live-clock-wrap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 0 1rem 1.8rem; text-align: center; transition: opacity 0.8s ease; }
+        .live-clock-wrap.off { opacity: 0; pointer-events: none; }
+        .live-clock-label { font-size: 0.95rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ffd9c7; margin-bottom: 1rem; text-shadow: 0 2px 12px #000; }
+        .live-clock-label b { color: #fff; }
+        .live-sound {
+            position: absolute; top: 14px; right: 14px; z-index: 4; display: none; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 60px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(0, 0, 0, 0.6); color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+        }
+        .live-sound.show { display: inline-flex; }
+
+        /* --- флип-часы --- */
+        .flip { display: flex; justify-content: center; gap: clamp(0.7rem, 2.4vw, 2rem); }
+        .flip-unit small { display: block; margin-top: 0.7rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d1cce6; text-shadow: 0 2px 8px #000; }
+        .flip-digits { display: flex; gap: 6px; justify-content: center; }
+        .fd {
+            --w: clamp(30px, 6.4vw, 72px); --h: calc(var(--w) * 1.4);
+            position: relative; width: var(--w); height: var(--h); perspective: 500px;
+            font-size: calc(var(--h) * 0.7); font-weight: 800; line-height: var(--h); color: #fff;
+            font-variant-numeric: tabular-nums; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+        }
+        .fd > div { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .fd > div > span { position: absolute; left: 0; width: 100%; text-align: center; }
+        .fd .t, .fd .ft { top: 0; border-radius: 10px 10px 0 0; background: linear-gradient(#34243f, #231a2e); border-bottom: 1px solid rgba(0, 0, 0, 0.7); transform-origin: 50% 100%; }
+        .fd .b, .fd .fb { bottom: 0; border-radius: 0 0 10px 10px; background: linear-gradient(#1a1224, #281d35); transform-origin: 50% 0; }
+        .fd .t > span, .fd .ft > span { top: 0; }
+        .fd .b > span, .fd .fb > span { top: -100%; }
+        .fd .ft, .fd .fb { display: none; }
+        .fd.flipping .ft { display: block; z-index: 3; animation: flipTop 0.32s ease-in forwards; }
+        .fd.flipping .fb { display: block; z-index: 3; transform: rotateX(90deg); animation: flipBot 0.32s 0.32s ease-out forwards; }
+        @keyframes flipTop { to { transform: rotateX(-90deg); } }
+        @keyframes flipBot { to { transform: rotateX(0deg); } }
+        .fd::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(0, 0, 0, 0.55); z-index: 5; }
+
+        @media (max-width: 850px) {
+            .live-block { padding: 1.2rem 1rem 1.4rem; border-radius: 32px; }
+            .live-title { font-size: 1.2rem; }
+            .live-clock-label { font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
+            .live-clock-wrap { padding-bottom: 0.9rem; }
+            .flip-unit small { font-size: 0.55rem; margin-top: 0.4rem; }
+        }
+
         /* =====================================================
            🎄 НОВОГОДНЕЕ ОФОРМЛЕНИЕ
            Чтобы убрать — удалите этот блок CSS и модуль festive()
@@ -966,7 +1044,7 @@
         }
         .stat-card.snowcap { --cap-inset: 26px; }
         .player-card.snowcap { --cap-inset: 18px; }
-        .news-slider-block.snowcap, .social-block.snowcap { --cap-inset: 46px; }
+        .news-slider-block.snowcap, .live-block.snowcap, .social-block.snowcap { --cap-inset: 46px; }
 
         /* --- Холст со снегом --- */
         #snowCanvas {
@@ -1557,6 +1635,28 @@
             </div>
         </div>
 
+        <!-- ====== 📺 КУРИЛКА LIVE ====== -->
+        <div class="live-block" id="liveBlock">
+            <div class="live-head">
+                <div class="live-title"><span class="live-dot"></span><span>Курилка <b>Live</b></span></div>
+                <div class="live-head-right">
+                    <span class="live-next" id="liveNext"></span>
+                    <button class="live-watch" id="liveWatch" type="button"><i class="fas fa-play"></i> Смотреть трейлер</button>
+                </div>
+            </div>
+            <div class="live-stage">
+                <div class="live-video" id="liveVideo"></div>
+                <div class="live-poster" id="livePoster">
+                    <img id="livePosterImg" alt="Курилка Live">
+                    <div class="live-clock-wrap off" id="liveClockWrap">
+                        <div class="live-clock-label" id="liveClockLabel">До обновления</div>
+                        <div class="flip" id="liveFlip"></div>
+                    </div>
+                </div>
+                <button class="live-sound" id="liveSound" type="button"><i class="fas fa-volume-xmark"></i> Включить звук</button>
+            </div>
+        </div>
+
         <!-- ====== СТАТИСТИКА ====== -->
         <div class="stats-grid">
             <div class="stat-card">
@@ -1878,7 +1978,7 @@
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-    document.querySelectorAll('.stat-card, .news-slider-block, .top-players-block, .social-block').forEach(el => {
+    document.querySelectorAll('.stat-card, .news-slider-block, .live-block, .top-players-block, .social-block').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'all 0.5s ease-out';
@@ -2016,6 +2116,227 @@
 })();
 </script>
 
+<!-- ===== 📺 КУРИЛКА LIVE: трейлер раз в час + постер с флип-часами ===== -->
+<script>
+(function kurilkaLive() {
+    'use strict';
+
+    /* ==========================================================
+       ⚙️ НАСТРОЙКИ — меняйте только этот блок
+       ========================================================== */
+    var LIVE_CONFIG = {
+        // Ссылка на трейлер: YouTube (watch?v=…, youtu.be/…, shorts/…, embed/…) или прямой файл .mp4 / .webm
+        trailerUrl: 'https://youtu.be/hDwYopX5Nmc',
+        // Картинка, которая показывается до и после трейлера
+        posterImage: 'event/баннер 8 сезон.webp',
+        // Название обновления (необязательно) — выводится над часами
+        updateName: '',
+        // Дата выхода обновления, с часовым поясом: '2027-01-20T21:00:00+05:00'. Пусто — часы не показываются
+        updateDate: '2026-12-08T20:00:00+05:00',
+        // Запускать трейлер автоматически в начале каждого часа (12:00, 13:00 …)
+        playEveryHour: true
+    };
+
+    var block = document.getElementById('liveBlock');
+    if (!block) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var poster = $('livePoster'), videoLayer = $('liveVideo'), clockWrap = $('liveClockWrap'),
+        soundBtn = $('liveSound'), watchBtn = $('liveWatch'), nextEl = $('liveNext'), labelEl = $('liveClockLabel'),
+        posterImg = $('livePosterImg');
+
+    /* ---------- постер ---------- */
+    posterImg.onerror = function () { posterImg.style.display = 'none'; };
+    posterImg.src = LIVE_CONFIG.posterImage;
+
+    /* ==========================================================
+       ФЛИП-ЧАСЫ
+       ========================================================== */
+    function FlipDigit() {
+        var el = document.createElement('div');
+        el.className = 'fd';
+        el.innerHTML = '<div class="t"><span></span></div><div class="b"><span></span></div>' +
+                       '<div class="ft"><span></span></div><div class="fb"><span></span></div>';
+        this.el = el; this.cur = null; this.busy = false; this.queue = null;
+        this.t = el.querySelector('.t span'); this.b = el.querySelector('.b span');
+        this.ft = el.querySelector('.ft span'); this.fb = el.querySelector('.fb span');
+        var self = this;
+        el.querySelector('.fb').addEventListener('animationend', function () {
+            el.classList.remove('flipping'); self.b.textContent = self.cur; self.busy = false;
+            if (self.queue !== null && self.queue !== self.cur) { var q = self.queue; self.queue = null; self.set(q); }
+        });
+    }
+    FlipDigit.prototype.set = function (v) {
+        v = String(v);
+        if (this.cur === null) { this.cur = v; this.t.textContent = this.b.textContent = v; return; }
+        if (v === this.cur) return;
+        if (this.busy) { this.queue = v; return; }
+        var old = this.cur; this.cur = v; this.busy = true;
+        this.t.textContent = v; this.b.textContent = old;
+        this.ft.textContent = old; this.fb.textContent = v;
+        this.el.classList.remove('flipping'); void this.el.offsetWidth; this.el.classList.add('flipping');
+    };
+
+    var units = {};
+    function buildClock() {
+        var host = $('liveFlip');
+        host.innerHTML = '';
+        [['d', 'дней'], ['h', 'часов'], ['m', 'минут'], ['s', 'секунд']].forEach(function (u) {
+            var wrap = document.createElement('div'); wrap.className = 'flip-unit';
+            var digits = document.createElement('div'); digits.className = 'flip-digits';
+            var cap = document.createElement('small'); cap.textContent = u[1];
+            wrap.appendChild(digits); wrap.appendChild(cap); host.appendChild(wrap);
+            units[u[0]] = { digits: digits, list: [] };
+        });
+    }
+    function setUnit(key, num, minLen) {
+        var s = String(num); while (s.length < minLen) s = '0' + s;
+        var u = units[key];
+        while (u.list.length < s.length) { var d = new FlipDigit(); u.list.unshift(d); u.digits.insertBefore(d.el, u.digits.firstChild); }
+        while (u.list.length > s.length) { var x = u.list.shift(); u.digits.removeChild(x.el); }
+        for (var i = 0; i < s.length; i++) u.list[i].set(s.charAt(i));
+    }
+
+    var target = LIVE_CONFIG.updateDate ? Date.parse(LIVE_CONFIG.updateDate) : NaN;
+    if (!isNaN(target)) buildClock();
+    function tickClock() {
+        if (isNaN(target)) { clockWrap.classList.add('off'); return; }
+        var diff = target - Date.now();
+        if (diff <= 0) { clockWrap.classList.add('off'); return; }      // обновление вышло — остаётся просто картинка
+        clockWrap.classList.remove('off');
+        var sec = Math.floor(diff / 1000);
+        setUnit('d', Math.floor(sec / 86400), 2);
+        setUnit('h', Math.floor(sec % 86400 / 3600), 2);
+        setUnit('m', Math.floor(sec % 3600 / 60), 2);
+        setUnit('s', sec % 60, 2);
+    }
+    if (LIVE_CONFIG.updateName) labelEl.innerHTML = 'До обновления <b>«' + String(LIVE_CONFIG.updateName).replace(/</g, '&lt;') + '»</b>';
+    tickClock(); setInterval(tickClock, 1000);
+
+    /* ==========================================================
+       ПЛЕЕР ТРЕЙЛЕРА
+       ========================================================== */
+    var url = (LIVE_CONFIG.trailerUrl || '').trim();
+    var ytMatch = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    var kind = !url ? null : (ytMatch ? 'yt' : (/\.(mp4|webm|ogv|m4v)(\?|#|$)/i.test(url) ? 'file' : null));
+    if (!kind) watchBtn.style.display = 'none';
+
+    var playing = false, ducked = false, failTimer = null, hideTimer = null;
+    var yt = null, ytReady = false, ytPending = false, vid = null;
+
+    function duckMusic() {                                   // на время трейлера ставим фоновую музыку сайта на паузу
+        try { if (mainAudioStarted && currentAudioElement && !currentAudioElement.paused) { currentAudioElement.pause(); ducked = true; } } catch (e) {}
+    }
+    function restoreMusic() {
+        try { if (ducked && mainAudioStarted && currentAudioElement) currentAudioElement.play().catch(function () {}); } catch (e) {}
+        ducked = false;
+    }
+    function reveal() {                                      // видео реально пошло — плавно убираем постер
+        clearTimeout(failTimer); clearTimeout(hideTimer);
+        videoLayer.classList.add('on'); poster.classList.add('hide'); duckMusic(); refreshNext();
+    }
+    function finish() {                                      // видео закончилось — плавно возвращаем постер
+        clearTimeout(failTimer);
+        playing = false; soundBtn.classList.remove('show');
+        poster.classList.remove('hide'); restoreMusic();
+        hideTimer = setTimeout(function () {
+            videoLayer.classList.remove('on');
+            try { if (yt && ytReady) yt.pauseVideo(); if (vid) vid.pause(); } catch (e) {}
+        }, 1400);
+        refreshNext();
+    }
+    function fail() { if (playing) finish(); }
+
+    function showSoundBtn(muted) { soundBtn.classList.toggle('show', !!muted); }
+    soundBtn.addEventListener('click', function () {
+        try { if (kind === 'yt' && yt) yt.unMute(); if (kind === 'file' && vid) vid.muted = false; } catch (e) {}
+        soundBtn.classList.remove('show');
+    });
+
+    /* --- YouTube --- */
+    function loadYT(cb) {
+        if (window.YT && YT.Player) return cb();
+        var prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () { if (prev) prev(); cb(); };
+        if (!document.getElementById('ytApiScript')) {
+            var s = document.createElement('script'); s.id = 'ytApiScript'; s.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(s);
+        }
+    }
+    function ytStart() {
+        try {
+            yt.seekTo(0, true); yt.unMute(); yt.playVideo();
+            failTimer = setTimeout(function () {             // звук не разрешили — пробуем без звука
+                try {
+                    if (yt.getPlayerState() !== 1) { yt.mute(); yt.playVideo(); showSoundBtn(true); }
+                    failTimer = setTimeout(function () { try { if (yt.getPlayerState() !== 1) fail(); } catch (e) { fail(); } }, 3500);
+                } catch (e) { fail(); }
+            }, 2500);
+        } catch (e) { fail(); }
+    }
+    function playYT() {
+        if (yt && ytReady) return ytStart();
+        if (ytPending) return;
+        ytPending = true;
+        loadYT(function () {
+            var holder = document.createElement('div'); holder.id = 'liveYT'; videoLayer.appendChild(holder);
+            yt = new YT.Player('liveYT', {
+                videoId: ytMatch[1],
+                playerVars: { rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3 },
+                events: {
+                    onReady: function () { ytReady = true; ytPending = false; if (playing) ytStart(); },
+                    onStateChange: function (e) {
+                        if (e.data === 1 && playing) { reveal(); try { showSoundBtn(yt.isMuted()); } catch (x) {} }
+                        if (e.data === 0 && playing) finish();
+                    },
+                    onError: fail
+                }
+            });
+        });
+    }
+
+    /* --- прямой видеофайл --- */
+    function playFile() {
+        if (!vid) {
+            vid = document.createElement('video'); vid.src = url; vid.playsInline = true; vid.preload = 'auto'; vid.controls = true;
+            vid.addEventListener('playing', function () { if (playing) { reveal(); showSoundBtn(vid.muted); } });
+            vid.addEventListener('ended', function () { if (playing) finish(); });
+            vid.addEventListener('error', fail);
+            videoLayer.appendChild(vid);
+        }
+        vid.currentTime = 0; vid.muted = false;
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () { vid.muted = true; var q = vid.play(); if (q && q.catch) q.catch(fail); });
+        failTimer = setTimeout(function () { if (vid.paused) fail(); }, 8000);
+    }
+
+    function playTrailer(manual) {
+        if (!kind || playing) return;
+        if (!manual && (document.hidden || !$('mainContent').classList.contains('active'))) return;
+        playing = true;
+        if (kind === 'yt') playYT(); else playFile();
+    }
+    watchBtn.addEventListener('click', function () { playTrailer(true); });
+
+    /* ---------- запуск каждый час ---------- */
+    function msToNextHour() { var n = new Date(); return (60 - n.getMinutes()) * 60000 - n.getSeconds() * 1000 - n.getMilliseconds(); }
+    function scheduleHour() {
+        setTimeout(function () { playTrailer(false); scheduleHour(); }, msToNextHour() + 400);
+    }
+    if (LIVE_CONFIG.playEveryHour && kind) scheduleHour();
+
+    function refreshNext() {
+        nextEl.style.display = 'none'; return;               // время следующего показа не выводим
+        if (!kind || !LIVE_CONFIG.playEveryHour) { nextEl.style.display = 'none'; return; }
+        if (playing) { nextEl.innerHTML = '<b>Идёт трейлер</b>'; return; }
+        var s = Math.ceil(msToNextHour() / 1000), m = Math.floor(s / 60); s = s % 60;
+        nextEl.innerHTML = 'Следующий показ через <b>' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + '</b>';
+    }
+    refreshNext(); setInterval(refreshNext, 1000);
+
+    window.LiveBlock = { play: function () { playTrailer(true); }, config: LIVE_CONFIG };
+})();
+</script>
+
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 <!-- ===== 🎅 НОВОГОДНИЙ МОДУЛЬ ===== -->
@@ -2113,7 +2434,7 @@
     buildGarland();
 
     /* ---------- снежные шапки ---------- */
-    document.querySelectorAll('.stat-card, .player-card, .news-slider-block, .social-block')
+    document.querySelectorAll('.stat-card, .player-card, .news-slider-block, .live-block, .social-block')
         .forEach(function (el) { el.classList.add('snowcap'); });
 
     /* ---------- снегопад + искры по клику ---------- */
