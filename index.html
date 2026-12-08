@@ -1579,7 +1579,7 @@
                                      onerror="this.src='https://placehold.co/800x450/16121f/e25d32?text=Эскалация'">
                             </div>
                             <div class="news-slide-text">
-                                <h2><i class="fas fa-biohazard" style="color:#e25d32;margin-right:10px;"></i>ЕЖЕНЕДЕЛЬНАЯ ЭСКАЛАЦИОННАЯ ТЕРАПИЯ</h2>
+                                <h2><i></i>ЕЖЕНЕДЕЛЬНАЯ ЭСКАЛАЦИОННАЯ ТЕРАПИЯ</h2>
                                 <p id="weeklySlidePeriod">Загрузка расписания...</p>
                                 <p id="weeklySlideDescription"></p>
                                 <p id="weeklySlideNext" style="display:none;"></p>
@@ -2124,18 +2124,24 @@
     /* ==========================================================
        ⚙️ НАСТРОЙКИ — меняйте только этот блок
        ========================================================== */
-    var LIVE_CONFIG = {
-        // Ссылка на трейлер: YouTube (watch?v=…, youtu.be/…, shorts/…, embed/…) или прямой файл .mp4 / .webm
-        trailerUrl: 'events/trailer.mp4',
-        // Картинка, которая показывается до и после трейлера
-        posterImage: 'events/баннер 8 сезон.webp',
-        // Название обновления (необязательно) — выводится над часами
-        updateName: '',
-        // Дата выхода обновления, с часовым поясом: '2027-01-20T21:00:00+05:00'. Пусто — часы не показываются
-        updateDate: '2026-12-08T20:00:00+05:00',
-        // Запускать трейлер автоматически в начале каждого часа (12:00, 13:00 …)
-        playEveryHour: true
-    };
+    // Список обновлений. Блок виден с «start» и до «end» (момент выхода обновления), потом полностью
+    // скрывается — до начала следующего отсчёта. Можно добавить сколько угодно обновлений подряд.
+    var LIVE_EVENTS = [
+        {
+            // Название обновления (необязательно) — выводится над часами
+            name: '',
+            // Когда блок появляется на сайте. Пусто — виден сразу. Формат: '2026-12-01T12:00:00+05:00'
+            start: '',
+            // Дата выхода обновления = конец отсчёта. После неё блок исчезает целиком
+            end: '2026-12-08T20:00:00+05:00',
+            // Ссылка на трейлер: прямой файл .mp4 / .webm или YouTube (если на нём разрешено встраивание)
+            trailerUrl: 'events/trailer.mp4',
+            // Картинка, которая показывается до и после трейлера
+            posterImage: 'events/баннер 8 сезон.webp'
+        }
+    ];
+    // Запускать трейлер автоматически в начале каждого часа (12:00, 13:00 …)
+    var PLAY_EVERY_HOUR = true;
 
     var block = document.getElementById('liveBlock');
     if (!block) return;
@@ -2146,7 +2152,6 @@
 
     /* ---------- постер ---------- */
     posterImg.onerror = function () { posterImg.style.display = 'none'; };
-    posterImg.src = LIVE_CONFIG.posterImage;
 
     /* ==========================================================
        ФЛИП-ЧАСЫ
@@ -2196,8 +2201,7 @@
         for (var i = 0; i < s.length; i++) u.list[i].set(s.charAt(i));
     }
 
-    var target = LIVE_CONFIG.updateDate ? Date.parse(LIVE_CONFIG.updateDate) : NaN;
-    if (!isNaN(target)) buildClock();
+    var target = NaN;
     function tickClock() {
         if (isNaN(target)) { clockWrap.classList.add('off'); return; }
         var diff = target - Date.now();
@@ -2209,16 +2213,11 @@
         setUnit('m', Math.floor(sec % 3600 / 60), 2);
         setUnit('s', sec % 60, 2);
     }
-    if (LIVE_CONFIG.updateName) labelEl.innerHTML = 'До обновления <b>«' + String(LIVE_CONFIG.updateName).replace(/</g, '&lt;') + '»</b>';
-    tickClock(); setInterval(tickClock, 1000);
 
     /* ==========================================================
        ПЛЕЕР ТРЕЙЛЕРА
        ========================================================== */
-    var url = (LIVE_CONFIG.trailerUrl || '').trim();
-    var ytMatch = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
-    var kind = !url ? null : (ytMatch ? 'yt' : (/\.(mp4|webm|ogv|m4v)(\?|#|$)/i.test(url) ? 'file' : null));
-    if (!kind) watchBtn.style.display = 'none';
+    var url = '', ytMatch = null, kind = null;
 
     var playing = false, ducked = false, failTimer = null, hideTimer = null;
     var vid = null, watchdog = null;
@@ -2331,18 +2330,49 @@
     function scheduleHour() {
         setTimeout(function () { playTrailer(false); scheduleHour(); }, msToNextHour() + 400);
     }
-    if (LIVE_CONFIG.playEveryHour && kind) scheduleHour();
+    if (PLAY_EVERY_HOUR) scheduleHour();
 
     function refreshNext() {
         nextEl.style.display = 'none'; return;               // время следующего показа не выводим
-        if (!kind || !LIVE_CONFIG.playEveryHour) { nextEl.style.display = 'none'; return; }
+        if (!kind || !PLAY_EVERY_HOUR) { nextEl.style.display = 'none'; return; }
         if (playing) { nextEl.innerHTML = '<b>Идёт трейлер</b>'; return; }
         var s = Math.ceil(msToNextHour() / 1000), m = Math.floor(s / 60); s = s % 60;
         nextEl.innerHTML = 'Следующий показ через <b>' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + '</b>';
     }
     refreshNext(); setInterval(refreshNext, 1000);
 
-    window.LiveBlock = { play: function () { playTrailer(true); }, config: LIVE_CONFIG };
+    /* ---------- какое обновление показывать сейчас ---------- */
+    var cur = null;
+    function applyEvent(ev) {
+        cur = ev;
+        if (!ev) {                                             // отсчёта нет — блока на сайте нет
+            if (playing) finish();
+            block.style.display = 'none'; kind = null; target = NaN; url = ''; return;
+        }
+        block.style.display = '';
+        posterImg.style.display = ''; posterImg.src = ev.posterImage || '';
+        url = (ev.trailerUrl || '').trim();
+        ytMatch = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+        kind = !url ? null : (ytMatch ? 'yt' : (/\.(mp4|webm|ogv|m4v)(\?|#|$)/i.test(url) ? 'file' : null));
+        if (vid) { try { vid.pause(); videoLayer.removeChild(vid); } catch (e) {} vid = null; }
+        watchBtn.style.display = kind ? '' : 'none';
+        target = Date.parse(ev.end);
+        labelEl.innerHTML = ev.name ? 'До обновления <b>«' + String(ev.name).replace(/</g, '&lt;') + '»</b>' : 'До обновления';
+        if (!isNaN(target)) buildClock();
+        clockWrap.classList.add('off');
+    }
+    function pickEvent() {
+        var now = Date.now();
+        for (var i = 0; i < LIVE_EVENTS.length; i++) {
+            var e = LIVE_EVENTS[i], st = e.start ? Date.parse(e.start) : -Infinity, en = Date.parse(e.end);
+            if (!isNaN(en) && now >= st && now < en) return e;
+        }
+        return null;
+    }
+    function check() { var ev = pickEvent(); if (ev !== cur) applyEvent(ev); tickClock(); }
+    check(); setInterval(check, 1000);
+
+    window.LiveBlock = { play: function () { playTrailer(true); }, events: LIVE_EVENTS };
 })();
 </script>
 
