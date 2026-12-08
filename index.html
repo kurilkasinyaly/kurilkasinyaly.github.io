@@ -2128,7 +2128,7 @@
         // Ссылка на трейлер: YouTube (watch?v=…, youtu.be/…, shorts/…, embed/…) или прямой файл .mp4 / .webm
         trailerUrl: 'https://youtu.be/hDwYopX5Nmc',
         // Картинка, которая показывается до и после трейлера
-        posterImage: 'event/баннер 8 сезон.webp',
+        posterImage: 'events/баннер 8 сезон.webp',
         // Название обновления (необязательно) — выводится над часами
         updateName: '',
         // Дата выхода обновления, с часовым поясом: '2027-01-20T21:00:00+05:00'. Пусто — часы не показываются
@@ -2180,7 +2180,7 @@
     function buildClock() {
         var host = $('liveFlip');
         host.innerHTML = '';
-        [['d', 'дней'], ['h', 'часов'], ['m', 'минут'], ['s', 'секунд']].forEach(function (u) {
+        [['d', 'дней'], ['h', 'часа'], ['m', 'минут'], ['s', 'секунд']].forEach(function (u) {
             var wrap = document.createElement('div'); wrap.className = 'flip-unit';
             var digits = document.createElement('div'); digits.className = 'flip-digits';
             var cap = document.createElement('small'); cap.textContent = u[1];
@@ -2221,7 +2221,7 @@
     if (!kind) watchBtn.style.display = 'none';
 
     var playing = false, ducked = false, failTimer = null, hideTimer = null;
-    var yt = null, ytReady = false, ytPending = false, vid = null;
+    var vid = null;
 
     function duckMusic() {                                   // на время трейлера ставим фоновую музыку сайта на паузу
         try { if (mainAudioStarted && currentAudioElement && !currentAudioElement.paused) { currentAudioElement.pause(); ducked = true; } } catch (e) {}
@@ -2240,58 +2240,65 @@
         poster.classList.remove('hide'); restoreMusic();
         hideTimer = setTimeout(function () {
             videoLayer.classList.remove('on');
-            try { if (yt && ytReady) yt.pauseVideo(); if (vid) vid.pause(); } catch (e) {}
+            try { if (ytFrame) { videoLayer.removeChild(ytFrame); ytFrame = null; } if (vid) vid.pause(); } catch (e) {}
         }, 1400);
         refreshNext();
     }
-    function fail() { if (playing) finish(); }
+    function fail(e) {
+        var code = (e && e.data !== undefined) ? e.data : '';
+        try { console.warn('[Курилка Live] трейлер не запустился', code, e); } catch (x) {}
+        if (playing) finish();
+        showErr(code);
+    }
+    function showErr(code) {                                 // понятное сообщение вместо тихого сбоя
+        var box = document.getElementById('liveErr');
+        if (!box) {
+            box = document.createElement('div'); box.id = 'liveErr';
+            box.style.cssText = 'position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.78);color:#fff;padding:10px 18px;border-radius:14px;font-size:.85rem;text-align:center;max-width:90%';
+            poster.parentNode.appendChild(box);
+        }
+        box.innerHTML = 'Трейлер не удалось запустить' + (code !== '' ? ' (код ' + code + ')' : '') + '. <a href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="color:#ffbc9a">Открыть на YouTube</a>';
+        box.style.display = 'block';
+        clearTimeout(box._t); box._t = setTimeout(function () { box.style.display = 'none'; }, 12000);
+    }
 
     function showSoundBtn(muted) { soundBtn.classList.toggle('show', !!muted); }
     soundBtn.addEventListener('click', function () {
-        try { if (kind === 'yt' && yt) yt.unMute(); if (kind === 'file' && vid) vid.muted = false; } catch (e) {}
+        try { if (kind === 'yt' && ytFrame) { ytMuted = false; ytCmd('unMute'); } if (kind === 'file' && vid) vid.muted = false; } catch (e) {}
         soundBtn.classList.remove('show');
     });
 
-    /* --- YouTube --- */
-    function loadYT(cb) {
-        if (window.YT && YT.Player) return cb();
-        var prev = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () { if (prev) prev(); cb(); };
-        if (!document.getElementById('ytApiScript')) {
-            var s = document.createElement('script'); s.id = 'ytApiScript'; s.src = 'https://www.youtube.com/iframe_api';
-            document.head.appendChild(s);
-        }
+    /* --- YouTube: обычный iframe + postMessage (внешний скрипт API не нужен) --- */
+    var ytFrame = null, ytMuted = false;
+    function ytCmd(func, args) {
+        try { ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); } catch (e) {}
     }
-    function ytStart() {
-        try {
-            yt.seekTo(0, true); yt.unMute(); yt.playVideo();
-            failTimer = setTimeout(function () {             // звук не разрешили — пробуем без звука
-                try {
-                    if (yt.getPlayerState() !== 1) { yt.mute(); yt.playVideo(); showSoundBtn(true); }
-                    failTimer = setTimeout(function () { try { if (yt.getPlayerState() !== 1) fail(); } catch (e) { fail(); } }, 3500);
-                } catch (e) { fail(); }
-            }, 2500);
-        } catch (e) { fail(); }
-    }
+    window.addEventListener('message', function (ev) {
+        if (!ytFrame || ev.source !== ytFrame.contentWindow || !playing) return;
+        var d = ev.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+        if (!d) return;
+        var st = (d.event === 'onStateChange') ? d.info : (d.event === 'infoDelivery' && d.info && d.info.playerState !== undefined ? d.info.playerState : null);
+        if (d.event === 'onError') { fail({ data: d.info }); return; }
+        if (st === 1) { clearTimeout(failTimer); reveal(); showSoundBtn(ytMuted); }
+        if (st === 0) finish();
+    });
     function playYT() {
-        if (yt && ytReady) return ytStart();
-        if (ytPending) return;
-        ytPending = true;
-        loadYT(function () {
-            var holder = document.createElement('div'); holder.id = 'liveYT'; videoLayer.appendChild(holder);
-            yt = new YT.Player('liveYT', {
-                videoId: ytMatch[1],
-                playerVars: { rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3 },
-                events: {
-                    onReady: function () { ytReady = true; ytPending = false; if (playing) ytStart(); },
-                    onStateChange: function (e) {
-                        if (e.data === 1 && playing) { reveal(); try { showSoundBtn(yt.isMuted()); } catch (x) {} }
-                        if (e.data === 0 && playing) finish();
-                    },
-                    onError: fail
-                }
-            });
-        });
+        if (ytFrame) { videoLayer.removeChild(ytFrame); ytFrame = null; }
+        ytMuted = false;
+        var f = document.createElement('iframe');
+        var q = 'autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3';
+        if (location.protocol.indexOf('http') === 0) q += '&origin=' + encodeURIComponent(location.origin);
+        f.src = 'https://www.youtube.com/embed/' + ytMatch[1] + '?' + q;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        ytFrame = f; videoLayer.appendChild(f);
+        var ping = function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {} };
+        f.addEventListener('load', function () { ping(); var n = 0, t = setInterval(function () { ping(); if (++n > 10 || !playing) clearInterval(t); }, 500); });
+        // со звуком не разрешили автозапуск — запускаем без звука
+        setTimeout(function () {
+            if (playing && !videoLayer.classList.contains('on')) { ytMuted = true; ytCmd('mute'); ytCmd('playVideo'); }
+        }, 3000);
     }
 
     /* --- прямой видеофайл --- */
@@ -2313,6 +2320,8 @@
         if (!kind || playing) return;
         if (!manual && (document.hidden || !$('mainContent').classList.contains('active'))) return;
         playing = true;
+        clearTimeout(failTimer);
+        failTimer = setTimeout(function () { if (playing) { fail({ data: 'нет ответа от плеера' }); } }, 12000);   // страховка: не висеть вечно
         if (kind === 'yt') playYT(); else playFile();
     }
     watchBtn.addEventListener('click', function () { playTrailer(true); });
