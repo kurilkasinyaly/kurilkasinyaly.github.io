@@ -215,7 +215,7 @@
     var API_URL = 'https://sheetdb.io/api/v1/jlllbaqa9g716';
     // ТЕСТОВЫЙ РЕЖИМ: прогресс не восстанавливается (Ctrl+F5 всё сбрасывает), в базу ник пишется с пометкой «[TEST] ».
     // Для боевого запуска поставьте false.
-    var TEST_MODE = true;
+    var TEST_MODE = false;
     // Оценки и очки — как в escalation.html
     var GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'];
     var GRADE_POINTS = { 'A+': 1500, 'A': 1400, 'A-': 1300, 'B+': 1200, 'B': 1100, 'B-': 1000, 'C+': 900, 'C': 800, 'C-': 700, 'D+': 600, 'D': 500, 'D-': 400 };
@@ -311,7 +311,12 @@
     function loadTimes(wi) {
         times = {}; sent = false; dirty = false;
         if (TEST_MODE) { try { localStorage.removeItem(STORE); } catch (e) {} return; }   // тест: после Ctrl+F5 всё с нуля
-        try { var all = JSON.parse(localStorage.getItem(STORE) || '{}'); if (all.week === wi) { times = all.t || {}; sent = !!all.sent; } } catch (e) {}
+        try {
+            var raw = localStorage.getItem(STORE); if (!raw) return;
+            var all = JSON.parse(raw);
+            if (all.week === wi) { times = all.t || {}; sent = !!all.sent; }
+            else localStorage.removeItem(STORE);                       // сохранение прошлой недели (до вторника 19:00 МСК) удаляется автоматически
+        } catch (e) { try { localStorage.removeItem(STORE); } catch (e2) {} }
     }
     function persist() {                                              // кнопка «Сохранить» и фиксация после отправки
         if (TEST_MODE) return false;
@@ -569,6 +574,7 @@
     }
 
     /* ---------- антиобман: сверка с итоговым отчётом игры ---------- */
+    var MIN_TIME_MS = 60000;                                            // быстрее 01:00 результат принять нельзя
     var TOLERANCE_MS = 40000;                                           // допустимая погрешность между таймером сайта и временем из игры
     function parseGameTime(str) {
         var m = String(str).trim().match(/^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)$/);
@@ -580,7 +586,7 @@
         closeModal();
         var e = allEntries().filter(function (x) { return x.key === key; })[0];
         var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
-        m.innerHTML = '<div class="box"><h3>Результат из игры</h3><div class="sub">«' + esc(e.item.trial.name) + '». Введите данные из итогового отчёта испытания в игре. Таймер сайта подстроится под ваше время, если разница не больше ' + (TOLERANCE_MS / 1000) + ' секунд.</div>' +
+        m.innerHTML = '<div class="box"><h3>Результат из игры</h3><div class="sub">«' + esc(e.item.trial.name) + '». Введите данные из итогового отчёта испытания в игре (минимальное время — 01:00). Таймер сайта подстроится под ваше время, если разница не больше ' + (TOLERANCE_MS / 1000) + ' секунд.</div>' +
             '<label>Время прохождения (мм:сс)</label><input id="bpGameTime" placeholder="ММ:СС, например 02:46" maxlength="5" autocomplete="off" inputmode="numeric">' +
             '<div class="bp-hint" id="bpTimeHint" style="margin-top:.35rem">Вводите только цифры, двоеточие появится само</div>' +
             '<label>Оценка</label><select id="bpGameGrade"><option value="" disabled selected>Выберите оценку</option>' + GRADES.map(function (g) { return '<option value="' + g + '">' + g + ' · ' + GRADE_POINTS[g] + ' очков</option>'; }).join('') + '</select>' +
@@ -590,10 +596,10 @@
         var tI = document.getElementById('bpGameTime'), gI = document.getElementById('bpGameGrade'), okB = document.getElementById('bpOk'), hint = document.getElementById('bpTimeHint');
         function fmtDigits(raw) { var d = raw.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d; }
         function refresh() {
-            var ok = parseGameTime(tI.value) !== null, v = tI.value;
+            var gt = parseGameTime(tI.value), ok = gt !== null && gt >= MIN_TIME_MS, v = tI.value;
             tI.style.borderColor = !v ? '' : (ok ? '#2ecc71' : '#ff6b4a');
             hint.style.color = !v ? '' : (ok ? '#2ecc71' : '#ff8a6a');
-            hint.textContent = !v ? 'Вводите только цифры, двоеточие появится само' : ok ? '✓ Формат корректен' : (v.length < 5 ? 'Введите время полностью: ММ:СС (например 02:46)' : 'Неверное время (секунды 00–59)');
+            hint.textContent = !v ? 'Вводите только цифры, двоеточие появится само' : ok ? '✓ Формат корректен' : (v.length < 5 ? 'Введите время полностью: ММ:СС (например 02:46)' : (gt === null ? 'Неверное время (секунды 00–59)' : 'Минимальное время — 01:00'));
             gI.style.borderColor = gI.value ? '#2ecc71' : '';
             okB.disabled = !(ok && gI.value);
         }
@@ -605,6 +611,7 @@
         document.getElementById('bpOk').onclick = function () {
             var game = parseGameTime(tI.value), grade = document.getElementById('bpGameGrade').value, err = document.getElementById('bpErr');
             if (game == null) { err.textContent = 'Введите время в формате мм:сс, например 10:00'; return; }
+            if (game < MIN_TIME_MS) { err.textContent = 'Минимальное время — 01:00'; return; }
             if (!grade) { err.textContent = 'Укажите оценку'; return; }
             var t = times[key], site = t.ms, diff = Math.abs(site - game), ok = diff <= TOLERANCE_MS, final = ok ? game : Math.max(site, game);   // таймер сайта не может быть короче игрового: пауза не даёт выгоды
             t.ms = final; t.start = 0; t.done = false;
