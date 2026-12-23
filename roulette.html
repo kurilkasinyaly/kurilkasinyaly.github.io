@@ -529,6 +529,12 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 30px rgba(220, 90, 50, 0.4);
         }
+        /* Одиночный баннер строго по центру; у прозрачной картинки только свечение по контуру, без рамок и теней-прямоугольников */
+        .escalation-rules.single { grid-template-columns: 1fr; justify-items: center; }
+        .escalation-rules.single .escalation-rule-card { width: 438px; max-width: 100%; }
+        .escalation-rule-card.glow-only { box-shadow: none; background: transparent; transition: filter 0.3s ease; }
+        .escalation-rule-card.glow-only:hover { transform: none; box-shadow: none; filter: drop-shadow(0 0 14px rgba(255, 150, 60, 0.75)) drop-shadow(0 0 28px rgba(220, 90, 50, 0.45)); }
+
         .escalation-rule-card .rule-top {
             display: flex;
             align-items: flex-start;
@@ -1048,9 +1054,9 @@
             <i class="fas fa-bolt"></i> Особая терапия
         </div>
 
-        <div class="escalation-rules">
+        <div class="escalation-rules single">
             <!-- BREAKPOINT -->
-            <a href="breakpoint.html" class="escalation-rule-card">
+            <a href="breakpoint.html" class="escalation-rule-card glow-only">
                 <img class="rule-bg" src="images/баннер breakpoint.webp" alt="">
                 <div class="rule-overlay">
                 <div class="rule-top"></div>
