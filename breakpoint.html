@@ -175,8 +175,6 @@
             <a href="roles.html" class="nav-btn"><i class="fas fa-tags"></i> Роли</a>
             <a href="news.html" class="nav-btn"><i class="fas fa-newspaper"></i> Новости</a>
             <a href="roulette.html" class="nav-btn"><i class="fas fa-dice-d6"></i> Рулетка</a>
-            <a href="escalation.html" class="nav-btn"><i class="fas fa-chart-line"></i> Эскалация</a>
-            <a href="breakpoint.html" class="nav-btn active"><i class="fas fa-bolt"></i> BREAKPOINT</a>
             <a href="invasion.html" class="nav-btn"><i class="fas fa-trophy"></i> Leaderboard</a>
             <a href="about.html" class="nav-btn"><i class="fas fa-book-open"></i> Об игре</a>
         </div>
@@ -184,7 +182,7 @@
 
     <div class="bp-wrapper">
         <h1><i class="fas fa-bolt"></i> BREAKPOINT</h1>
-        <div class="bp-sub">Каждый вторник в 19:00 по Москве всем участникам выдаётся один и тот же набор: 9 испытаний МК и 1 генезисное. Ваша задача — пройти их быстрее остальных.</div>
+        <div class="bp-sub">Каждую неделю всем участникам предоставляется список испытаний из 9 МК-стимуляции и 1 генезисного. Ваша задача — пройти их быстрее остальных.</div>
         <div id="bpRoot"></div>
     </div>
 </div>
@@ -319,7 +317,7 @@
             '<div class="bp-top"><div class="bp-box"><h3>Игрок</h3><div class="bp-nick"><span class="bp-nick-name" id="bpNick">' + esc(getNick() || '—') + '</span><button class="bp-edit" data-act="editnick" title="Изменить ник"><i class="fas fa-pen"></i></button></div><div class="bp-hint">Под этим ником результаты попадут в лидерборд</div></div>' +
             '<div class="bp-box"><h3>До обновления испытаний</h3><div class="bp-count" id="bpCount"></div><div class="bp-hint" id="bpNextAt"></div></div></div>' +
             '<div class="bp-weeklies one">' + weeklyHtml(cur.weekly, 'Еженедельное побочное задание · во всех испытаниях') + '</div>' +
-            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn ghost" data-act="rules"><i class="fas fa-book"></i> Правила</button><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button><button class="bp-btn ghost" data-act="resetall"><i class="fas fa-trash"></i> Сбросить время</button></div></div>' +
+            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn ghost" data-act="rules"><i class="fas fa-book"></i> Правила</button><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button></div></div>' +
             '<div class="bp-section-title"><i class="fas fa-layer-group"></i> 9 испытаний МК</div>' +
             '<div class="bp-grid">' + cur.mk.map(function (e, i) { return cardHtml(e, i); }).join('') + '</div>' +
             (cur.genesis ? '<div class="bp-section-title"><i class="fas fa-skull"></i> Генезисное испытание</div>' + cardHtml(cur.genesis, 0) : '') +
@@ -341,7 +339,7 @@
         if (n) n.textContent = 'Обновление: каждый вторник в 19:00 по МСК';
         var total = 0, done = 0, list = allEntries();
         list.forEach(function (e) {
-            var ms = elapsed(e.key); total += ms;
+            var ms = elapsed(e.key); total += Math.floor(ms / 1000) * 1000;               // сумма того, что видит игрок на карточках
             var t = times[e.key]; if (t && t.done) done++;
             var el = root.querySelector('[data-tm="' + e.key.replace(/"/g, '\\"') + '"]'); if (el) { el.textContent = fmt(ms); el.classList.toggle('ok', !!(t && t.done)); }
             var gr = root.querySelector('[data-gr="' + e.key.replace(/"/g, '\\"') + '"]');
@@ -362,7 +360,7 @@
         var tol = TOLERANCE_MS / 1000;
         var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
         m.innerHTML = '<div class="box wide"><h3>BREAKPOINT: правила режима</h3><div class="sub">Прочитайте внимательно правила, прежде чем продолжить дальше.</div>' +
-            '<div class="bp-rule"><div class="ri"><i class="fas fa-bolt"></i></div><div><h4>Что это за режим</h4><p>BREAKPOINT — еженедельная терапия выносливости. Каждому участнику выдаётся один и тот же набор: 9 испытаний МК и 1 генезисное. В каждом из них действуют вариаторы: еженедельное побочное задание, «Обязательное побочное задание» и «Все На Выход» (если он не подходит к испытанию, вместо него «Смертельные Ловушки»). Ваша задача — пройти все испытания быстрее остальных участников.</p></div></div>' +
+            '<div class="bp-rule"><div class="ri"><i class="fas fa-bolt"></i></div><div><h4>Что это за режим</h4><p>BREAKPOINT — еженедельная терапия выносливости. Каждую неделю всем участникам предоставляется список испытаний из 9 МК-стимуляции и 1 генезисного. В каждом из них действуют вариаторы: еженедельное побочное задание, «Обязательное побочное задание» и «Все На Выход» (если он не подходит к испытанию, вместо него «Смертельные Ловушки»). Ваша задача — пройти все испытания быстрее остальных участников.</p></div></div>' +
             '<div class="bp-rule"><div class="ri"><i class="fas fa-stopwatch"></i></div><div><h4>Как проходить</h4><ul><li>Нажмите ▶ на карточке и сразу запускайте испытание в игре.</li><li>Когда испытание пройдено, остановите таймер ■.</li><li>Введите время и оценку из итогового отчёта игры.</li><li>Нажмите флажок: только после этого результат засчитан и время станет зелёным.</li></ul></div></div>' +
             '<div class="bp-rule"><div class="ri"><i class="fas fa-shield-halved"></i></div><div><h4>Честная игра</h4><ul><li>Таймер идёт всё прохождение. Паузы и остановки посреди испытания запрещены: остановка таймера считается концом прохождения.</li><li>Сайт сверяет ваше время из игры со своим таймером. Если разница не больше ' + tol + ' секунд, таймер подстраивается под время из игры. Эта разница нужна на переключение между окнами.</li><li>Если разница больше ' + tol + ' секунд, засчитывается время таймера сайта. Если оно оказалось короче игрового, засчитывается игровое.</li><li>Нельзя вводить чужие результаты, менять данные в браузере или проходить испытание не с тем набором вариаторов. Такие результаты не попадут в лидерборд.</li></ul></div></div>' +
             '<div class="bp-rule"><div class="ri"><i class="fas fa-rotate"></i></div><div><h4>Обновления</h4><p>Каждый вторник в 19:00 по МСК обновляются данные лидерборда, список испытаний и еженедельное побочное задание. Все несохранённые прогрессы при этом сбрасываются, поэтому успейте пройти испытания и отправить результаты до обновления. Время до обновления показано на странице. Результаты записываются в лидерборд под вашим ником.</p></div></div>' +
@@ -402,6 +400,19 @@
         }
         document.getElementById('bpOk').onclick = save;
         m.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') save(); if (ev.key === 'Escape' && !first) closeModal(); });
+    }
+
+    /* ---------- сброс таймера одного испытания (с подтверждением) ---------- */
+    function openResetModal(key) {
+        closeModal();
+        var e = allEntries().filter(function (x) { return x.key === key; })[0], t = times[key] || {};
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box"><h3>Обнулить таймер?</h3><div class="sub">Вы действительно хотите обнулить таймер испытания «' + esc(e.item.trial.name) + '»? Текущее время (' + fmt(elapsed(key)) + ')' + (t.entry ? ', введённые данные из игры' : '') + (t.done ? ' и засчитанный результат' : '') + ' будут удалены без возможности восстановить.</div>' +
+            '<div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk">Да, обнулить</button></div></div>';
+        document.body.appendChild(m);
+        document.getElementById('bpCancel').onclick = closeModal;
+        document.getElementById('bpOk').onclick = function () { delete times[key]; saveTimes(cur.week); closeModal(); tick(); toast('Таймер обнулён'); };
+        m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
     }
 
     /* ---------- антиобман: сверка с итоговым отчётом игры ---------- */
@@ -455,6 +466,11 @@
             if (t.start) {                                             // стоп → окно ввода результата из игры
                 t.ms += Date.now() - t.start; t.start = 0; saveTimes(cur.week); tick(); openResultModal(key); return;
             }
+            var busy = Object.keys(times).filter(function (k) { return k !== key && times[k] && times[k].start; })[0];
+            if (busy) {
+                var be = allEntries().filter(function (x) { return x.key === busy; })[0];
+                toast('Уже идёт таймер: «' + (be ? be.item.trial.name : '—') + '». Сначала остановите его.'); return;
+            }
             t.start = Date.now(); t.entry = null;                      // новый запуск отменяет введённый, но не засчитанный результат
         } else if (act === 'done') {
             t = times[key];
@@ -463,15 +479,15 @@
             if (t.done) return;
             t.done = true;
         } else if (act === 'reset') {
-            if (times[key] && times[key].done && !confirm('Результат уже засчитан. Сбросить его?')) return;
-            delete times[key];
+            var rt = times[key];
+            if (!rt || (!rt.ms && !rt.start && !rt.entry)) { toast('Таймер этого испытания и так на нуле'); return; }
+            openResetModal(key); return;
         }
-        else if (act === 'resetall') { if (!confirm('Сбросить все таймеры этой недели?')) return; times = {}; }
         else if (act === 'copy') {
             var lines = ['BREAKPOINT · неделя ' + (cur.week + 1) + ' · ' + (getNick() || 'без ника'), 'Еженедельное побочное задание: ' + cur.weekly.name, ''];
             var total = 0;
             allEntries().forEach(function (e, i) {
-                var ms = elapsed(e.key), tt = times[e.key]; total += ms;
+                var ms = elapsed(e.key), tt = times[e.key]; total += Math.floor(ms / 1000) * 1000;
                 lines.push((e.big ? 'Генезис' : 'МК ' + (i + 1)) + ' · ' + e.item.trial.name + ' (' + e.item.mapName + '): ' + (ms ? fmt(ms) : '—') +
                     ((tt && tt.entry) ? ' · оценка ' + tt.entry.grade + (tt.entry.mismatch ? ' · по таймеру сайта' : '') : '') + ((tt && tt.done) ? ' ✅' : ''));
             });
