@@ -43,6 +43,16 @@
         .bp-nick-name { font-size: 1.8rem; font-weight: 800; color: #e16d48; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .bp-edit { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #b5a8c8; cursor: pointer; font-size: 0.75rem; transition: all 0.2s; }
         .bp-edit:hover { background: #e25d32; color: #fff; border-color: #e25d32; }
+        .bp-test { background: rgba(255, 193, 7, 0.12); border: 1px solid rgba(255, 193, 7, 0.4); color: #ffc107; border-radius: 16px; padding: 0.6rem 1rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; text-align: center; }
+        .bp-footer { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid rgba(220, 90, 50, 0.18); }
+        .bp-footer .bp-btn { text-decoration: none; padding: 0.75rem 1.5rem; font-size: 0.85rem; }
+        .bp-plat { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: #c2b9d4; margin-top: 0.35rem; }
+        .bp-plat img { width: 18px; height: 18px; object-fit: contain; }
+        .bp-plats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .bp-plats button { display: flex; align-items: center; gap: 8px; padding: 0.55rem 0.7rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.35); color: #c2b9d4; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .bp-plats button img { width: 22px; height: 22px; object-fit: contain; }
+        .bp-plats button.on { border-color: #e25d32; background: rgba(226, 93, 50, 0.2); color: #fff; }
+        .bp-modal select { width: 100%; padding: 0.7rem 0.9rem; border-radius: 14px; border: 1px solid rgba(220, 90, 50, 0.3); background: #1a1224; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; outline: none; }
         .bp-week { font-size: 2rem; font-weight: 800; color: #e16d48; line-height: 1; }
         .bp-week small { font-size: 0.8rem; color: #a89cbc; font-weight: 600; margin-left: 6px; }
         .bp-count { display: flex; gap: 0.6rem; align-items: baseline; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
@@ -200,6 +210,21 @@
     // Любой вторник 19:00 МСК — точка отсчёта недель. От неё считаются номера недель и сидирование.
     var EPOCH = Date.parse('2026-12-22T19:00:00+03:00');
     var WEEK_MS = 7 * 86400000;
+    // База данных (Google Таблица через SheetDB). Столбцы таблицы:
+    // id | Date | PlayerName | LevelsCompleted | TotalTime | Platform | Points
+    var API_URL = 'https://sheetdb.io/api/v1/jlllbaqa9g716';
+    // ТЕСТОВЫЙ РЕЖИМ: прогресс не восстанавливается (Ctrl+F5 всё сбрасывает), в базу ник пишется с пометкой «[TEST] ».
+    // Для боевого запуска поставьте false.
+    var TEST_MODE = true;
+    // Оценки и очки — как в escalation.html
+    var GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-'];
+    var GRADE_POINTS = { 'A+': 1500, 'A': 1400, 'A-': 1300, 'B+': 1200, 'B': 1100, 'B-': 1000, 'C+': 900, 'C': 800, 'C-': 700, 'D+': 600, 'D': 500, 'D-': 400 };
+    var PLATFORMS = [
+        { id: 'steam', name: 'Steam', icon: 'images/иконка стим.webp' },
+        { id: 'epic', name: 'Epic Games', icon: 'images/иконка эпик.webp' },
+        { id: 'ps', name: 'PlayStation', icon: 'images/иконка пс.webp' },
+        { id: 'xbox', name: 'Xbox', icon: 'images/иконка х-бокс.webp' }
+    ];
     var MK_COUNT = 9;                                                   // сколько МК-испытаний в неделю
     var FILL_VARIATOR = 'Смертельные Ловушки';                          // замена, если вариатор не подходит к испытанию
 
@@ -281,9 +306,19 @@
 
     /* ---------- таймеры (хранятся на устройстве) ---------- */
     var STORE = 'breakpoint_times_v1';
-    var times = {};                                                   // key -> {ms, start, done}
-    function loadTimes(wi) { try { var all = JSON.parse(localStorage.getItem(STORE) || '{}'); times = (all.week === wi && all.t) ? all.t : {}; } catch (e) { times = {}; } }
-    function saveTimes(wi) { try { localStorage.setItem(STORE, JSON.stringify({ week: wi, t: times })); } catch (e) {} }
+    var times = {};                                                   // key -> {ms, start, done, entry}
+    var sent = false, dirty = false, sending = false;
+    function loadTimes(wi) {
+        times = {}; sent = false; dirty = false;
+        if (TEST_MODE) { try { localStorage.removeItem(STORE); } catch (e) {} return; }   // тест: после Ctrl+F5 всё с нуля
+        try { var all = JSON.parse(localStorage.getItem(STORE) || '{}'); if (all.week === wi) { times = all.t || {}; sent = !!all.sent; } } catch (e) {}
+    }
+    function persist() {                                              // кнопка «Сохранить» и фиксация после отправки
+        if (TEST_MODE) return false;
+        try { localStorage.setItem(STORE, JSON.stringify({ week: cur.week, t: times, sent: sent })); dirty = false; return true; } catch (e) { return false; }
+    }
+    function saveTimes() { dirty = true; if (sent) persist(); }       // изменения копятся до нажатия «Сохранить»
+    window.addEventListener('beforeunload', function (ev) { if (dirty && !sent && !TEST_MODE) { ev.preventDefault(); ev.returnValue = ''; } });
     function elapsed(key) { var t = times[key]; if (!t) return 0; return (t.ms || 0) + (t.start ? Date.now() - t.start : 0); }
     function fmt(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); s = s % 60; var p = function (n) { return (n < 10 ? '0' : '') + n; }; return (h ? h + ':' : '') + p(m) + ':' + p(s); }
 
@@ -314,14 +349,15 @@
         loadTimes(wi);
         var w = cur.weekly;
         root.innerHTML =
-            '<div class="bp-top"><div class="bp-box"><h3>Игрок</h3><div class="bp-nick"><span class="bp-nick-name" id="bpNick">' + esc(getNick() || '—') + '</span><button class="bp-edit" data-act="editnick" title="Изменить ник"><i class="fas fa-pen"></i></button></div><div class="bp-hint">Под этим ником результаты попадут в лидерборд</div></div>' +
+            (TEST_MODE ? '<div class="bp-test"><i class="fas fa-flask"></i> ТЕСТОВЫЙ РЕЖИМ: прогресс сбрасывается при обновлении страницы, результаты пишутся в базу с пометкой breakpoint_test</div>' : '') +
+            '<div class="bp-top"><div class="bp-box"><h3>Игрок</h3><div class="bp-nick"><span class="bp-nick-name" id="bpNick">' + esc(getNick() || '—') + '</span><button class="bp-edit" data-act="editnick" title="Изменить ник"><i class="fas fa-pen"></i></button></div><div class="bp-plat" id="bpPlat">' + platHtml() + '</div><div class="bp-hint">Под этим ником результаты попадут в лидерборд</div></div>' +
             '<div class="bp-box"><h3>До обновления испытаний</h3><div class="bp-count" id="bpCount"></div><div class="bp-hint" id="bpNextAt"></div></div></div>' +
             '<div class="bp-weeklies one">' + weeklyHtml(cur.weekly, 'Еженедельное побочное задание · во всех испытаниях') + '</div>' +
-            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn ghost" data-act="rules"><i class="fas fa-book"></i> Правила</button><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button></div></div>' +
+            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span><span style="margin-left:14px;color:#8a7a9a">Очки: <b style="font-size:1.05rem" id="bpPts">0</b></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn ghost" data-act="rules"><i class="fas fa-book"></i> Правила</button><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button></div></div>' +
             '<div class="bp-section-title"><i class="fas fa-layer-group"></i> 9 испытаний МК</div>' +
             '<div class="bp-grid">' + cur.mk.map(function (e, i) { return cardHtml(e, i); }).join('') + '</div>' +
             (cur.genesis ? '<div class="bp-section-title"><i class="fas fa-skull"></i> Генезисное испытание</div>' + cardHtml(cur.genesis, 0) : '') +
-            '';
+            '<div class="bp-footer"><a class="bp-btn ghost" href="roulette.html"><i class="fas fa-arrow-left"></i> Вернуться к рулетке</a><button class="bp-btn ghost" data-act="save"><i class="fas fa-floppy-disk"></i> Сохранить</button><button class="bp-btn" data-act="send"><i class="fas fa-paper-plane"></i> Отправить мои результаты</button></div>';
         tick();
     }
     function weeklyHtml(w, label) {
@@ -343,12 +379,14 @@
             var t = times[e.key]; if (t && t.done) done++;
             var el = root.querySelector('[data-tm="' + e.key.replace(/"/g, '\\"') + '"]'); if (el) { el.textContent = fmt(ms); el.classList.toggle('ok', !!(t && t.done)); }
             var gr = root.querySelector('[data-gr="' + e.key.replace(/"/g, '\\"') + '"]');
-            if (gr) { gr.textContent = t && t.entry ? ('Оценка ' + t.entry.grade + (t.done ? (t.entry.mismatch ? ' · по таймеру сайта' : ' · засчитано') : ' · нажмите флажок')) : ''; gr.classList.toggle('ok', !!(t && t.done)); }
+            if (gr) { gr.textContent = t && t.entry ? ('Оценка ' + t.entry.grade + ' · +' + t.entry.pts + (t.done ? (t.entry.mismatch ? ' · по таймеру сайта' : ' · засчитано') : ' · нажмите флажок')) : ''; gr.classList.toggle('ok', !!(t && t.done)); }
             var card = root.querySelector('[data-card="' + e.key.replace(/"/g, '\\"') + '"]');
             if (card) { card.classList.toggle('running', !!(t && t.start)); card.classList.toggle('done', !!(t && t.done)); var ic = card.querySelector('[data-act=toggle] i'); if (ic) ic.className = 'fas fa-' + (t && t.start ? 'stop' : 'play');
                 var lk = card.querySelector('[data-act=toggle]'); if (lk) lk.classList.toggle('lock', !!(t && t.done)); }
         });
         var tt = document.getElementById('bpTotal'); if (tt) tt.textContent = fmt(total);
+        var pts = 0; list.forEach(function (e) { var q = times[e.key]; if (q && q.done && q.entry) pts += q.entry.pts || 0; });
+        var pe = document.getElementById('bpPts'); if (pe) pe.textContent = pts;
         var dc = document.getElementById('bpDoneCnt'); if (dc) dc.textContent = 'Пройдено: ' + done + ' / ' + list.length;
     }
 
@@ -382,6 +420,10 @@
 
     /* ---------- ник игрока (для лидерборда) ---------- */
     var NICK_KEY = 'breakpoint_nick_v1';
+    var PLAT_KEY = 'breakpoint_platform_v1';
+    function getPlatform() { try { var id = localStorage.getItem(PLAT_KEY); for (var i = 0; i < PLATFORMS.length; i++) if (PLATFORMS[i].id === id) return PLATFORMS[i]; } catch (e) {} return PLATFORMS[0]; }
+    function setPlatform(id) { try { localStorage.setItem(PLAT_KEY, id); } catch (e) {} var el = document.getElementById('bpPlat'); if (el) el.innerHTML = platHtml(); }
+    function platHtml() { var pl = getPlatform(); return '<img src="' + pl.icon + '" alt="" onerror="this.style.display=\'none\'"> ' + esc(pl.name); }
     function getNick() { try { return localStorage.getItem(NICK_KEY) || ''; } catch (e) { return ''; } }
     function setNick(n) { try { localStorage.setItem(NICK_KEY, n); } catch (e) {} root.style.visibility = ''; var el = document.getElementById('bpNick'); if (el) el.textContent = n; }
     function openNickModal(first) {
@@ -389,17 +431,113 @@
         var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
         m.innerHTML = '<div class="box"><h3>' + (first ? 'Как вас зовут в игре?' : 'Изменить ник') + '</h3><div class="sub">' + (first ? 'Введите ник нейм игрока. Под ним ваши результаты будут записаны в лидерборд. Его можно изменить в любой момент.' : 'Новый ник будет показан в лидерборде.') + '</div>' +
             '<label>Ник нейм</label><input id="bpNickInput" maxlength="24" autocomplete="off" value="' + esc(getNick()) + '" placeholder="Ваш ник">' +
+            '<label>Платформа</label><div class="bp-plats" id="bpPlats">' + PLATFORMS.map(function (pl) { return '<button type="button" data-pl="' + pl.id + '" class="' + (pl.id === getPlatform().id ? 'on' : '') + '"><img src="' + pl.icon + '" alt="" onerror="this.style.display=\'none\'">' + pl.name + '</button>'; }).join('') + '</div>' +
             '<div class="err" id="bpErr"></div><div class="row">' + (first ? '' : '<button class="bp-btn ghost" id="bpCancel">Отмена</button>') + '<button class="bp-btn" id="bpOk">' + (first ? 'Начать' : 'Сохранить') + '</button></div></div>';
         document.body.appendChild(m);
         var inp = document.getElementById('bpNickInput'); inp.focus(); inp.select();
+        var chosenPl = getPlatform().id;
+        document.getElementById('bpPlats').addEventListener('click', function (ev) {
+            var b = ev.target.closest('[data-pl]'); if (!b) return; chosenPl = b.getAttribute('data-pl');
+            this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
         var c = document.getElementById('bpCancel'); if (c) c.onclick = closeModal;
         function save() {
-            var v = inp.value.trim().replace(/\s+/g, ' ');
+            var v = inp.value.trim().replace(/[*?]/g, '').replace(/\s+/g, ' ');
             if (v.length < 2) { document.getElementById('bpErr').textContent = 'Ник должен быть не короче 2 символов'; return; }
-            setNick(v); closeModal(); toast('Ник сохранён');
+            setNick(v); setPlatform(chosenPl); closeModal(); toast('Ник сохранён');
         }
         document.getElementById('bpOk').onclick = save;
         m.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') save(); if (ev.key === 'Escape' && !first) closeModal(); });
+    }
+
+    /* ---------- сохранение и отправка в лидерборд (SheetDB) ---------- */
+    function infoModal(title, html, btn) {
+        closeModal();
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box"><h3>' + title + '</h3><div class="res" style="margin-top:.6rem">' + html + '</div><div class="row"><button class="bp-btn" id="bpClose">' + (btn || 'Понятно') + '</button></div></div>';
+        document.body.appendChild(m); document.getElementById('bpClose').onclick = closeModal;
+    }
+    function confirmModal(title, html, yes, onYes) {
+        closeModal();
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box"><h3>' + title + '</h3><div class="res" style="margin-top:.6rem">' + html + '</div><div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk">' + yes + '</button></div></div>';
+        document.body.appendChild(m);
+        document.getElementById('bpCancel').onclick = closeModal;
+        document.getElementById('bpOk').onclick = onYes;
+    }
+    function dbName() { return (TEST_MODE ? '[TEST] ' : '') + getNick(); }
+    function mskDate(d) {
+        var o = { timeZone: 'Europe/Moscow' };
+        return d.toLocaleDateString('ru-RU', o) + ', ' + d.toLocaleTimeString('ru-RU', o);
+    }
+    function parseDbDate(str) {                                       // «23.12.2026, 23:34:29» (время МСК) -> мс
+        var m = String(str || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4}),?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+        if (!m) return null;
+        return Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4] - 3, +m[5], +(m[6] || 0));
+    }
+    // уже есть запись этого игрока за эту неделю (после последнего вторника 19:00 МСК)?
+    function alreadySent() {
+        var from = EPOCH + cur.week * WEEK_MS, to = from + WEEK_MS;
+        var url = API_URL + '/search?casesensitive=false&PlayerName=' + encodeURIComponent(dbName());
+        return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+            if (!Array.isArray(d)) throw new Error('Ответ базы: ' + JSON.stringify(d));
+            return d.some(function (row) { var t = parseDbDate(row.Date); return t !== null && t >= from && t < to; });
+        });
+    }
+    function buildRecord() {
+        var list = allEntries(), done = 0, totalMs = 0, pts = 0;
+        list.forEach(function (e) {
+            var t = times[e.key];
+            if (t && t.done && t.entry) { done++; totalMs += Math.floor(elapsed(e.key) / 1000) * 1000; pts += t.entry.pts || 0; }
+        });
+        return { done: done, total: list.length, totalMs: totalMs, points: pts, date: mskDate(new Date()) };
+    }
+    function postRecord(rec) {
+        return fetch(API_URL).then(function (r) { return r.json(); }).then(function (all) {
+            var id = 1; if (Array.isArray(all) && all.length) id = Math.max.apply(null, all.map(function (x) { return parseInt(x.id) || 0; })) + 1; return id;
+        }, function () { return 1; }).then(function (id) {
+            return fetch(API_URL, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [{
+                id: id,
+                Date: "'" + rec.date,                                  // апостроф — чтобы Google Таблица оставила текст
+                PlayerName: dbName(),
+                LevelsCompleted: "'" + rec.done + '/' + rec.total,    // например 5/10 (апостроф, иначе таблица сделает из этого дату)
+                TotalTime: "'" + fmt(rec.totalMs),
+                Platform: getPlatform().id,
+                Points: String(rec.points)
+            }] }) });
+        }).then(function (r) { return r.json(); }).then(function (res) { if (!res || !res.created) throw new Error('Ответ базы: ' + JSON.stringify(res)); return res; });
+    }
+    function sendFlow() {
+        if (sending) return;
+        if (Object.keys(times).some(function (k) { return times[k] && times[k].start; })) { toast('Сначала остановите запущенный таймер'); return; }
+        sending = true;
+        infoModal('Проверка', 'Связываемся с лидербордом…', 'Закрыть');
+        var alreadyHtml = 'Ваши результаты за эту неделю уже успешно записаны в лидерборд. Повторная отправка невозможна.';
+        if (sent) { sending = false; infoModal('Уже записано', alreadyHtml); return; }
+        alreadySent().then(function (dup) {
+            sending = false;
+            if (dup) { sent = true; persist(); infoModal('Уже записано', alreadyHtml); return; }
+            var rec = buildRecord();
+            if (!rec.done) { infoModal('Нечего отправлять', 'Нет ни одного пройденного испытания. Пройдите хотя бы одно и нажмите флажок.'); return; }
+            var full = rec.done === rec.total;
+            confirmModal(full ? 'Отправить результаты?' : 'Вы прошли не все испытания',
+                full ? 'Пройдено ' + rec.done + ' из ' + rec.total + ', общее время <b>' + fmt(rec.totalMs) + '</b>, очки: <b>' + rec.points + '</b>.<br>После отправки изменить результаты нельзя.'
+                     : 'Пройдено только <b>' + rec.done + ' из ' + rec.total + '</b>. Непройденные испытания пройти будет уже нельзя, а результаты нельзя будет отправить повторно.<br><br>Вы действительно хотите отправить результаты сейчас?',
+                'Да, отправить', function () {
+                    if (sending) return; sending = true;
+                    var ok = document.getElementById('bpOk'); if (ok) { ok.disabled = true; ok.textContent = 'Отправляем…'; }
+                    postRecord(rec).then(function () {
+                        sent = true; sending = false; persist(); tick();
+                        infoModal('Результаты записаны', 'Ваши результаты успешно записаны в лидерборд.<br>Пройдено ' + rec.done + ' из ' + rec.total + ', общее время <b style="font-size:1rem">' + fmt(rec.totalMs) + '</b>, очки: <b style="font-size:1rem">' + rec.points + '</b>.');
+                    }, function (err) {
+                        sending = false; console.error('[БД] Ошибка записи:', err);
+                        infoModal('Не удалось отправить', 'База данных не приняла результаты. Ничего не потеряно, попробуйте ещё раз через минуту.<br><span style="font-size:.72rem;color:#8a7a9a">' + esc(err && err.message || err) + '</span>');
+                    });
+                });
+        }, function (err) {
+            sending = false; console.error('[БД] Ошибка проверки:', err);
+            infoModal('Нет связи с базой', 'Не удалось проверить, были ли отправлены результаты. Проверьте интернет и попробуйте позже.<br><span style="font-size:.72rem;color:#8a7a9a">' + esc(err && err.message || err) + '</span>');
+        });
     }
 
     /* ---------- сброс таймера одного испытания (с подтверждением) ---------- */
@@ -411,7 +549,7 @@
             '<div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk">Да, обнулить</button></div></div>';
         document.body.appendChild(m);
         document.getElementById('bpCancel').onclick = closeModal;
-        document.getElementById('bpOk').onclick = function () { delete times[key]; saveTimes(cur.week); closeModal(); tick(); toast('Таймер обнулён'); };
+        document.getElementById('bpOk').onclick = function () { delete times[key]; saveTimes(); closeModal(); tick(); toast('Таймер обнулён'); };
         m.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
     }
 
@@ -428,43 +566,63 @@
         var e = allEntries().filter(function (x) { return x.key === key; })[0];
         var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
         m.innerHTML = '<div class="box"><h3>Результат из игры</h3><div class="sub">«' + esc(e.item.trial.name) + '». Введите данные из итогового отчёта испытания в игре. Таймер сайта подстроится под ваше время, если разница не больше ' + (TOLERANCE_MS / 1000) + ' секунд.</div>' +
-            '<label>Время прохождения (мм:сс)</label><input id="bpGameTime" placeholder="10:00" autocomplete="off" inputmode="numeric">' +
-            '<label>Оценка</label><input id="bpGameGrade" placeholder="S" maxlength="3" autocomplete="off">' +
+            '<label>Время прохождения (мм:сс)</label><input id="bpGameTime" placeholder="ММ:СС, например 02:46" maxlength="5" autocomplete="off" inputmode="numeric">' +
+            '<div class="bp-hint" id="bpTimeHint" style="margin-top:.35rem">Вводите только цифры, двоеточие появится само</div>' +
+            '<label>Оценка</label><select id="bpGameGrade"><option value="" disabled selected>Выберите оценку</option>' + GRADES.map(function (g) { return '<option value="' + g + '">' + g + ' · ' + GRADE_POINTS[g] + ' очков</option>'; }).join('') + '</select>' +
             '<div class="err" id="bpErr"></div>' +
-            '<div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk">Подтвердить</button></div></div>';
+            '<div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk" disabled>Подтвердить</button></div></div>';
         document.body.appendChild(m);
-        var tI = document.getElementById('bpGameTime'); tI.focus();
+        var tI = document.getElementById('bpGameTime'), gI = document.getElementById('bpGameGrade'), okB = document.getElementById('bpOk'), hint = document.getElementById('bpTimeHint');
+        function fmtDigits(raw) { var d = raw.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d; }
+        function refresh() {
+            var ok = parseGameTime(tI.value) !== null, v = tI.value;
+            tI.style.borderColor = !v ? '' : (ok ? '#2ecc71' : '#ff6b4a');
+            hint.style.color = !v ? '' : (ok ? '#2ecc71' : '#ff8a6a');
+            hint.textContent = !v ? 'Вводите только цифры, двоеточие появится само' : ok ? '✓ Формат корректен' : (v.length < 5 ? 'Введите время полностью: ММ:СС (например 02:46)' : 'Неверное время (секунды 00–59)');
+            gI.style.borderColor = gI.value ? '#2ecc71' : '';
+            okB.disabled = !(ok && gI.value);
+        }
+        tI.addEventListener('input', function () { this.value = fmtDigits(this.value); refresh(); });
+        tI.addEventListener('paste', function (ev) { ev.preventDefault(); this.value = fmtDigits((ev.clipboardData || window.clipboardData).getData('text')); refresh(); });
+        gI.addEventListener('change', refresh);
+        tI.focus();
         document.getElementById('bpCancel').onclick = closeModal;                  // таймер остаётся на паузе, результат не засчитан
         document.getElementById('bpOk').onclick = function () {
-            var game = parseGameTime(tI.value), grade = document.getElementById('bpGameGrade').value.trim().toUpperCase(), err = document.getElementById('bpErr');
+            var game = parseGameTime(tI.value), grade = document.getElementById('bpGameGrade').value, err = document.getElementById('bpErr');
             if (game == null) { err.textContent = 'Введите время в формате мм:сс, например 10:00'; return; }
             if (!grade) { err.textContent = 'Укажите оценку'; return; }
             var t = times[key], site = t.ms, diff = Math.abs(site - game), ok = diff <= TOLERANCE_MS, final = ok ? game : Math.max(site, game);   // таймер сайта не может быть короче игрового: пауза не даёт выгоды
             t.ms = final; t.start = 0; t.done = false;
-            t.entry = { game: game, grade: grade, final: final, mismatch: !ok, diff: diff };
-            saveTimes(cur.week); tick();
+            t.entry = { game: game, grade: grade, pts: GRADE_POINTS[grade] || 0, final: final, mismatch: !ok, diff: diff };
+            saveTimes(); tick();
             var box = m.querySelector('.box');
             box.innerHTML = '<h3>' + (ok ? 'Время принято' : 'Время не совпало') + '</h3><div class="res' + (ok ? '' : ' warn') + '">' +
                 (ok ? 'Таймер подстроен под время из игры: <b>' + fmt(final) + '</b><br>Разница с таймером сайта: ' + Math.round(diff / 1000) + ' с (допустимо до ' + (TOLERANCE_MS / 1000) + ' с).'
                     : 'Разница с таймером сайта ' + Math.round(diff / 1000) + ' с больше допустимых ' + (TOLERANCE_MS / 1000) + ' с. Засчитывается ' + (site >= game ? 'время таймера сайта' : 'время из игры (таймер сайта не может быть короче)') + ': <b>' + fmt(final) + '</b>') +
-                '<br><br>Оценка: <b style="font-size:1rem">' + esc(grade) + '</b><br>Нажмите флажок на карточке, чтобы засчитать результат.</div>' +
+                '<br><br>Оценка: <b style="font-size:1rem">' + esc(grade) + '</b> · очки: <b style="font-size:1rem">+' + (GRADE_POINTS[grade] || 0) + '</b><br>Нажмите флажок на карточке, чтобы засчитать результат.</div>' +
                 '<div class="row"><button class="bp-btn" id="bpClose">Понятно</button></div>';
             document.getElementById('bpClose').onclick = closeModal;
         };
-        m.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') document.getElementById('bpOk') && document.getElementById('bpOk').click(); if (ev.key === 'Escape') closeModal(); });
+        m.addEventListener('keydown', function (ev) { var ob = document.getElementById('bpOk'); if (ev.key === 'Enter' && ob && !ob.disabled) ob.click(); if (ev.key === 'Escape') closeModal(); });
     }
 
     root.addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-act]'); if (!b) return;
         var act = b.getAttribute('data-act'), key = b.getAttribute('data-key'), t;
-        if (act === 'editnick') { openNickModal(false); return; }
+        if (act === 'editnick') { if (sent) { toast('Результаты уже отправлены, ник изменить нельзя'); return; } openNickModal(false); return; }
         if (act === 'rules') { openRulesModal(false); return; }
         if (!rulesAccepted() || !getNick()) { gate(); return; }
+        if (act === 'send') { sendFlow(); return; }
+        if (act === 'save') {
+            if (TEST_MODE) { toast('Тестовый режим: сохранение отключено, при обновлении страницы всё сбрасывается'); return; }
+            toast(persist() ? 'Прогресс сохранён' : 'Не удалось сохранить прогресс'); return;
+        }
+        if (sent && (act === 'toggle' || act === 'done' || act === 'reset')) { toast('Результаты уже отправлены в лидерборд'); return; }
         if (act === 'toggle') {
             t = times[key] = times[key] || { ms: 0 };
             if (t.done) { toast('Результат уже засчитан. Чтобы пройти заново, нажмите сброс.'); return; }
             if (t.start) {                                             // стоп → окно ввода результата из игры
-                t.ms += Date.now() - t.start; t.start = 0; saveTimes(cur.week); tick(); openResultModal(key); return;
+                t.ms += Date.now() - t.start; t.start = 0; saveTimes(); tick(); openResultModal(key); return;
             }
             var busy = Object.keys(times).filter(function (k) { return k !== key && times[k] && times[k].start; })[0];
             if (busy) {
@@ -491,12 +649,13 @@
                 lines.push((e.big ? 'Генезис' : 'МК ' + (i + 1)) + ' · ' + e.item.trial.name + ' (' + e.item.mapName + '): ' + (ms ? fmt(ms) : '—') +
                     ((tt && tt.entry) ? ' · оценка ' + tt.entry.grade + (tt.entry.mismatch ? ' · по таймеру сайта' : '') : '') + ((tt && tt.done) ? ' ✅' : ''));
             });
-            lines.push('', 'Итого: ' + fmt(total));
+            var ptsAll = 0; allEntries().forEach(function (e) { var q = times[e.key]; if (q && q.done && q.entry) ptsAll += q.entry.pts || 0; });
+            lines.push('', 'Итого: ' + fmt(total) + ' · очки: ' + ptsAll);
             var text = lines.join('\n');
             (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Результат скопирован'); }, function () { prompt('Скопируйте результат:', text); });
             return;
         }
-        saveTimes(cur.week); tick();
+        saveTimes(); tick();
     });
 
     render();
