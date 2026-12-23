@@ -1617,6 +1617,33 @@
         }
         .custom-prompt .actions .btn-cancel:hover { background: rgba(220, 90, 50, 0.25); color: white; }
 
+
+        /* ===== ОПИСАНИЕ КАРТЫ НА ЭКРАНЕ (после переворота) ===== */
+        .fate-card .fate-text { display:none !important; }
+        .fate-reveal { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:4px auto 14px; max-width:100%; font-family:'Plus Jakarta Sans',sans-serif; }
+        .fate-rv { flex:1 1 260px; max-width:430px; padding:12px 18px 14px; border-radius:16px; background:rgba(8,6,14,.72); border:1px solid currentColor; text-align:center; animation:fateRvIn .6s ease both; }
+        .fate-rv-head { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:10px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; text-shadow:0 1px 3px #000; }
+        .fate-rv-num { font-size:.85rem; opacity:.85; }
+        .fate-rv-name { font-size:1.15rem; }
+        .fate-rv-desc { margin-top:7px; font-weight:700; font-size:.92rem; line-height:1.42; text-shadow:0 1px 3px #000; }
+        .fate-rv.t-good { color:#5dffa0; } .fate-rv.t-bad { color:#ff6b6b; } .fate-rv.t-special { color:#ffe44d; } .fate-rv.t-neutral { color:#aaa; }
+        @keyframes fateRvIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+        /* ===== ЭКРАН ЗАГРУЗКИ МЕЖДУ ИСПЫТАНИЯМИ ===== */
+        .esc-loading { position:fixed; inset:0; z-index:6000; background:#050308; display:flex; align-items:flex-end; opacity:0; transition:opacity .5s ease; font-family:'Plus Jakarta Sans',sans-serif; }
+        .esc-loading.show { opacity:1; }
+        .esc-loading .el-bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity .8s ease; }
+        .esc-loading .el-bg.on { opacity:1; }
+        .esc-loading::after { content:''; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(0deg, rgba(0,0,0,.92), rgba(0,0,0,0)); pointer-events:none; }
+        .esc-loading .el-bottom { position:relative; z-index:2; width:100%; display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding:0 3.5vw 3vh; }
+        .esc-loading .el-left { text-align:right; color:#f2eef8; font-size:1.05rem; font-weight:600; text-shadow:0 2px 8px #000; }
+        .esc-loading .el-dots span { opacity:.15; animation:elDot 1.2s infinite; }
+        .esc-loading .el-dots span:nth-child(2) { animation-delay:.2s; } .esc-loading .el-dots span:nth-child(3) { animation-delay:.4s; }
+        .esc-loading .el-hint { max-width:46%; text-align:left; color:#f2eef8; font-size:1rem; font-weight:500; line-height:1.45; text-shadow:0 2px 8px #000; }
+        .esc-loading .el-hint b { color:#f1c40f; font-weight:800; letter-spacing:1px; margin-right:6px; }
+        @keyframes elDot { 0%, 100% { opacity:.15; } 40% { opacity:1; } }
+        @media (max-width:700px) { .esc-loading .el-bottom { flex-direction:column; align-items:flex-start; gap:10px; } .esc-loading .el-hint { max-width:100%; } .esc-loading .el-left { text-align:left; } }
+
         /* ===== КАРТЫ СУДЬБЫ ===== */
         .fate-grid { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; margin:6px 0 18px; }
         .fate-card { width:210px; aspect-ratio:5/7; perspective:1100px; cursor:pointer; position:relative; transition:transform .35s ease, opacity .5s ease, filter .5s ease; font-family:'Plus Jakarta Sans',sans-serif; }
@@ -2360,7 +2387,7 @@ var fateCardsData = [
     { id: 'mirror', group: 'mirror', name: 'ЗЕРКАЛО', type: 'bad',
       desc: 'Реагент вытянувший эту карту может скопировать эффект, включая негативный карты игрока по команде' },
 
-    { id: 'last_laugh', group: 'last_laugh', name: 'ПОВЕШАННЫЙ', type: 'bad',
+    { id: 'last_laugh', group: 'last_laugh', name: 'СМЕРТЬ', type: 'bad',
       desc: 'Реагент вытянувший эту карту лишается возможности на второй шанс. Если у игрока снаряжение «Глушилка» а так же амфа «Самооживление» он их убирает, а товарищи по команде не в праве оживить его при помощи шприцов' },
 
     { id: 'next_time', group: 'next_time', name: 'В СЛЕДУЮЩИЙ РАЗ', type: 'bad',
@@ -2391,7 +2418,7 @@ var fateCardsData = [
       desc: 'Реагент вытянувший эту карту не может отходить от своих товарищей по команде не дальше чем на 10 м и всегда должен держаться рядом' },
 
     // ===================== ДОПОЛНЕНИЕ: ОСОБЫЕ =====================
-    { id: 'death_jester', group: 'death_jester', name: 'СМЕРТЬ ШУТА', type: 'special',
+    { id: 'death_jester', group: 'death_jester', name: 'ШКАТУЛКА', type: 'special',
       desc: 'Все игроки, кроме тебя в следующем выборе вытягивают по негативной карте. Ты же получаешь пустую карту' },
     { id: 'coup', group: 'coup', name: 'ПЕРЕВОРОТ', type: 'special',
       desc: 'В следующем выборе (только для владельца этой карты) положительный эффект карты превращается в отрицательный, а отрицательный – в положительный' },
@@ -2410,8 +2437,6 @@ var fateCardsData = [
       desc: 'Все ваши очки сгорают. Но вы можете выбрать: пожертвовать очками или отказаться (тогда карта заменится на другую негативную)' },
     { id: 'hallucination', group: 'hallucination', name: 'ГАЛЛЮЦИНАЦИИ', type: 'special',
       desc: 'В общем выборе вам выпадает 6 карт: выберите из них 2 и примите их эффект на себя' },
-    { id: 'no_run', group: 'no_run', name: 'НЕ БЕГАТЬ', type: 'bad',
-      desc: 'Игрок, вытянувший эту карту, лишается возможности бегать (подавить эффект можно предметом «Адреналин», разрешено использовать его за всё испытание только 3 раза)' },
 
     { id: 'devil_contract', group: 'devil_contract', name: 'ДЬЯВОЛЬСКИЙ КОНТРАКТ', type: 'special',
       desc: 'Пожертвуйте половиной очков и обеспечьте себе 2 раза карту с положительным эффектом. Или откажитесь: вы и все товарищи по команде получите по 1 негативной карте' },
@@ -2433,8 +2458,6 @@ var fateCardsData = [
       desc: 'Игрок, вытянувший эту карту, выбирает одного игрока из команды и самостоятельно выбирает ему из предложенных карт (из 6 карт) тройку карт судьбы' },
     { id: 'justice', group: 'justice', name: 'ПРАВОСУДИЯ', type: 'special',
       desc: 'Игрок, вытянувший эту карту, выбирает одну из предложенных карт с негативным эффектом, после чего запускается колесо фортуны, которое определит, кому достанется эффект этой карты' },
-    { id: 'impostor', group: 'impostor', name: 'ЧУЖОЙ', type: 'special',
-      desc: 'Игрок, вытянувший эту карту, получает роль самозванца, цель которого — помешать команде выполнить испытание. Роль — секрет для других игроков; если вас раскрывают, вы получаете по одному усложнению от каждого игрока (вы не можете выполнять основное испытание, помогать товарищам в поднятии или добивании врагом)' },
     { id: 'shared_interests', group: 'shared_interests', name: 'ОБЩИЕ ИНТЕРЕСЫ', type: 'special',
       desc: 'Игрок, вытянувший эту карту, выбирает одного товарища по команде. На протяжении всего испытания их инвентари становятся общими. После начала испытания игрокам даётся 2 минуты на заполнение инвентарей, по истечении которых подбор новых предметов запрещён. До конца испытания разрешено пользоваться только теми предметами, которые уже находятся в их инвентарях' },
 
@@ -2443,9 +2466,9 @@ var fateCardsData = [
 
     { id: 'veil', group: 'veil', name: 'ПЕЛЕНА', type: 'bad',
       desc: 'Игрок, вытянувший эту карту, на одно испытание обязан выкрутить яркость игры на минимум' },
-    { id: 'claustrophobia', group: 'claustrophobia', name: 'КЛАУСТРОФОБИЯ', type: 'bad',
+    { id: 'claustrophobia', group: 'claustrophobia', name: 'КЛАУСТРОФОБИЯ', type: 'bad', drawable: false,   // в новой колоде нет картинки
       desc: 'Игрок, вытянувший эту карту, не может прятаться в укрытия на протяжении всего следующего испытания' },
-    { id: 'night_terror', group: 'night_terror', name: 'НОЧНОЙ КОШМАР', type: 'bad',
+    { id: 'night_terror', group: 'night_terror', name: 'НОЧНОЙ КОШМАР', type: 'bad', drawable: false,   // в новой колоде нет картинки
       desc: 'Игрок, вытянувший эту карту, не может находиться в тёмных местах дольше 1,5 минуты. Чтобы сбросить счётчик накопленной темноты, нужно пробыть на свету минимум 30 секунд (возвращаться в темноту сразу после выхода на свет нельзя)' },
 
     { id: 'blazing_fury', group: 'blazing_fury', name: 'ПЫЛАЮЩАЯ ЯРОСТЬ', type: 'special',
@@ -3847,7 +3870,7 @@ function showFullResult() {
     }
 }
 
-function generateEscResult() {
+function generateEscResultCore() {
     // [MOD] всегда передаём актуальное число игроков для кооп/одиночной фильтрации
     escState.playerCount = escState.players.length;
 
@@ -3884,6 +3907,87 @@ function generateEscResult() {
         });
     });
 }
+
+
+// ============================================================
+// ЭКРАН ЗАГРУЗКИ МЕЖДУ ИСПЫТАНИЯМИ (6–10 секунд)
+// ============================================================
+// Картинки лежат в папке loading/: заставка 1.webp … заставка 15.webp
+var LOADING_IMAGES = [];
+for (var li = 1; li <= 15; li++) LOADING_IMAGES.push('loading/заставка ' + li + '.webp');
+var LOADING_MIN_MS = 6000, LOADING_MAX_MS = 10000;
+var LOADING_HINTS = [
+    'Карты судьбы участвуют в игре только при составе из трёх и четырёх игроков.',
+    'Вариатор испытания можно заменить не более двух раз за одно испытание.',
+    'Перед выбором в перерыве можно использовать перки КУЛИБИН и СЧАСТЛИВЫЙ ФИШ.',
+    'Очки начисляются по оценке за испытание: чем выше оценка, тем больше очков.',
+    'Эскалацию можно сохранить и продолжить позже с того же места.',
+    'Результаты попадают в лидерборд только после подтверждения в конце сессии.',
+    'Перед испытанием договоритесь о роли каждого: слаженная команда проходит быстрее.',
+    'Не забывайте про снаряжение и амфы: правильная комбинация выручает в самых сложных испытаниях.',
+    'Следите за состоянием товарищей: вовремя поднятый напарник сохраняет всей команде шанс на прохождение.',
+    'Читайте вариаторы внимательно: одно невыполненное условие может испортить результат всей команды.'
+];
+var loadingImagesPromise = null, loadingActive = false;
+function loadingGetImages() {
+    if (loadingImagesPromise) return loadingImagesPromise;
+    if (LOADING_IMAGES.length) {                                      // берём только те файлы, которые действительно загрузились
+        loadingImagesPromise = Promise.all(LOADING_IMAGES.map(function(path) {
+            return new Promise(function(res) { var im = new Image(); im.onload = function() { res(path); }; im.onerror = function() { res(null); }; im.src = encodeURI(path); });
+        })).then(function(r) { return r.filter(Boolean); });
+        return loadingImagesPromise;
+    }
+    var tests = [];
+    for (var n = 1; n <= 30; n++) ['webp', 'jpg', 'png'].forEach(function(e) {
+        tests.push(new Promise(function(res) {
+            var im = new Image(), path = 'loading/' + n + '.' + e;
+            im.onload = function() { res({ n: n, path: path }); };
+            im.onerror = function() { res(null); };
+            im.src = path;
+        }));
+    });
+    loadingImagesPromise = Promise.all(tests).then(function(r) {
+        var seen = {}, out = [];
+        r.forEach(function(x) { if (x && !seen[x.n]) { seen[x.n] = 1; out.push(x.path); } });
+        return out;
+    });
+    return loadingImagesPromise;
+}
+function showLoadingScreen(done) {
+    if (loadingActive) return;
+    loadingActive = true;
+    var ov = document.createElement('div');
+    ov.className = 'esc-loading';
+    var hint = LOADING_HINTS[Math.floor(Math.random() * LOADING_HINTS.length)];
+    ov.innerHTML = '<div class="el-bg"></div><div class="el-bottom">' +
+        '<div class="el-hint"><b>ПОДСКАЗКА:</b> ' + escapeHtml(hint) + '</div>' +
+        '<div class="el-left">Идет подготовка испытания, пожалуйста подождите <span class="el-dots"><span>.</span> <span>.</span> <span>.</span></span></div></div>';
+    document.body.appendChild(ov);
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function() { ov.classList.add('show'); });
+    loadingGetImages().then(function(list) {
+        if (!list.length) return;
+        var pick = list[Math.floor(Math.random() * list.length)], bg = ov.querySelector('.el-bg');
+        bg.style.backgroundImage = "url('" + encodeURI(pick) + "')";
+        requestAnimationFrame(function() { bg.classList.add('on'); });
+    });
+    var ms = LOADING_MIN_MS + Math.random() * (LOADING_MAX_MS - LOADING_MIN_MS) - 500;      // всего 6–10 с вместе с плавным исчезновением
+    setTimeout(function() {
+        ov.classList.remove('show');
+        setTimeout(function() {
+            ov.remove(); document.body.style.overflow = prevOverflow; loadingActive = false;
+            done();
+        }, 500);
+    }, ms);
+}
+// между испытаниями (со 2-го): экран загрузки, затем выбирается и показывается следующее испытание
+function generateEscResult() {
+    if (loadingActive) return;
+    if (escState.level > 1) { showLoadingScreen(generateEscResultCore); return; }
+    generateEscResultCore();
+}
+document.addEventListener('DOMContentLoaded', function() { loadingGetImages(); });
 
 function prepareFullResult(mapName, mapImage, trial, difficulty) {
     var rc = document.getElementById('escResult');
@@ -5068,23 +5172,106 @@ function fateFitCard(card) {
     }
 }
 
+// ---- новые карты: cards/карта-<номер>-<название>.webp (номер и название уже нарисованы на карте) ----
+// группа карты -> [номер, название файла]. Файл: cards/карта-<номер>-<название>.webp
+var FATE_CARD_FILES = {
+    last_laugh: [0, 'смерть'], coward: [1, 'трус'], others_luck: [2, 'чужая удача'], others_order: [3, 'чужой приказ'],
+    weak_link: [4, 'слабое звено'], immunity_new: [5, 'иммунитет'], shackles: [6, 'оковы'], panic: [7, 'паника'],
+    reprieve: [8, 'отсрочка'], others_mistake: [9, 'чужая ошибка'], contraband: [10, 'контрабанда'], immunity: [11, 'неприкосновенный'],
+    curse_hand: [12, 'проклятая рука'], plague: [13, 'чума'], next_time: [14, 'в следующий раз'], emergency_exit: [15, 'запасной выход'],
+    brand: [16, 'клеймо'], blessing: [17, 'благословение'], mimic: [18, 'мимик'], blood_ties: [19, 'кровные узы'],
+    madness: [20, 'безумие'], trump: [21, 'козырь в рукаве'], substitution: [22, 'подмена'], equipment_defect: [23, 'деффект оборудования'],
+    jester: [24, 'шут гороховый'], mirror: [25, 'зеркало'], clean_slate: [26, 'чистый лист'], isolation: [27, 'изоляция'],
+    incomplete_set: [28, 'не полный комплект'], cut_the_thread: [29, 'перерезать нить'], bear_favor: [30, 'медвежья услуга'],
+    therapy_failure: [31, 'сбой терапии'], out_of_script: [32, 'вне сценария'], coup: [33, 'переворот'], reverse_side: [34, 'обратная сторона'],
+    magnate: [35, 'магнат'], devil_contract: [36, 'дьявольский контракт'], kind_soul: [37, 'добрая душа'], collector: [38, 'коллекционер'],
+    bankrupt: [39, 'банкрот'], shared_interests: [40, 'общие интересы'], puppeteer: [41, 'кукловод'], veil: [42, 'пелена'],
+    justice: [43, 'правосудия'], one_call: [44, 'один звонок'], blazing_fury: [45, 'пылающая ярость'], gift_bag: [46, 'мешок с подарками'],
+    hallucination: [47, 'галлюцинации'], tasty: [48, 'лакомый кусочек'], excellent: [49, 'отличник'], death_jester: [50, 'шкатулка']
+};
+function fateResolveCardImage(c, cb) {
+    var f = FATE_CARD_FILES[c.group];
+    if (!f) { cb(null, null); return; }
+    var path = encodeURI('cards/карта-' + f[0] + '-' + f[1] + '.webp');
+    var im = new Image();
+    im.onload = function() { cb(path, f[0]); };
+    im.onerror = function() { cb(null, f[0]); };
+    im.src = path;
+}
+
 function fateFillFront(el, c) {
     var front = el.querySelector('.fate-face.front');
     el.classList.remove('t-good', 't-bad', 't-special', 't-neutral');
     el.classList.add('t-' + c.type);
+    el._fate = c; el._fateNum = null;
+    fateRevealRemove(el);                                  // текст прежней карты (при замене) убираем
     if (c.type === 'neutral') {
         front.innerHTML = fateBgHtml(fateImageName(c), 'карта-пусто');
+        fateHydrate(front);
     } else {
-        // картинка карты — фон; название «…» сверху, описание снизу, больше ничего поверх
-        front.innerHTML = fateBgHtml(fateImageName(c), 'карта-пустая') +
-            '<div class="fate-text"><div class="fate-body">' +
-            '<div class="fate-title"><span class="fate-title-in">«' + escapeHtml(c.name) + '»</span></div>' +
-            '<div class="fate-desc"><div class="fate-desc-in"><span class="ty"></span><span class="rest">' + escapeHtml(c.desc) + '</span></div></div>' +
-            '</div></div>';
+        // картинка карты — только фон (номер и название нарисованы на ней), описание выходит отдельно на экран после переворота
+        front.innerHTML = '<div class="fate-bg"></div><div class="fate-text"><div class="fate-desc"></div></div>';
+        var bg = front.querySelector('.fate-bg');
+        fateResolveCardImage(c, function(path, num) {
+            if (el._fate !== c) return;
+            el._fateNum = num; fateRevealSetNum(el);
+            if (path) {
+                bg.style.backgroundImage = "url('" + path + "')";
+            } else {                                       // старые файлы «карта-<название>» / запасная картинка
+                fateLoadBg(bg, fateImageName(c), null, 'карта-пустая');
+            }
+        });
     }
-    fateHydrate(front);
-    fateFitCard(el);
 }
+
+// ---- описание карты после переворота: номер, название и текст на экране, цвет — по типу карты ----
+var FATE_RV_TYPES = { good: 't-good', bad: 't-bad', special: 't-special', neutral: 't-neutral' };
+function fateRevealHost(cardEl) {
+    var grid = cardEl.closest('.fate-grid') || cardEl.parentNode;
+    if (!grid._rv) {
+        var panel = document.createElement('div');
+        panel.className = 'fate-reveal';
+        grid.parentNode.insertBefore(panel, grid.nextSibling);
+        grid._rv = panel;
+    }
+    return grid._rv;
+}
+function fateRevealRemove(cardEl) {
+    if (cardEl._rvEntry) {
+        if (cardEl._rvEntry._timer) clearInterval(cardEl._rvEntry._timer);
+        cardEl._rvEntry.remove(); cardEl._rvEntry = null;
+    }
+}
+function fateRevealSetNum(cardEl) {
+    var en = cardEl._rvEntry; if (!en) return;
+    var n = en.querySelector('.fate-rv-num');
+    if (n) n.textContent = cardEl._fateNum ? '№' + cardEl._fateNum : '';
+}
+function fateRevealShow(cardEl, text) {
+    var c = cardEl._fate; if (!c) return null;
+    fateRevealRemove(cardEl);
+    var host = fateRevealHost(cardEl);
+    Array.prototype.slice.call(host.children).forEach(function(x) { if (x._card && !x._card.isConnected) { if (x._timer) clearInterval(x._timer); x.remove(); } });
+    var en = document.createElement('div'); en._card = cardEl;
+    en.className = 'fate-rv ' + (FATE_RV_TYPES[c.type] || '');
+    en.innerHTML = '<div class="fate-rv-head"><span class="fate-rv-num"></span><span class="fate-rv-name">«' + escapeHtml(c.name) + '»</span></div><div class="fate-rv-desc"></div>';
+    host.appendChild(en);
+    cardEl._rvEntry = en;
+    fateRevealSetNum(cardEl);
+    var out = en.querySelector('.fate-rv-desc'), i = 0, speed = Math.max(8, Math.min(24, 2200 / Math.max(1, text.length)));
+    en._timer = setInterval(function() {
+        i++; out.textContent = text.slice(0, i);
+        if (i >= text.length) clearInterval(en._timer);
+    }, speed);
+    return en._timer;
+}
+// чистим панели, когда карт на экране уже нет
+setInterval(function() {
+    document.querySelectorAll('.fate-reveal').forEach(function(p) {
+        Array.prototype.slice.call(p.children).forEach(function(en) { if (en._card && !en._card.isConnected) { if (en._timer) clearInterval(en._timer); en.remove(); } });
+        if (!p.children.length) p.remove();
+    });
+}, 1000);
 
 function makeFateCard(card) {
     var el = document.createElement('div');
@@ -5100,16 +5287,9 @@ function makeFateCard(card) {
 
 function fateTypeText(descEl, text) {
     if (!descEl) return null;
-    var ty = descEl.querySelector('.ty'), rest = descEl.querySelector('.rest');
-    if (!ty || !rest) return null;
-    var i = 0, speed = Math.max(8, Math.min(24, 2200 / Math.max(1, text.length)));
-    var timer = setInterval(function() {
-        i++;
-        ty.textContent = text.slice(0, i);
-        rest.textContent = text.slice(i);
-        if (i >= text.length) clearInterval(timer);
-    }, speed);
-    return timer;
+    var cardEl = descEl.closest('.fate-card');
+    if (!cardEl || !cardEl._fate) return null;
+    return fateRevealShow(cardEl, text);
 }
 
 // Сгорание карты: огонь цвета типа + пепел
@@ -5346,7 +5526,7 @@ function fateBuildCtx(idx) {
         ctx.banner.push('КОЗЫРЬ В РУКАВЕ: вы не участвуете в выборе — карта с положительным эффектом применяется сразу');
     } else if (dt) {
         ctx.forced = dt.idx === idx ? 'empty' : 'bad';
-        ctx.banner.push(dt.idx === idx ? 'СМЕРТЬ ШУТА: вы получаете пустую карту' : 'СМЕРТЬ ШУТА: вам выпадает негативная карта');
+        ctx.banner.push(dt.idx === idx ? 'ШКАТУЛКА: вы получаете пустую карту' : 'ШКАТУЛКА: вам выпадает негативная карта');
     }
     var cu = fateTake('curse', idx);
     if (cu) { ctx.picks = 2; fateConsume(cu); ctx.banner.push('ПРОКЛЯТАЯ РУКА: нужно вытянуть две карты'); }
