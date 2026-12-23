@@ -1618,6 +1618,13 @@
         .custom-prompt .actions .btn-cancel:hover { background: rgba(220, 90, 50, 0.25); color: white; }
 
 
+        .fate-bg.fate-gen { box-sizing:border-box; border-radius:14px; border:3px solid; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6%; text-align:center; font-weight:900; text-transform:uppercase; background-image:none !important; }
+        .fate-card.t-good .fate-gen { color:#5dffa0; border-color:#2ecc71; background:radial-gradient(circle at 50% 40%, #134a2b, #06140c 75%) !important; box-shadow:inset 0 0 30px rgba(46,204,113,.35); }
+        .fate-card.t-bad .fate-gen { color:#ff6b6b; border-color:#ff3b3b; background:radial-gradient(circle at 50% 40%, #4a1313, #140606 75%) !important; box-shadow:inset 0 0 30px rgba(255,59,59,.35); }
+        .fate-card.t-special .fate-gen { color:#ffe44d; border-color:#f1c40f; background:radial-gradient(circle at 50% 40%, #4a3b0a, #140f03 75%) !important; box-shadow:inset 0 0 30px rgba(241,196,15,.35); }
+        .fate-gen .g-t { font-size:1.15rem; letter-spacing:3px; }
+        .fate-gen .g-v { font-size:3rem; line-height:1; text-shadow:0 0 18px currentColor; }
+        .fate-gen .g-s { font-size:.85rem; letter-spacing:3px; opacity:.85; }
         /* ===== ОПИСАНИЕ КАРТЫ НА ЭКРАНЕ (после переворота) ===== */
         .fate-card .fate-text { display:none !important; }
         .fate-reveal { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:4px auto 14px; max-width:100%; font-family:'Plus Jakarta Sans',sans-serif; }
@@ -5191,6 +5198,10 @@ var FATE_CARD_FILES = {
 };
 function fateResolveCardImage(c, cb) {
     var f = FATE_CARD_FILES[c.group];
+    if (!f && c.group === 'bonus_card') {                 // у БОНУСА нет номера; картинка необязательна: cards/карта-бонус.webp
+        var bp = encodeURI('cards/карта-бонус.webp'), bi = new Image();
+        bi.onload = function() { cb(bp, null); }; bi.onerror = function() { cb(null, null); }; bi.src = bp; return;
+    }
     if (!f) { cb(null, null); return; }
     var path = encodeURI('cards/карта-' + f[0] + '-' + f[1] + '.webp');
     var im = new Image();
@@ -5217,8 +5228,10 @@ function fateFillFront(el, c) {
             el._fateNum = num; fateRevealSetNum(el);
             if (path) {
                 bg.style.backgroundImage = "url('" + path + "')";
-            } else {                                       // старые файлы «карта-<название>» / запасная картинка
-                fateLoadBg(bg, fateImageName(c), null, 'карта-пустая');
+            } else {                                       // картинки нет (например у БОНУСА): рисуем карту сами, чтобы она не была прозрачной
+                bg.classList.add('fate-gen');
+                bg.innerHTML = '<div class="g-t">' + escapeHtml(c.name) + '</div>' +
+                    (c.amount != null ? '<div class="g-v">+' + c.amount + '</div><div class="g-s">очков</div>' : '');
             }
         });
     }
@@ -5326,6 +5339,18 @@ function burnCard(el, type, done) {
         };
         im.onerror = function() { spr.x.fillStyle = '#222'; spr.x.fillRect(0, 0, cw, ch); start(); };
         im.src = m[1];
+    } else if (bgEl && bgEl.classList.contains('fate-gen')) {             // карта без картинки: рисуем её лицо так же, как оно выглядит на экране
+        var gx = spr.x, col = { good: ['#5dffa0', '#2ecc71', '#134a2b'], bad: ['#ff6b6b', '#ff3b3b', '#4a1313'], special: ['#ffe44d', '#f1c40f', '#4a3b0a'] }[type] || ['#ddd', '#aaa', '#333'];
+        var gg = gx.createRadialGradient(cw / 2, ch * 0.4, 0, cw / 2, ch * 0.4, ch * 0.75); gg.addColorStop(0, col[2]); gg.addColorStop(1, '#080808');
+        gx.fillStyle = gg; gx.beginPath(); gx.roundRect ? gx.roundRect(1.5, 1.5, cw - 3, ch - 3, 14) : gx.rect(1.5, 1.5, cw - 3, ch - 3); gx.fill();
+        gx.lineWidth = 3; gx.strokeStyle = col[1]; gx.stroke();
+        gx.fillStyle = col[0]; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+        gx.font = '900 ' + Math.round(cw * 0.09) + 'px sans-serif'; gx.fillText((el._fate && el._fate.name) || '', cw / 2, ch * 0.3);
+        if (el._fate && el._fate.amount != null) {
+            gx.font = '900 ' + Math.round(cw * 0.26) + 'px sans-serif'; gx.fillText('+' + el._fate.amount, cw / 2, ch * 0.5);
+            gx.font = '900 ' + Math.round(cw * 0.07) + 'px sans-serif'; gx.fillText('ОЧКОВ', cw / 2, ch * 0.62);
+        }
+        start();
     } else { spr.x.fillStyle = '#222'; spr.x.fillRect(0, 0, cw, ch); start(); }
 
     function tinted(src, col, a) {
