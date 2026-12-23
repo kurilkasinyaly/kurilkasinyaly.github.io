@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BREAKPOINT — Курилка Синьялы</title>
+    <link rel="icon" href="images/лого.png" type="image/png" sizes="64x64">
+    <link rel="shortcut icon" href="images/лого.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/лого.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: #f0eef7; overflow-x: hidden; min-height: 100vh; position: relative; background: radial-gradient(ellipse at 20% 30%, #0a0a0f 0%, #010101 100%); }
+        .background-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+        body::after { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.78); z-index: -1; }
+        @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.96) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .container { max-width: 1400px; margin: 0 auto; padding: 1rem 1.8rem; position: relative; z-index: 10; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 0.8rem 2rem; background: rgba(8, 6, 15, 0.6); backdrop-filter: blur(16px); border-radius: 80px; margin-bottom: 2rem; gap: 1rem; border: 1px solid rgba(220, 90, 50, 0.2); transition: all 0.3s; animation: fadeInScale 0.6s ease-out; }
+        .header:hover { border-color: rgba(220, 90, 50, 0.4); }
+        .logo { display: flex; align-items: center; gap: 0.8rem; }
+        .logo .logo-img { max-height: 55px; width: auto; display: block; }
+        .logo .logo-text { font-size: 1.4rem; font-weight: 800; background: linear-gradient(135deg, #fbc2a0, #e25d32); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+        .logo p { font-size: 0.65rem; color: #7a6a8a; margin-top: 0; }
+        .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; background: rgba(15, 10, 20, 0.4); backdrop-filter: blur(8px); padding: 0.4rem 0.8rem; border-radius: 60px; border: 1px solid rgba(210, 100, 55, 0.15); }
+        .nav-btn { background: transparent; border: none; padding: 0.5rem 0.9rem; border-radius: 50px; font-weight: 600; font-size: 0.78rem; cursor: pointer; color: #b5a8c8; transition: all 0.3s; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+        .nav-btn:hover { color: white; text-shadow: 0 0 8px rgba(220,90,50,0.3); }
+        .nav-btn.active { background: linear-gradient(135deg, #bc4627, #e25d32); color: white; box-shadow: 0 3px 12px rgba(188, 70, 39, 0.25); }
+
+        /* ===== BREAKPOINT ===== */
+        .bp-wrapper { max-width: 1100px; margin: 0 auto; background: rgba(18, 12, 28, 0.6); backdrop-filter: blur(16px); border-radius: 40px; border: 2px solid rgba(220, 90, 50, 0.3); padding: 2.5rem; animation: fadeInScale 0.6s ease-out; position: relative; overflow: hidden; }
+        .bp-wrapper::before { content: ''; position: absolute; inset: 0; background: url('images/фон эскалация.webp') center/cover no-repeat; opacity: 0.25; z-index: 0; }
+        .bp-wrapper > * { position: relative; z-index: 1; }
+        .bp-wrapper h1 { font-size: 2.4rem; text-align: center; letter-spacing: 4px; background: linear-gradient(135deg, #fff, #e25d32, #ffbc9a); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .bp-wrapper h1 i { color: #e16d48; -webkit-text-fill-color: #e16d48; }
+        .bp-sub { text-align: center; color: #a89cbc; font-size: 0.9rem; max-width: 760px; margin: 0 auto 1.6rem; line-height: 1.55; }
+
+        .bp-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+        .bp-box { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(220, 90, 50, 0.18); border-radius: 24px; padding: 1.2rem 1.4rem; }
+        .bp-box h3 { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #8a7a9a; margin-bottom: 0.6rem; font-weight: 700; }
+        .bp-week { font-size: 2rem; font-weight: 800; color: #e16d48; line-height: 1; }
+        .bp-week small { font-size: 0.8rem; color: #a89cbc; font-weight: 600; margin-left: 6px; }
+        .bp-count { display: flex; gap: 0.6rem; align-items: baseline; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+        .bp-count b { font-size: 1.8rem; color: #ffbc9a; font-weight: 800; }
+        .bp-count span { font-size: 0.7rem; color: #8a7a9a; text-transform: uppercase; letter-spacing: 1px; margin-right: 0.5rem; }
+        .bp-hint { font-size: 0.72rem; color: #7a6a8a; margin-top: 0.5rem; }
+
+        .bp-total { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+        .bp-total .t { font-size: 0.85rem; color: #c2b9d4; }
+        .bp-total .t b { color: #ffbc9a; font-size: 1.3rem; font-variant-numeric: tabular-nums; margin-left: 6px; }
+        .bp-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.55rem 1.2rem; border-radius: 50px; border: 1px solid rgba(220, 90, 50, 0.4); background: rgba(188, 74, 40, 0.3); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.25s; }
+        .bp-btn:hover { background: #e25d32; transform: translateY(-1px); }
+        .bp-btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.15); color: #b5a8c8; }
+        .bp-btn.ghost:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+        .bp-weeklies { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+        .bp-weeklies .bp-weekly { margin-bottom: 0; }
+        .bp-weeklies.one { grid-template-columns: 1fr; }
+        .bp-weekly { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.4rem; margin-bottom: 1.4rem; border-radius: 24px; background: linear-gradient(135deg, rgba(188, 74, 40, 0.25), rgba(40, 20, 50, 0.4)); border: 1px solid rgba(220, 90, 50, 0.35); }
+        .bp-weekly .ico { width: 64px; height: 64px; border-radius: 14px; background: url('images/вариаторы фон.webp') center/cover no-repeat, #1a1224; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .bp-weekly .ico img { width: 44px; height: 44px; object-fit: contain; }
+        .bp-weekly .lbl { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #8a7a9a; font-weight: 700; }
+        .bp-weekly .nm { font-size: 1.3rem; font-weight: 800; color: #ffbc9a; text-transform: uppercase; letter-spacing: 1px; }
+        .bp-weekly .ds { font-size: 0.78rem; color: #b5a8c8; margin-top: 2px; }
+
+        .bp-section-title { font-size: 1.1rem; color: #e16d48; border-left: 4px solid #e16d48; padding-left: 14px; margin: 1.6rem 0 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .bp-card { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(220, 90, 50, 0.16); border-radius: 24px; padding: 1.1rem; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; transition: border-color 0.3s, box-shadow 0.3s; text-align: center; }
+        .bp-card:hover { border-color: rgba(220, 90, 50, 0.4); }
+        .bp-card.done { border-color: rgba(46, 204, 113, 0.55); box-shadow: 0 0 18px rgba(46, 204, 113, 0.12); }
+        .bp-card.running { border-color: #e25d32; box-shadow: 0 0 22px rgba(226, 93, 50, 0.25); }
+        .bp-card .num { font-size: 0.68rem; letter-spacing: 2px; color: #8a7a9a; font-weight: 700; text-transform: uppercase; }
+        .bp-card .tn { font-size: 1.05rem; font-weight: 800; color: #ffbc9a; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
+        .bp-card .mn { font-size: 0.72rem; color: #8a7a9a; letter-spacing: 1.5px; text-transform: uppercase; }
+        .bp-card .td { font-size: 0.75rem; color: #b5a8c8; line-height: 1.45; }
+        .bp-vars { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+        .bp-var { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .bp-var .vi { width: 52px; height: 52px; border-radius: 10px; background: url('images/вариаторы фон.webp') center/cover no-repeat, #1a1224; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
+        .bp-var .vi img { width: 36px; height: 36px; object-fit: contain; }
+        .bp-var .vn { font-size: 0.58rem; font-weight: 700; color: #ffbc9a; text-transform: uppercase; line-height: 1.15; }
+        .bp-var.swap .vi { box-shadow: 0 0 0 2px rgba(255, 90, 60, 0.7), 0 3px 8px rgba(0,0,0,0.5); }
+        .bp-var .sw { font-size: 0.52rem; color: #ff8a6a; font-weight: 700; letter-spacing: 0.5px; }
+        .bp-timer { width: 100%; border-top: 1px solid rgba(220, 90, 50, 0.15); padding-top: 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .bp-timer .tm { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+        .bp-timer .btns { display: flex; gap: 0.35rem; }
+        .bp-mini { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(220, 90, 50, 0.4); background: rgba(188, 74, 40, 0.3); color: #fff; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+        .bp-mini:hover { background: #e25d32; }
+        .bp-mini.ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: #b5a8c8; }
+
+        .bp-genesis { display: grid; grid-template-columns: 280px 1fr; gap: 1.6rem; align-items: center; background: linear-gradient(135deg, rgba(120, 40, 20, 0.3), rgba(0, 0, 0, 0.35)); border: 1px solid rgba(255, 140, 80, 0.4); border-radius: 28px; padding: 1.4rem; }
+        .bp-genesis.done { border-color: rgba(46, 204, 113, 0.55); }
+        .bp-genesis .tn { font-size: 1.6rem; }
+        .bp-genesis .bp-vars { justify-content: flex-start; margin: 0.8rem 0; }
+        .bp-genesis .info { text-align: left; display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .bp-rules { margin-top: 1.6rem; font-size: 0.8rem; color: #a89cbc; line-height: 1.7; }
+        .bp-rules li { margin-left: 1.2rem; }
+        .bp-error { text-align: center; padding: 3rem 1rem; color: #ff8a6a; }
+
+        .trial-frame { position: relative; width: 100%; max-width: 280px; flex-shrink: 0; --frame-inset-top: 7%; --frame-inset-right: 7%; --frame-inset-bottom: 7%; --frame-inset-left: 7%; }
+        .trial-frame .trial-frame-border { display: block; width: 100%; height: auto; position: relative; z-index: 1; pointer-events: none; }
+        .trial-frame .trial-frame-window { position: absolute; top: var(--frame-inset-top); right: var(--frame-inset-right); bottom: var(--frame-inset-bottom); left: var(--frame-inset-left); overflow: hidden; z-index: 2; background: transparent; }
+        .trial-frame .trial-frame-window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .trial-frame.frame-mk { --frame-inset-top: 15%; --frame-inset-right: 7.5%; --frame-inset-bottom: 21%; --frame-inset-left: 7.5%; }
+        .trial-frame.frame-genesis { --frame-inset-top: 9.5%; --frame-inset-right: 9.5%; --frame-inset-bottom: 11.5%; --frame-inset-left: 10%; }
+
+        .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: rgba(20, 14, 30, 0.95); border: 1px solid rgba(220, 90, 50, 0.5); color: #fff; padding: 0.7rem 1.3rem; border-radius: 50px; font-size: 0.82rem; opacity: 0; transition: all 0.3s; z-index: 99; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 992px) { .bp-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 700px) {
+            .container { padding: 0.6rem 0.8rem; }
+            .header { border-radius: 36px; padding: 0.7rem 1rem; }
+            .bp-wrapper { padding: 1.3rem 1rem; border-radius: 28px; }
+            .bp-wrapper h1 { font-size: 1.7rem; letter-spacing: 2px; }
+            .bp-top, .bp-grid, .bp-weeklies { grid-template-columns: 1fr; }
+            .bp-genesis { grid-template-columns: 1fr; }
+            .bp-genesis .trial-frame { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+<video class="background-video" autoplay muted loop playsinline>
+    <source src="images/об игре фон.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <img src="images/лого.png" alt="Курилка Синьялы" class="logo-img" onerror="this.style.display='none'">
+            <div>
+                <span class="logo-text">Курилка Синьялы</span>
+                <p><i class="fab fa-discord"></i> неофициальное убежище · The Outlast Trials</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Главная</a>
+            <a href="roles.html" class="nav-btn"><i class="fas fa-tags"></i> Роли</a>
+            <a href="news.html" class="nav-btn"><i class="fas fa-newspaper"></i> Новости</a>
+            <a href="roulette.html" class="nav-btn"><i class="fas fa-dice-d6"></i> Рулетка</a>
+            <a href="escalation.html" class="nav-btn"><i class="fas fa-chart-line"></i> Эскалация</a>
+            <a href="breakpoint.html" class="nav-btn active"><i class="fas fa-bolt"></i> BREAKPOINT</a>
+            <a href="invasion.html" class="nav-btn"><i class="fas fa-trophy"></i> Leaderboard</a>
+            <a href="about.html" class="nav-btn"><i class="fas fa-book-open"></i> Об игре</a>
+        </div>
+    </div>
+
+    <div class="bp-wrapper">
+        <h1><i class="fas fa-bolt"></i> BREAKPOINT</h1>
+        <div class="bp-sub">Каждый вторник в 19:00 по Москве всем участникам выдаётся один и тот же набор: 9 испытаний МК и 1 генезисное. Ваша задача — пройти их быстрее остальных.</div>
+        <div id="bpRoot"></div>
+    </div>
+</div>
+<div class="toast" id="bpToast"></div>
+
+<script src="trials.js"></script>
+<script src="variators-all.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    /* ==========================================================
+       ⚙️ НАСТРОЙКИ
+       ========================================================== */
+    // Любой вторник 19:00 МСК — точка отсчёта недель. От неё считаются номера недель и сидирование.
+    var EPOCH = Date.parse('2026-12-22T19:00:00+03:00');
+    var WEEK_MS = 7 * 86400000;
+    var MK_COUNT = 9;                                                   // сколько МК-испытаний в неделю
+    var FILL_VARIATOR = 'Смертельные Ловушки';                          // замена, если вариатор не подходит к испытанию
+
+    // Недельный вариатор — одно из этого списка, случайно (одинаково у всех)
+    var WEEKLY_POOL = [
+        { name: 'Сбор Амулетов' }, { name: 'Сбор Крыс' }, { name: 'Сбор Подарков' },
+        { name: 'Разбейте Телевизоры' }, { name: 'Расшифруйте Вещание' }, { name: 'Доставьте Компоненты' },
+        { name: 'Перекройте Краны' }, { name: 'Экстракция Крови' }, { name: 'Извлеките Образцы Органов' }
+    ];
+    var MANDATORY = 'Обязательное побочное задание';                      // 2-й вариатор, одинаковый всегда
+    var BOMB = 'Таймер Бомбы', EXIT = 'Все На Выход';
+    var NO_BOMB_TRIALS = ['Устранение устаревшего оборудования'];                 // как в escalation.html
+    var NO_EXIT_TRIALS = ['Раздавите бригадира', 'Устранение устаревшего оборудования', 'Ударьте начальника'];
+
+    /* ========================================================== */
+    var root = document.getElementById('bpRoot');
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function toast(t) { var el = document.getElementById('bpToast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('show'); }, 2200); }
+
+    if (typeof trialsData === 'undefined') {
+        root.innerHTML = '<div class="bp-error"><i class="fas fa-triangle-exclamation"></i> Не загрузился файл trials.js — режим недоступен.</div>';
+        return;
+    }
+
+    /* ---------- неделя и генератор случайных чисел ---------- */
+    function weekIndex(now) { return Math.floor(((now == null ? Date.now() : now) - EPOCH) / WEEK_MS); }
+    function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function shuffleSeed(arr, rnd) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function isBig(tr) { return tr.name === tr.name.toUpperCase(); }          // генезисные — ЗАГЛАВНЫМИ
+
+    function findVariator(name) {
+        if (typeof allVariatorsData === 'undefined') return null;
+        var n = name.toLowerCase();
+        for (var i = 0; i < allVariatorsData.length; i++) if (String(allVariatorsData[i].name).toLowerCase() === n) return allVariatorsData[i];
+        return null;
+    }
+    function variatorView(name, swapped) {
+        var v = findVariator(name);
+        return { name: v ? v.name : name, image: v && v.image ? v.image : '', swapped: !!swapped, desc: v && v.desc ? v.desc : '' };
+    }
+
+    /* ---------- набор на неделю ---------- */
+    function buildWeek(wi) {
+        var rnd = mulberry32(wi * 7919 + 1234567);
+        var maps = Object.keys(trialsData).sort();
+        var small = [], big = [];
+        maps.forEach(function (mn) {
+            trialsData[mn].trials.forEach(function (tr) {
+                var item = { mapName: mn, mapImage: trialsData[mn].image, trial: tr };
+                (isBig(tr) ? big : small).push(item);
+            });
+        });
+
+        // МК: сначала по одному испытанию с разных карт, потом добираем из остальных
+        var byMap = {};
+        small.forEach(function (it) { (byMap[it.mapName] = byMap[it.mapName] || []).push(it); });
+        var mapOrder = shuffleSeed(Object.keys(byMap), rnd), picked = [];
+        mapOrder.forEach(function (mn) { if (picked.length < MK_COUNT) { var l = byMap[mn]; picked.push(l[Math.floor(rnd() * l.length)]); } });
+        if (picked.length < MK_COUNT) {
+            var rest = shuffleSeed(small.filter(function (x) { return picked.indexOf(x) === -1; }), rnd);
+            while (picked.length < MK_COUNT && rest.length) picked.push(rest.shift());
+        }
+        picked = shuffleSeed(picked, rnd);
+
+        var genesis = big.length ? big[Math.floor(rnd() * big.length)] : null;
+        var weekly = WEEKLY_POOL[Math.floor(rnd() * WEEKLY_POOL.length)].name;
+
+        function varsFor(it) {
+            var tn = it.trial.name, out = [variatorView(weekly), variatorView(MANDATORY)], used = {};
+            used[weekly.toLowerCase()] = 1; used[MANDATORY.toLowerCase()] = 1;
+            function add(name, swapped) { if (used[name.toLowerCase()]) return; used[name.toLowerCase()] = 1; out.push(variatorView(name, swapped)); }
+            var bombBad = NO_BOMB_TRIALS.indexOf(tn) !== -1 || weekly === 'Разбейте Телевизоры';     // с телевизорами бомба не сочетается
+            var exitBad = NO_EXIT_TRIALS.indexOf(tn) !== -1;
+            if (bombBad) add(FILL_VARIATOR, true); else add(BOMB, false);
+            if (exitBad) add(FILL_VARIATOR, true); else add(EXIT, false);
+            return out;
+        }
+        var list = picked.map(function (it) { return { key: 'mk' + it.mapName + '|' + it.trial.name, big: false, item: it, vars: varsFor(it) }; });
+        var g = genesis ? { key: 'gen' + genesis.mapName + '|' + genesis.trial.name, big: true, item: genesis, vars: varsFor(genesis) } : null;
+        return { week: wi, weekly: variatorView(weekly), mk: list, genesis: g };
+    }
+
+    /* ---------- таймеры (хранятся на устройстве) ---------- */
+    var STORE = 'breakpoint_times_v1';
+    var times = {};                                                   // key -> {ms, start, done}
+    function loadTimes(wi) { try { var all = JSON.parse(localStorage.getItem(STORE) || '{}'); times = (all.week === wi && all.t) ? all.t : {}; } catch (e) { times = {}; } }
+    function saveTimes(wi) { try { localStorage.setItem(STORE, JSON.stringify({ week: wi, t: times })); } catch (e) {} }
+    function elapsed(key) { var t = times[key]; if (!t) return 0; return (t.ms || 0) + (t.start ? Date.now() - t.start : 0); }
+    function fmt(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); s = s % 60; var p = function (n) { return (n < 10 ? '0' : '') + n; }; return (h ? h + ':' : '') + p(m) + ':' + p(s); }
+
+    /* ---------- отрисовка ---------- */
+    var cur = null;
+    function cardHtml(e, i) {
+        var it = e.item, tr = it.trial, isG = e.big;
+        var img = tr.image || it.mapImage || '';
+        var frameSrc = isG ? 'images/Генезис-рамка.webp' : 'images/МК-рамка.webp';
+        var varsHtml = e.vars.map(function (v) {
+            return '<div class="bp-var' + (v.swapped ? ' swap' : '') + '" title="' + esc(v.desc) + '"><div class="vi">' + (v.image ? '<img src="' + esc(v.image) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div><div class="vn">' + esc(v.name) + '</div>' + (v.swapped ? '<div class="sw">ЗАМЕНА</div>' : '') + '</div>';
+        }).join('');
+        var frame = '<div class="trial-frame ' + (isG ? 'frame-genesis' : 'frame-mk') + '"><div class="trial-frame-window"><img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'"></div><img class="trial-frame-border" src="' + frameSrc + '" alt="" onerror="this.style.display=\'none\'"></div>';
+        var timer = '<div class="bp-timer"><span class="tm" data-tm="' + esc(e.key) + '">00:00</span><span class="btns">' +
+            '<button class="bp-mini" data-act="toggle" data-key="' + esc(e.key) + '" title="Старт / пауза"><i class="fas fa-play"></i></button>' +
+            '<button class="bp-mini" data-act="done" data-key="' + esc(e.key) + '" title="Пройдено"><i class="fas fa-flag-checkered"></i></button>' +
+            '<button class="bp-mini ghost" data-act="reset" data-key="' + esc(e.key) + '" title="Сбросить"><i class="fas fa-rotate-left"></i></button></span></div>';
+        var head = '<div class="num">' + (isG ? 'Генезисное испытание' : 'МК · ' + (i + 1)) + '</div>' +
+            '<div class="tn">' + esc(tr.name) + '</div><div class="mn">' + esc(it.mapName) + '</div>';
+        if (isG) {
+            return '<div class="bp-card bp-genesis" data-card="' + esc(e.key) + '">' + frame + '<div class="info">' + head + '<div class="td">' + esc(tr.desc || '') + '</div><div class="bp-vars">' + varsHtml + '</div>' + timer + '</div></div>';
+        }
+        return '<div class="bp-card" data-card="' + esc(e.key) + '">' + '<div class="num">МК · ' + (i + 1) + '</div>' + frame + '<div class="tn">' + esc(tr.name) + '</div><div class="mn">' + esc(it.mapName) + '</div><div class="td">' + esc(tr.desc || '') + '</div><div class="bp-vars">' + varsHtml + '</div>' + timer + '</div>';
+    }
+    function render() {
+        var wi = weekIndex();
+        cur = buildWeek(wi);
+        loadTimes(wi);
+        var w = cur.weekly;
+        root.innerHTML =
+            '<div class="bp-top"><div class="bp-box"><h3>Текущая неделя</h3><div class="bp-week">№ ' + (wi + 1) + '<small>испытания обновлены во вторник в 19:00 МСК</small></div></div>' +
+            '<div class="bp-box"><h3>До обновления испытаний</h3><div class="bp-count" id="bpCount"></div><div class="bp-hint" id="bpNextAt"></div></div></div>' +
+            '<div class="bp-weeklies one">' + weeklyHtml(cur.weekly, 'Еженедельное побочное задание · во всех испытаниях') + '</div>' +
+            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button><button class="bp-btn ghost" data-act="resetall"><i class="fas fa-trash"></i> Сбросить время</button></div></div>' +
+            '<div class="bp-section-title"><i class="fas fa-layer-group"></i> 9 испытаний МК</div>' +
+            '<div class="bp-grid">' + cur.mk.map(function (e, i) { return cardHtml(e, i); }).join('') + '</div>' +
+            (cur.genesis ? '<div class="bp-section-title"><i class="fas fa-skull"></i> Генезисное испытание</div>' + cardHtml(cur.genesis, 0) : '') +
+            '<ul class="bp-rules"><li>В каждом испытании четыре вариатора: 1. еженедельное побочное задание, 2. «Обязательное побочное задание», 3. «Таймер Бомбы», 4. «Все На Выход».</li><li>Набор одинаков у всех участников и меняется каждый вторник в 19:00 по московскому времени.</li><li>Таймеры хранятся на вашем устройстве. Результат можно скопировать и отправить в Discord.</li><li>Красная рамка и пометка «ЗАМЕНА» значит, что вариатор не подходит к этому испытанию, и вместо него выдан «' + FILL_VARIATOR + '».</li></ul>';
+        tick();
+    }
+    function weeklyHtml(w, label) {
+        return '<div class="bp-weekly"><div class="ico">' + (w.image ? '<img src="' + esc(w.image) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div><div><div class="lbl">' + label + '</div><div class="nm">' + esc(w.name) + '</div>' + (w.desc ? '<div class="ds">' + esc(w.desc) + '</div>' : '') + '</div></div>';
+    }
+    function allEntries() { return cur.mk.concat(cur.genesis ? [cur.genesis] : []); }
+    function tick() {
+        var now = Date.now(), nextAt = EPOCH + (cur.week + 1) * WEEK_MS;
+        if (now >= nextAt) { render(); return; }                       // наступил вторник 19:00 МСК — сразу новая неделя
+        var d = nextAt - now, s = Math.floor(d / 1000);
+        var days = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+        var c = document.getElementById('bpCount');
+        if (c) c.innerHTML = '<b>' + days + '</b><span>дн</span><b>' + h + '</b><span>ч</span><b>' + m + '</b><span>мин</span><b>' + sec + '</b><span>сек</span>';
+        var n = document.getElementById('bpNextAt');
+        if (n) n.textContent = 'Обновление: ' + new Date(nextAt).toLocaleString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' (ваше время)';
+        var total = 0, done = 0, list = allEntries();
+        list.forEach(function (e) {
+            var ms = elapsed(e.key); total += ms;
+            var t = times[e.key]; if (t && t.done) done++;
+            var el = root.querySelector('[data-tm="' + e.key.replace(/"/g, '\\"') + '"]'); if (el) el.textContent = fmt(ms);
+            var card = root.querySelector('[data-card="' + e.key.replace(/"/g, '\\"') + '"]');
+            if (card) { card.classList.toggle('running', !!(t && t.start)); card.classList.toggle('done', !!(t && t.done)); var ic = card.querySelector('[data-act=toggle] i'); if (ic) ic.className = 'fas fa-' + (t && t.start ? 'pause' : 'play'); }
+        });
+        var tt = document.getElementById('bpTotal'); if (tt) tt.textContent = fmt(total);
+        var dc = document.getElementById('bpDoneCnt'); if (dc) dc.textContent = 'Пройдено: ' + done + ' / ' + list.length;
+    }
+
+    root.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-act]'); if (!b) return;
+        var act = b.getAttribute('data-act'), key = b.getAttribute('data-key'), t;
+        if (act === 'toggle') {
+            t = times[key] = times[key] || { ms: 0 };
+            if (t.start) { t.ms += Date.now() - t.start; t.start = 0; } else { t.start = Date.now(); t.done = false; }
+        } else if (act === 'done') {
+            t = times[key] = times[key] || { ms: 0 };
+            if (t.start) { t.ms += Date.now() - t.start; t.start = 0; }
+            t.done = !t.done;
+        } else if (act === 'reset') { delete times[key]; }
+        else if (act === 'resetall') { if (!confirm('Сбросить все таймеры этой недели?')) return; times = {}; }
+        else if (act === 'copy') {
+            var lines = ['BREAKPOINT · неделя ' + (cur.week + 1), 'Вариатор недели: ' + cur.weekly.name, ''];
+            var total = 0;
+            allEntries().forEach(function (e, i) { var ms = elapsed(e.key); total += ms; lines.push((e.big ? 'Генезис' : 'МК ' + (i + 1)) + ' · ' + e.item.trial.name + ' (' + e.item.mapName + '): ' + (ms ? fmt(ms) : '—') + ((times[e.key] && times[e.key].done) ? ' ✅' : '')); });
+            lines.push('', 'Итого: ' + fmt(total));
+            var text = lines.join('\n');
+            (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Результат скопирован'); }, function () { prompt('Скопируйте результат:', text); });
+            return;
+        }
+        saveTimes(cur.week); tick();
+    });
+
+    render();
+    setInterval(tick, 500);
+    window.Breakpoint = { build: buildWeek, week: weekIndex };           // для проверки в консоли
+})();
+</script>
+</body>
+</html>
