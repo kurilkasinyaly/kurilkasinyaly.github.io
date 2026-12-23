@@ -3910,12 +3910,12 @@ function generateEscResultCore() {
 
 
 // ============================================================
-// ЭКРАН ЗАГРУЗКИ МЕЖДУ ИСПЫТАНИЯМИ (6–10 секунд)
+// ЭКРАН ЗАГРУЗКИ МЕЖДУ ИСПЫТАНИЯМИ (10–16 секунд)
 // ============================================================
 // Картинки лежат в папке loading/: заставка 1.webp … заставка 15.webp
 var LOADING_IMAGES = [];
 for (var li = 1; li <= 15; li++) LOADING_IMAGES.push('loading/заставка ' + li + '.webp');
-var LOADING_MIN_MS = 6000, LOADING_MAX_MS = 10000;
+var LOADING_MIN_MS = 10000, LOADING_MAX_MS = 16000;
 var LOADING_HINTS = [
     'Карты судьбы участвуют в игре только при составе из трёх и четырёх игроков.',
     'Вариатор испытания можно заменить не более двух раз за одно испытание.',
@@ -3972,7 +3972,7 @@ function showLoadingScreen(done) {
         bg.style.backgroundImage = "url('" + encodeURI(pick) + "')";
         requestAnimationFrame(function() { bg.classList.add('on'); });
     });
-    var ms = LOADING_MIN_MS + Math.random() * (LOADING_MAX_MS - LOADING_MIN_MS) - 500;      // всего 6–10 с вместе с плавным исчезновением
+    var ms = LOADING_MIN_MS + Math.random() * (LOADING_MAX_MS - LOADING_MIN_MS) - 500;      // всего 10–16 с вместе с плавным исчезновением
     setTimeout(function() {
         ov.classList.remove('show');
         setTimeout(function() {
@@ -5294,7 +5294,7 @@ function fateTypeText(descEl, text) {
 
 // Сгорание карты: огонь цвета типа + пепел
 function burnCard(el, type, done) {
-    // Короткие эффекты (≈1,2 с): хорошая — зелёное облачко, плохая — череп, пустая — знак вопроса, особая — золотые осколки
+    // Короткий эффект (≈1,2 с): карта превращается в облачко и рассеивается; цвет зависит от типа карты
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var r = el.getBoundingClientRect(), pad = 80;
     var cw = r.width, ch = r.height, W = Math.round(cw + pad * 2), H = Math.round(ch + pad * 2);
@@ -5328,136 +5328,49 @@ function burnCard(el, type, done) {
         im.src = m[1];
     } else { spr.x.fillStyle = '#222'; spr.x.fillRect(0, 0, cw, ch); start(); }
 
-    // ---- фигуры: череп и знак вопроса ----
-    function skullShape() {
-        var o = mk(cw, ch), x = o.x, s = Math.min(cw * 0.82, ch * 0.5), cx = cw / 2, cy = ch * 0.46;
-        x.shadowColor = '#ff2b2b'; x.shadowBlur = 26; x.fillStyle = '#2a0b11'; x.strokeStyle = '#ff3b3b'; x.lineWidth = 2;
-        x.beginPath(); x.ellipse(cx, cy - 0.10 * s, 0.40 * s, 0.37 * s, 0, 0, Math.PI * 2); x.fill();
-        var jx = cx - 0.25 * s, jy = cy + 0.12 * s, jw = 0.5 * s, jh = 0.34 * s, rr = 0.09 * s;
-        x.beginPath(); x.moveTo(jx + rr, jy); x.lineTo(jx + jw - rr, jy); x.quadraticCurveTo(jx + jw, jy, jx + jw, jy + rr);
-        x.lineTo(jx + jw, jy + jh - rr); x.quadraticCurveTo(jx + jw, jy + jh, jx + jw - rr, jy + jh); x.lineTo(jx + rr, jy + jh);
-        x.quadraticCurveTo(jx, jy + jh, jx, jy + jh - rr); x.lineTo(jx, jy + rr); x.quadraticCurveTo(jx, jy, jx + rr, jy); x.fill();
-        x.shadowBlur = 0; x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000';
-        x.beginPath(); x.ellipse(cx - 0.16 * s, cy - 0.06 * s, 0.11 * s, 0.13 * s, 0, 0, Math.PI * 2); x.fill();
-        x.beginPath(); x.ellipse(cx + 0.16 * s, cy - 0.06 * s, 0.11 * s, 0.13 * s, 0, 0, Math.PI * 2); x.fill();
-        x.beginPath(); x.moveTo(cx, cy + 0.03 * s); x.lineTo(cx - 0.06 * s, cy + 0.14 * s); x.lineTo(cx + 0.06 * s, cy + 0.14 * s); x.closePath(); x.fill();
-        for (var i = -2; i <= 2; i++) x.fillRect(cx + i * 0.085 * s - 0.008 * s, jy + 0.17 * s, 0.016 * s, 0.17 * s);
-        return o;
-    }
-    function questionShape() {
-        var o = mk(cw, ch), x = o.x;
-        x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.font = '900 ' + Math.round(ch * 0.62) + 'px "Arial Black", Arial, sans-serif';
-        x.shadowColor = 'rgba(190,200,255,.9)'; x.shadowBlur = 18; x.fillStyle = '#d7dae6';
-        x.fillText('?', cw / 2, ch * 0.5);
-        return o;
-    }
-    function samplePoints(shape, step) {                    // точки внутри фигуры (для рассеивания)
-        var pts = [];
-        try {
-            var d = shape.x.getImageData(0, 0, shape.c.width, shape.c.height).data, w = shape.c.width;
-            for (var yy = 0; yy < shape.c.height; yy += Math.round(step * dpr)) for (var xx = 0; xx < w; xx += Math.round(step * dpr)) {
-                if (d[(yy * w + xx) * 4 + 3] > 120) pts.push([xx / dpr, yy / dpr]);
-            }
-        } catch (e) {}
-        if (!pts.length) for (var i = 0; i < 500; i++) pts.push([rnd(cw * 0.2, cw * 0.8), rnd(ch * 0.2, ch * 0.8)]);
-        return pts;
-    }
     function tinted(src, col, a) {
         var o = mk(cw, ch);
         o.x.drawImage(src.c, 0, 0, cw, ch);
         o.x.globalCompositeOperation = 'source-atop'; o.x.globalAlpha = a; o.x.fillStyle = col; o.x.fillRect(0, 0, cw, ch);
         return o;
     }
-    function star(x, y, s, col, a) {                       // четырёхлучевая искра
-        ctx.globalAlpha = a; ctx.fillStyle = col;
-        ctx.beginPath(); ctx.moveTo(x, y - s);
-        ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s);
-        ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill();
-    }
-
     function run() {
-        var ox = pad, oy = pad, t0 = performance.now(), D, doneAt, called = false, draw;
-        var pal;
-        if (type === 'good') {
-            D = 1250; doneAt = 800; pal = ['#1faa55', '#2ecc71', '#7dffb0', '#caffa8'];
-            var gp = [], gb = [];
-            for (var gy = 0; gy < ch; gy += 6) for (var gx = 0; gx < cw; gx += 6) {
-                gp.push({ x: gx + rnd(0, 6), y: gy + rnd(0, 6), vx: rnd(-0.05, 0.05), vy: -rnd(0.07, 0.2), d: 200 + (1 - gy / ch) * 0 + rnd(0, 500), l: rnd(450, 750), s: rnd(3, 7), c: pal[Math.floor(Math.random() * 4)], w: rnd(0, 6) });
-            }
-            for (var b = 0; b < 24; b++) gb.push({ x: rnd(cw * 0.1, cw * 0.9), y: rnd(ch * 0.15, ch * 0.9), vy: -rnd(0.05, 0.12), vx: rnd(-0.04, 0.04), d: rnd(150, 550), l: rnd(650, 850), s: rnd(28, 52) });
-            draw = function(t) {
-                var a = 1 - clamp((t - 300) / 380), tint = clamp(t / 450) * 0.75, sc = 1 + clamp(t / 700) * 0.06;
-                if (a > 0) {
-                    var T = tinted(spr, '#2ecc71', tint);
-                    ctx.globalAlpha = a; ctx.save(); ctx.translate(ox + cw / 2, oy + ch / 2 - clamp(t / 700) * 12); ctx.scale(sc, sc);
-                    ctx.drawImage(T.c, -cw / 2, -ch / 2, cw, ch); ctx.restore();
-                }
-                ctx.globalCompositeOperation = 'lighter';
-                gb.forEach(function(q) {
-                    var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
-                    var x = ox + q.x + q.vx * (t - q.d), y = oy + q.y + q.vy * (t - q.d), rad = q.s * (0.7 + u * 1.1);
-                    var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-                    g.addColorStop(0, 'rgba(120,255,170,.55)'); g.addColorStop(1, 'rgba(30,170,85,0)');
-                    ctx.globalAlpha = Math.sin(Math.PI * u) * 0.85; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
-                });
-                gp.forEach(function(q) {
-                    var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
-                    var x = ox + q.x + q.vx * (t - q.d) + Math.sin(u * 6 + q.w) * 5, y = oy + q.y + q.vy * (t - q.d), sz = q.s * (1 + u * 0.9);
-                    ctx.globalAlpha = (1 - u) * 0.8; ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(x, y, sz / 2, 0, 6.2832); ctx.fill();
-                });
-                ctx.globalCompositeOperation = 'source-over';
-            };
-        } else if (type === 'bad' || type === 'neutral') {
-            var bad = type === 'bad', shape = bad ? skullShape() : questionShape();
-            D = 1300; doneAt = 850;
-            pal = bad ? ['#17080b', '#2b0d12', '#3d1118', '#ff3b3b'] : ['#e8eaf2', '#c4c8d6', '#9aa0b4', '#ffffff'];
-            var pts = samplePoints(shape, 4), sp = [];
-            pts.forEach(function(p) {
-                sp.push({ x: p[0], y: p[1], vx: rnd(-0.06, 0.06) + (p[0] - cw / 2) * 0.0004, vy: -rnd(0.05, 0.19), d: 650 + rnd(0, 120), l: rnd(420, 620), s: rnd(2.5, 5), c: pal[Math.floor(Math.random() * 4)], w: rnd(0, 6) });
-            });
-            draw = function(t) {
-                var a = 1 - clamp(t / 380);
-                if (a > 0) {
-                    var T = bad ? tinted(spr, '#400008', clamp(t / 300) * 0.7) : spr;
-                    ctx.globalAlpha = a; ctx.drawImage(T.c, ox, oy, cw, ch);
-                }
-                var sa = clamp((t - 120) / 320) * (1 - clamp((t - 650) / 90));
-                if (sa > 0) {
-                    var sc = 0.9 + clamp((t - 120) / 400) * 0.1;
-                    ctx.globalAlpha = sa; ctx.save(); ctx.translate(ox + cw / 2, oy + ch / 2); ctx.scale(sc, sc);
-                    ctx.drawImage(shape.c, -cw / 2, -ch / 2, cw, ch); ctx.restore();
-                }
-                sp.forEach(function(q) {
-                    var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
-                    var x = ox + q.x + q.vx * (t - q.d) + Math.sin(u * 5 + q.w) * 4, y = oy + q.y + q.vy * (t - q.d);
-                    ctx.globalAlpha = (1 - u) * 0.9; ctx.fillStyle = q.c;
-                    ctx.beginPath(); ctx.arc(x, y, q.s * (1 + u * 0.6) / 2, 0, 6.2832); ctx.fill();
-                });
-            };
-        } else {                                              // особая: золотые осколки и искры
-            D = 1200; doneAt = 800;
-            var nx = 5, ny = 8, cwid = cw / nx, chei = ch / ny, shards = [], sparks = [];
-            for (var iy = 0; iy < ny; iy++) for (var ix = 0; ix < nx; ix++) {
-                var cxs = (ix + 0.5) * cwid - cw / 2, cys = (iy + 0.5) * chei - ch / 2;
-                shards.push({ ix: ix, iy: iy, x: cxs, y: cys, vx: cxs * 0.0022 + rnd(-0.05, 0.05), vy: cys * 0.0012 - rnd(0.06, 0.2), rot: rnd(-0.004, 0.004), d: rnd(120, 320) });
-            }
-            for (var sk = 0; sk < 70; sk++) sparks.push({ x: rnd(-pad * 0.4, cw + pad * 0.4), y: rnd(-pad * 0.4, ch + pad * 0.4), s: rnd(4, 11), d: rnd(80, 750), l: rnd(350, 520), c: ['#fff6b0', '#f1c40f', '#ffd966', '#ffffff'][Math.floor(Math.random() * 4)] });
-            draw = function(t) {
-                var T = tinted(spr, '#f1c40f', clamp(1 - t / 300) * 0.6);
-                shards.forEach(function(q) {
-                    var tt = Math.max(0, t - q.d), u = clamp(tt / 700), px = ox + cw / 2 + q.x + q.vx * tt, py = oy + ch / 2 + q.y + q.vy * tt + 0.00025 * tt * tt;
-                    ctx.globalAlpha = 1 - u * u; ctx.save(); ctx.translate(px, py); ctx.rotate(q.rot * tt);
-                    ctx.drawImage(T.c, q.ix * cwid * dpr, q.iy * chei * dpr, cwid * dpr, chei * dpr, -cwid / 2, -chei / 2, cwid, chei); ctx.restore();
-                });
-                ctx.globalCompositeOperation = 'lighter';
-                sparks.forEach(function(q) {
-                    var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
-                    star(ox + q.x, oy + q.y - u * 18, q.s * Math.sin(Math.PI * u), q.c, 0.95);
-                });
-                ctx.globalCompositeOperation = 'source-over';
-            };
+        var ox = pad, oy = pad, t0 = performance.now();
+        // один эффект для всех карт — «облачко»; меняются только цвета: хорошая — зелёный, плохая — красный, пустая — белый, особая — золотой
+        var THEME = {
+            good:    { pal: ['#1faa55', '#2ecc71', '#7dffb0', '#caffa8'], tint: '#2ecc71', in: 'rgba(120,255,170,.55)', out: 'rgba(30,170,85,0)' },
+            bad:     { pal: ['#b3001b', '#ff3b3b', '#ff7a7a', '#ffc2c2'], tint: '#ff2b2b', in: 'rgba(255,110,110,.55)', out: 'rgba(190,20,30,0)' },
+            neutral: { pal: ['#d9dce6', '#f2f4fa', '#ffffff', '#b9bdc9'], tint: '#ffffff', in: 'rgba(255,255,255,.55)', out: 'rgba(200,205,225,0)' },
+            special: { pal: ['#e0a800', '#f1c40f', '#ffd966', '#fff6b0'], tint: '#f1c40f', in: 'rgba(255,225,110,.55)', out: 'rgba(220,160,0,0)' }
+        };
+        var th = THEME[type] || THEME.neutral, D = 1250, doneAt = 800, called = false, draw;
+        var gp = [], gb = [];
+        for (var gy = 0; gy < ch; gy += 6) for (var gx = 0; gx < cw; gx += 6) {
+            gp.push({ x: gx + rnd(0, 6), y: gy + rnd(0, 6), vx: rnd(-0.05, 0.05), vy: -rnd(0.07, 0.2), d: 200 + rnd(0, 500), l: rnd(450, 750), s: rnd(3, 7), c: th.pal[Math.floor(Math.random() * 4)], w: rnd(0, 6) });
         }
+        for (var b = 0; b < 24; b++) gb.push({ x: rnd(cw * 0.1, cw * 0.9), y: rnd(ch * 0.15, ch * 0.9), vy: -rnd(0.05, 0.12), vx: rnd(-0.04, 0.04), d: rnd(150, 550), l: rnd(650, 850), s: rnd(28, 52) });
+        draw = function(t) {
+            var a = 1 - clamp((t - 300) / 380), tint = clamp(t / 450) * 0.75, sc = 1 + clamp(t / 700) * 0.06;
+            if (a > 0) {
+                var T = tinted(spr, th.tint, tint);
+                ctx.globalAlpha = a; ctx.save(); ctx.translate(ox + cw / 2, oy + ch / 2 - clamp(t / 700) * 12); ctx.scale(sc, sc);
+                ctx.drawImage(T.c, -cw / 2, -ch / 2, cw, ch); ctx.restore();
+            }
+            ctx.globalCompositeOperation = 'lighter';
+            gb.forEach(function(q) {
+                var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
+                var x = ox + q.x + q.vx * (t - q.d), y = oy + q.y + q.vy * (t - q.d), rad = q.s * (0.7 + u * 1.1);
+                var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+                g.addColorStop(0, th.in); g.addColorStop(1, th.out);
+                ctx.globalAlpha = Math.sin(Math.PI * u) * 0.85; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+            });
+            gp.forEach(function(q) {
+                var u = (t - q.d) / q.l; if (u < 0 || u > 1) return;
+                var x = ox + q.x + q.vx * (t - q.d) + Math.sin(u * 6 + q.w) * 5, y = oy + q.y + q.vy * (t - q.d), sz = q.s * (1 + u * 0.9);
+                ctx.globalAlpha = (1 - u) * 0.8; ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(x, y, sz / 2, 0, 6.2832); ctx.fill();
+            });
+            ctx.globalCompositeOperation = 'source-over';
+        };
 
         (function frame(now) {
             var t = now - t0;
