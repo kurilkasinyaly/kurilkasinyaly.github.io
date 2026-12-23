@@ -475,13 +475,15 @@
 
         /* ===== РЕЖИМЫ ЭСКАЛАЦИИ ===== */
         .modes-section { margin-bottom: 2.5rem; }
+        /* Единый стиль заголовков разделов (как «Особые испытания») */
         .modes-section .section-title {
-            text-align: center;
-            font-size: 1.5rem;
+            font-size: 1.5rem; font-weight: 700;
             color: #e16d48;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             display: flex; align-items: center;
-            justify-content: center; gap: 10px;
+            gap: 10px;
+            border-left: 3px solid #e16d48;
+            padding-left: 15px;
         }
         .modes-section .section-title i { color: #e16d48; }
 
@@ -1034,6 +1036,29 @@
                         <div class="rule-name">БЕСКОНЕЧНАЯ</div>
                     </div>
                     <div class="rule-subtitle">ЭСКАЛАЦИЯ СЛУЧАЙНЫХ ИСПЫТАНИЙ</div>
+                </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ====== ОСОБАЯ ТЕРАПИЯ ====== -->
+    <div class="modes-section">
+        <div class="section-title">
+            <i class="fas fa-bolt"></i> Особая терапия
+        </div>
+
+        <div class="escalation-rules">
+            <!-- BREAKPOINT -->
+            <a href="breakpoint.html" class="escalation-rule-card">
+                <img class="rule-bg" src="images/баннер breakpoint.webp" alt="">
+                <div class="rule-overlay">
+                <div class="rule-top"></div>
+                <div class="rule-center-content">
+                    <div class="rule-name-box">
+                        <div class="rule-name">BREAKPOINT</div>
+                    </div>
+                    <div class="rule-subtitle">ЕЖЕНЕДЕЛЬНАЯ ТЕРАПИЯ ВЫНОСЛИВОСТИ</div>
                 </div>
                 </div>
             </a>
