@@ -983,18 +983,29 @@
                 if (!response.ok) throw new Error('Network response was not ok');
                 const data = await response.json();
                 if (!Array.isArray(data)) throw new Error('Unexpected response');
-                var cutoff = getWeeklyCutoffDate();
+                var bpEpoch = Date.parse('2026-12-22T19:00:00+03:00'), bpWeek = 7 * 86400000;
+                var cutoffMs = bpEpoch + Math.floor((Date.now() - bpEpoch) / bpWeek) * bpWeek;   // последний вторник 19:00 МСК
+                function bpParse(str) {
+                    var m = String(str || '').replace(/'/g, '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4}),?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*UTC([+-])(\d{1,2})(?::(\d{2}))?)?/);
+                    if (!m) return null;
+                    var off = m[7] ? (m[7] === '-' ? -1 : 1) * (+m[8] * 60 + (+m[9] || 0)) : 180;
+                    return Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)) - off * 60000;
+                }
                 var best = {};
+                var ptsKey = 'Points';
+                if (data.length) Object.keys(data[0]).forEach(function(k) {
+                    if (k.replace(/[\s\u200b-\u200f\ufeff]/g, '').toLowerCase().replace(/[роіт\u0455саe]/g, function(ch) { return {'р':'p','о':'o','і':'i','т':'t','\u0455':'s','с':'c','а':'a','е':'e'}[ch] || ch; }) === 'points') ptsKey = k;
+                });
                 data.forEach(function(row) {
                     if (!row.PlayerName) return;
                     var name = String(row.PlayerName);
                     if (!BP_SHOW_TEST && name.indexOf('[TEST]') === 0) return;
-                    var rowDate = parseDBDate(row.Date);
-                    if (rowDate && rowDate.getTime() < cutoff.getTime()) return;      // только текущая неделя
+                    var rowMs = bpParse(row.Date);
+                    if (rowMs !== null && rowMs < cutoffMs) return;                   // только текущая неделя
                     var m = String(row.LevelsCompleted || '').replace(/'/g, '').match(/(\d+)\s*\/\s*(\d+)/);
                     var done = m ? parseInt(m[1], 10) : (parseInt(row.LevelsCompleted, 10) || 0);
                     var total = m ? parseInt(m[2], 10) : 10;
-                    var pts = parseInt(String(row.Points == null ? '' : row.Points).replace(/[^\d-]/g, ''), 10);
+                    var pts = parseInt(String(row[ptsKey] == null ? '' : row[ptsKey]).replace(/[^\d-]/g, ''), 10);
                     if (isNaN(pts)) pts = 0;
                     var entry = { name: name, done: done, total: total, time: String(row.TotalTime || 'unranked').replace(/'/g, ''), platform: row.Platform || 'steam', points: pts };
                     var prev = best[name.toLowerCase()];
