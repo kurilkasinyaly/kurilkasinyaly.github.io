@@ -39,6 +39,10 @@
         .bp-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
         .bp-box { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(220, 90, 50, 0.18); border-radius: 24px; padding: 1.2rem 1.4rem; }
         .bp-box h3 { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #8a7a9a; margin-bottom: 0.6rem; font-weight: 700; }
+        .bp-nick { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+        .bp-nick-name { font-size: 1.8rem; font-weight: 800; color: #e16d48; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bp-edit { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #b5a8c8; cursor: pointer; font-size: 0.75rem; transition: all 0.2s; }
+        .bp-edit:hover { background: #e25d32; color: #fff; border-color: #e25d32; }
         .bp-week { font-size: 2rem; font-weight: 800; color: #e16d48; line-height: 1; }
         .bp-week small { font-size: 0.8rem; color: #a89cbc; font-weight: 600; margin-left: 6px; }
         .bp-count { display: flex; gap: 0.6rem; align-items: baseline; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
@@ -65,33 +69,64 @@
         .bp-weekly .ds { font-size: 0.78rem; color: #b5a8c8; margin-top: 2px; }
 
         .bp-section-title { font-size: 1.1rem; color: #e16d48; border-left: 4px solid #e16d48; padding-left: 14px; margin: 1.6rem 0 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-        .bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-        .bp-card { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(220, 90, 50, 0.16); border-radius: 24px; padding: 1.1rem; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; transition: border-color 0.3s, box-shadow 0.3s; text-align: center; }
+        .bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+        .bp-card { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(220, 90, 50, 0.16); border-radius: 22px; padding: 0.8rem; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; transition: border-color 0.3s, box-shadow 0.3s; text-align: center; }
         .bp-card:hover { border-color: rgba(220, 90, 50, 0.4); }
         .bp-card.done { border-color: rgba(46, 204, 113, 0.55); box-shadow: 0 0 18px rgba(46, 204, 113, 0.12); }
         .bp-card.running { border-color: #e25d32; box-shadow: 0 0 22px rgba(226, 93, 50, 0.25); }
         .bp-card .num { font-size: 0.68rem; letter-spacing: 2px; color: #8a7a9a; font-weight: 700; text-transform: uppercase; }
-        .bp-card .tn { font-size: 1.05rem; font-weight: 800; color: #ffbc9a; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
+        .bp-card .tn { font-size: 0.92rem; font-weight: 800; color: #ffbc9a; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
         .bp-card .mn { font-size: 0.72rem; color: #8a7a9a; letter-spacing: 1.5px; text-transform: uppercase; }
-        .bp-card .td { font-size: 0.75rem; color: #b5a8c8; line-height: 1.45; }
-        .bp-vars { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-        .bp-var { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .bp-var .vi { width: 52px; height: 52px; border-radius: 10px; background: url('images/вариаторы фон.webp') center/cover no-repeat, #1a1224; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
-        .bp-var .vi img { width: 36px; height: 36px; object-fit: contain; }
-        .bp-var .vn { font-size: 0.58rem; font-weight: 700; color: #ffbc9a; text-transform: uppercase; line-height: 1.15; }
+        .bp-card .td { font-size: 0.7rem; color: #b5a8c8; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .bp-card .trial-frame { max-width: 170px; }
+        .bp-genesis .trial-frame { max-width: 230px; }
+        .bp-genesis .td { -webkit-line-clamp: unset; display: block; font-size: 0.8rem; }
+        .bp-vars { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; }
+        .bp-var { width: 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .bp-var .vi { width: 46px; height: 46px; border-radius: 10px; background: url('images/вариаторы фон.webp') center/cover no-repeat, #1a1224; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.5); }
+        .bp-var .vi img { width: 32px; height: 32px; object-fit: contain; }
+        .bp-var .vn { font-size: 0.56rem; font-weight: 700; color: #ffbc9a; text-transform: uppercase; line-height: 1.15; text-align: center; width: 100%; }
         .bp-var.swap .vi { box-shadow: 0 0 0 2px rgba(255, 90, 60, 0.7), 0 3px 8px rgba(0,0,0,0.5); }
         .bp-var .sw { font-size: 0.52rem; color: #ff8a6a; font-weight: 700; letter-spacing: 0.5px; }
         .bp-timer { width: 100%; border-top: 1px solid rgba(220, 90, 50, 0.15); padding-top: 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-        .bp-timer .tm { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+        .bp-timer .tm { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+        .bp-timer .tm.ok { color: #2ecc71; text-shadow: 0 0 10px rgba(46, 204, 113, 0.35); }
+        .bp-timer .left { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+        .bp-timer .gr { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; color: #8a7a9a; text-transform: uppercase; min-height: 0.8rem; }
+        .bp-timer .gr.ok { color: #2ecc71; }
+        .bp-mini.lock { opacity: 0.35; cursor: not-allowed; }
+        .bp-modal { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .bp-modal .box { width: 100%; max-width: 420px; background: rgba(22, 14, 34, 0.97); border: 1px solid rgba(220, 90, 50, 0.45); border-radius: 26px; padding: 1.6rem; box-shadow: 0 20px 60px rgba(0,0,0,0.8); animation: fadeInScale 0.25s ease-out; }
+        .bp-modal .box.wide { max-width: 600px; max-height: 90vh; overflow-y: auto; }
+        .bp-rule { display: flex; gap: 0.9rem; margin: 0.9rem 0; }
+        .bp-rule .ri { width: 38px; height: 38px; border-radius: 12px; background: rgba(220, 90, 50, 0.18); color: #e16d48; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+        .bp-rule h4 { color: #ffbc9a; font-size: 0.95rem; margin-bottom: 0.25rem; }
+        .bp-rule p, .bp-rule li { font-size: 0.8rem; color: #c2b9d4; line-height: 1.55; }
+        .bp-rule ul { margin-left: 1.1rem; }
+        .bp-modal label.bp-agree { text-transform: none; letter-spacing: 0; font-weight: 600; margin: 1rem 0 0; }
+        .bp-agree { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; font-size: 0.82rem; color: #e5deef; cursor: pointer; }
+        .bp-agree input { width: 18px; height: 18px; accent-color: #e25d32; flex-shrink: 0; }
+        .bp-btn[disabled] { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .bp-modal h3 { color: #ffbc9a; font-size: 1.15rem; margin-bottom: 0.3rem; }
+        .bp-modal .sub { font-size: 0.78rem; color: #a89cbc; line-height: 1.5; margin-bottom: 1rem; }
+        .bp-modal label { display: block; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7a9a; font-weight: 700; margin: 0.7rem 0 0.3rem; }
+        .bp-modal input:not([type=checkbox]) { width: 100%; padding: 0.7rem 0.9rem; border-radius: 14px; border: 1px solid rgba(220, 90, 50, 0.3); background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; outline: none; }
+        .bp-modal input:focus { border-color: #e25d32; }
+        .bp-modal .err { color: #ff8a6a; font-size: 0.75rem; min-height: 1rem; margin-top: 0.5rem; }
+        .bp-modal .row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+        .bp-modal .res { font-size: 0.85rem; line-height: 1.55; color: #e5deef; }
+        .bp-modal .res b { color: #2ecc71; font-size: 1.3rem; }
+        .bp-modal .res.warn b { color: #ffbc9a; }
         .bp-timer .btns { display: flex; gap: 0.35rem; }
         .bp-mini { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(220, 90, 50, 0.4); background: rgba(188, 74, 40, 0.3); color: #fff; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
         .bp-mini:hover { background: #e25d32; }
         .bp-mini.ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: #b5a8c8; }
 
-        .bp-genesis { display: grid; grid-template-columns: 280px 1fr; gap: 1.6rem; align-items: center; background: linear-gradient(135deg, rgba(120, 40, 20, 0.3), rgba(0, 0, 0, 0.35)); border: 1px solid rgba(255, 140, 80, 0.4); border-radius: 28px; padding: 1.4rem; }
+        .bp-genesis { display: grid; grid-template-columns: 230px 1fr; gap: 1.4rem; align-items: center; background: linear-gradient(135deg, rgba(120, 40, 20, 0.3), rgba(0, 0, 0, 0.35)); border: 1px solid rgba(255, 140, 80, 0.4); border-radius: 28px; padding: 1rem 1.2rem; }
         .bp-genesis.done { border-color: rgba(46, 204, 113, 0.55); }
-        .bp-genesis .tn { font-size: 1.6rem; }
-        .bp-genesis .bp-vars { justify-content: flex-start; margin: 0.8rem 0; }
+        .bp-genesis .tn { font-size: 1.4rem; }
+        .bp-genesis .bp-vars { justify-content: flex-start; margin: 0.4rem 0; }
+        .bp-genesis .bp-var { align-items: center; }
         .bp-genesis .info { text-align: left; display: flex; flex-direction: column; gap: 0.5rem; }
 
         .bp-rules { margin-top: 1.6rem; font-size: 0.8rem; color: #a89cbc; line-height: 1.7; }
@@ -177,8 +212,7 @@
         { name: 'Перекройте Краны' }, { name: 'Экстракция Крови' }, { name: 'Извлеките Образцы Органов' }
     ];
     var MANDATORY = 'Обязательное побочное задание';                      // 2-й вариатор, одинаковый всегда
-    var BOMB = 'Таймер Бомбы', EXIT = 'Все На Выход';
-    var NO_BOMB_TRIALS = ['Устранение устаревшего оборудования'];                 // как в escalation.html
+    var EXIT = 'Все На Выход';
     var NO_EXIT_TRIALS = ['Раздавите бригадира', 'Устранение устаревшего оборудования', 'Ударьте начальника'];
 
     /* ========================================================== */
@@ -238,10 +272,8 @@
             var tn = it.trial.name, out = [variatorView(weekly), variatorView(MANDATORY)], used = {};
             used[weekly.toLowerCase()] = 1; used[MANDATORY.toLowerCase()] = 1;
             function add(name, swapped) { if (used[name.toLowerCase()]) return; used[name.toLowerCase()] = 1; out.push(variatorView(name, swapped)); }
-            var bombBad = NO_BOMB_TRIALS.indexOf(tn) !== -1 || weekly === 'Разбейте Телевизоры';     // с телевизорами бомба не сочетается
             var exitBad = NO_EXIT_TRIALS.indexOf(tn) !== -1;
-            if (bombBad) add(FILL_VARIATOR, true); else add(BOMB, false);
-            if (exitBad) add(FILL_VARIATOR, true); else add(EXIT, false);
+            add(exitBad ? FILL_VARIATOR : EXIT, exitBad);
             return out;
         }
         var list = picked.map(function (it) { return { key: 'mk' + it.mapName + '|' + it.trial.name, big: false, item: it, vars: varsFor(it) }; });
@@ -267,16 +299,16 @@
             return '<div class="bp-var' + (v.swapped ? ' swap' : '') + '" title="' + esc(v.desc) + '"><div class="vi">' + (v.image ? '<img src="' + esc(v.image) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</div><div class="vn">' + esc(v.name) + '</div>' + (v.swapped ? '<div class="sw">ЗАМЕНА</div>' : '') + '</div>';
         }).join('');
         var frame = '<div class="trial-frame ' + (isG ? 'frame-genesis' : 'frame-mk') + '"><div class="trial-frame-window"><img src="' + esc(img) + '" alt="" onerror="this.style.visibility=\'hidden\'"></div><img class="trial-frame-border" src="' + frameSrc + '" alt="" onerror="this.style.display=\'none\'"></div>';
-        var timer = '<div class="bp-timer"><span class="tm" data-tm="' + esc(e.key) + '">00:00</span><span class="btns">' +
-            '<button class="bp-mini" data-act="toggle" data-key="' + esc(e.key) + '" title="Старт / пауза"><i class="fas fa-play"></i></button>' +
-            '<button class="bp-mini" data-act="done" data-key="' + esc(e.key) + '" title="Пройдено"><i class="fas fa-flag-checkered"></i></button>' +
+        var timer = '<div class="bp-timer"><span class="left"><span class="tm" data-tm="' + esc(e.key) + '">00:00</span><span class="gr" data-gr="' + esc(e.key) + '"></span></span><span class="btns">' +
+            '<button class="bp-mini" data-act="toggle" data-key="' + esc(e.key) + '" title="Старт / стоп"><i class="fas fa-play"></i></button>' +
+            '<button class="bp-mini" data-act="done" data-key="' + esc(e.key) + '" title="Пройдено (после ввода результата из игры)"><i class="fas fa-flag-checkered"></i></button>' +
             '<button class="bp-mini ghost" data-act="reset" data-key="' + esc(e.key) + '" title="Сбросить"><i class="fas fa-rotate-left"></i></button></span></div>';
         var head = '<div class="num">' + (isG ? 'Генезисное испытание' : 'МК · ' + (i + 1)) + '</div>' +
             '<div class="tn">' + esc(tr.name) + '</div><div class="mn">' + esc(it.mapName) + '</div>';
         if (isG) {
             return '<div class="bp-card bp-genesis" data-card="' + esc(e.key) + '">' + frame + '<div class="info">' + head + '<div class="td">' + esc(tr.desc || '') + '</div><div class="bp-vars">' + varsHtml + '</div>' + timer + '</div></div>';
         }
-        return '<div class="bp-card" data-card="' + esc(e.key) + '">' + '<div class="num">МК · ' + (i + 1) + '</div>' + frame + '<div class="tn">' + esc(tr.name) + '</div><div class="mn">' + esc(it.mapName) + '</div><div class="td">' + esc(tr.desc || '') + '</div><div class="bp-vars">' + varsHtml + '</div>' + timer + '</div>';
+        return '<div class="bp-card" data-card="' + esc(e.key) + '">' + '<div class="num">МК · ' + (i + 1) + '</div>' + frame + '<div class="tn">' + esc(tr.name) + '</div><div class="mn">' + esc(it.mapName) + '</div><div class="td" title="' + esc(tr.desc || '') + '">' + esc(tr.desc || '') + '</div><div class="bp-vars">' + varsHtml + '</div>' + timer + '</div>';
     }
     function render() {
         var wi = weekIndex();
@@ -284,14 +316,14 @@
         loadTimes(wi);
         var w = cur.weekly;
         root.innerHTML =
-            '<div class="bp-top"><div class="bp-box"><h3>Текущая неделя</h3><div class="bp-week">№ ' + (wi + 1) + '<small>испытания обновлены во вторник в 19:00 МСК</small></div></div>' +
+            '<div class="bp-top"><div class="bp-box"><h3>Игрок</h3><div class="bp-nick"><span class="bp-nick-name" id="bpNick">' + esc(getNick() || '—') + '</span><button class="bp-edit" data-act="editnick" title="Изменить ник"><i class="fas fa-pen"></i></button></div><div class="bp-hint">Под этим ником результаты попадут в лидерборд</div></div>' +
             '<div class="bp-box"><h3>До обновления испытаний</h3><div class="bp-count" id="bpCount"></div><div class="bp-hint" id="bpNextAt"></div></div></div>' +
             '<div class="bp-weeklies one">' + weeklyHtml(cur.weekly, 'Еженедельное побочное задание · во всех испытаниях') + '</div>' +
-            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button><button class="bp-btn ghost" data-act="resetall"><i class="fas fa-trash"></i> Сбросить время</button></div></div>' +
+            '<div class="bp-total"><div class="t">Общее время<b id="bpTotal">00:00</b><span id="bpDoneCnt" style="margin-left:14px;color:#8a7a9a"></span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="bp-btn ghost" data-act="rules"><i class="fas fa-book"></i> Правила</button><button class="bp-btn" data-act="copy"><i class="fas fa-copy"></i> Скопировать результат</button><button class="bp-btn ghost" data-act="resetall"><i class="fas fa-trash"></i> Сбросить время</button></div></div>' +
             '<div class="bp-section-title"><i class="fas fa-layer-group"></i> 9 испытаний МК</div>' +
             '<div class="bp-grid">' + cur.mk.map(function (e, i) { return cardHtml(e, i); }).join('') + '</div>' +
             (cur.genesis ? '<div class="bp-section-title"><i class="fas fa-skull"></i> Генезисное испытание</div>' + cardHtml(cur.genesis, 0) : '') +
-            '<ul class="bp-rules"><li>В каждом испытании четыре вариатора: 1. еженедельное побочное задание, 2. «Обязательное побочное задание», 3. «Таймер Бомбы», 4. «Все На Выход».</li><li>Набор одинаков у всех участников и меняется каждый вторник в 19:00 по московскому времени.</li><li>Таймеры хранятся на вашем устройстве. Результат можно скопировать и отправить в Discord.</li><li>Красная рамка и пометка «ЗАМЕНА» значит, что вариатор не подходит к этому испытанию, и вместо него выдан «' + FILL_VARIATOR + '».</li></ul>';
+            '';
         tick();
     }
     function weeklyHtml(w, label) {
@@ -306,35 +338,143 @@
         var c = document.getElementById('bpCount');
         if (c) c.innerHTML = '<b>' + days + '</b><span>дн</span><b>' + h + '</b><span>ч</span><b>' + m + '</b><span>мин</span><b>' + sec + '</b><span>сек</span>';
         var n = document.getElementById('bpNextAt');
-        if (n) n.textContent = 'Обновление: ' + new Date(nextAt).toLocaleString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' (ваше время)';
+        if (n) n.textContent = 'Обновление: каждый вторник в 19:00 по МСК';
         var total = 0, done = 0, list = allEntries();
         list.forEach(function (e) {
             var ms = elapsed(e.key); total += ms;
             var t = times[e.key]; if (t && t.done) done++;
-            var el = root.querySelector('[data-tm="' + e.key.replace(/"/g, '\\"') + '"]'); if (el) el.textContent = fmt(ms);
+            var el = root.querySelector('[data-tm="' + e.key.replace(/"/g, '\\"') + '"]'); if (el) { el.textContent = fmt(ms); el.classList.toggle('ok', !!(t && t.done)); }
+            var gr = root.querySelector('[data-gr="' + e.key.replace(/"/g, '\\"') + '"]');
+            if (gr) { gr.textContent = t && t.entry ? ('Оценка ' + t.entry.grade + (t.done ? (t.entry.mismatch ? ' · по таймеру сайта' : ' · засчитано') : ' · нажмите флажок')) : ''; gr.classList.toggle('ok', !!(t && t.done)); }
             var card = root.querySelector('[data-card="' + e.key.replace(/"/g, '\\"') + '"]');
-            if (card) { card.classList.toggle('running', !!(t && t.start)); card.classList.toggle('done', !!(t && t.done)); var ic = card.querySelector('[data-act=toggle] i'); if (ic) ic.className = 'fas fa-' + (t && t.start ? 'pause' : 'play'); }
+            if (card) { card.classList.toggle('running', !!(t && t.start)); card.classList.toggle('done', !!(t && t.done)); var ic = card.querySelector('[data-act=toggle] i'); if (ic) ic.className = 'fas fa-' + (t && t.start ? 'stop' : 'play');
+                var lk = card.querySelector('[data-act=toggle]'); if (lk) lk.classList.toggle('lock', !!(t && t.done)); }
         });
         var tt = document.getElementById('bpTotal'); if (tt) tt.textContent = fmt(total);
         var dc = document.getElementById('bpDoneCnt'); if (dc) dc.textContent = 'Пройдено: ' + done + ' / ' + list.length;
     }
 
+    /* ---------- правила режима (показываются до испытаний) ---------- */
+    var RULES_KEY = 'breakpoint_rules_v1';
+    function rulesAccepted() { try { return localStorage.getItem(RULES_KEY) === '1'; } catch (e) { return false; } }
+    function openRulesModal(first) {
+        closeModal();
+        var tol = TOLERANCE_MS / 1000;
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box wide"><h3>BREAKPOINT: правила режима</h3><div class="sub">Прочитайте внимательно правила, прежде чем продолжить дальше.</div>' +
+            '<div class="bp-rule"><div class="ri"><i class="fas fa-bolt"></i></div><div><h4>Что это за режим</h4><p>BREAKPOINT — еженедельная терапия выносливости. Каждому участнику выдаётся один и тот же набор: 9 испытаний МК и 1 генезисное. В каждом из них действуют вариаторы: еженедельное побочное задание, «Обязательное побочное задание» и «Все На Выход» (если он не подходит к испытанию, вместо него «Смертельные Ловушки»). Ваша задача — пройти все испытания быстрее остальных участников.</p></div></div>' +
+            '<div class="bp-rule"><div class="ri"><i class="fas fa-stopwatch"></i></div><div><h4>Как проходить</h4><ul><li>Нажмите ▶ на карточке и сразу запускайте испытание в игре.</li><li>Когда испытание пройдено, остановите таймер ■.</li><li>Введите время и оценку из итогового отчёта игры.</li><li>Нажмите флажок: только после этого результат засчитан и время станет зелёным.</li></ul></div></div>' +
+            '<div class="bp-rule"><div class="ri"><i class="fas fa-shield-halved"></i></div><div><h4>Честная игра</h4><ul><li>Таймер идёт всё прохождение. Паузы и остановки посреди испытания запрещены: остановка таймера считается концом прохождения.</li><li>Сайт сверяет ваше время из игры со своим таймером. Если разница не больше ' + tol + ' секунд, таймер подстраивается под время из игры. Эта разница нужна на переключение между окнами.</li><li>Если разница больше ' + tol + ' секунд, засчитывается время таймера сайта. Если оно оказалось короче игрового, засчитывается игровое.</li><li>Нельзя вводить чужие результаты, менять данные в браузере или проходить испытание не с тем набором вариаторов. Такие результаты не попадут в лидерборд.</li></ul></div></div>' +
+            '<div class="bp-rule"><div class="ri"><i class="fas fa-rotate"></i></div><div><h4>Обновления</h4><p>Каждый вторник в 19:00 по МСК обновляются данные лидерборда, список испытаний и еженедельное побочное задание. Все несохранённые прогрессы при этом сбрасываются, поэтому успейте пройти испытания и отправить результаты до обновления. Время до обновления показано на странице. Результаты записываются в лидерборд под вашим ником.</p></div></div>' +
+            (first ? '<label class="bp-agree"><input type="checkbox" id="bpAgree"> Я прочитал(а) правила и обязуюсь играть честно</label>' : '') +
+            '<div class="row">' + (first ? '<button class="bp-btn" id="bpOk" disabled>Принять и продолжить</button>' : '<button class="bp-btn" id="bpOk">Понятно</button>') + '</div></div>';
+        document.body.appendChild(m);
+        var ok = document.getElementById('bpOk'), ag = document.getElementById('bpAgree');
+        if (ag) ag.onchange = function () { ok.disabled = !ag.checked; };
+        ok.onclick = function () {
+            if (first) { try { localStorage.setItem(RULES_KEY, '1'); } catch (e) {} closeModal(); gate(); } else closeModal();
+        };
+    }
+    /* порядок первого входа: правила -> ник -> испытания */
+    function gate() {
+        if (!rulesAccepted()) { root.style.visibility = 'hidden'; openRulesModal(true); return; }
+        if (!getNick()) { root.style.visibility = 'hidden'; openNickModal(true); return; }
+        root.style.visibility = '';
+    }
+
+    /* ---------- ник игрока (для лидерборда) ---------- */
+    var NICK_KEY = 'breakpoint_nick_v1';
+    function getNick() { try { return localStorage.getItem(NICK_KEY) || ''; } catch (e) { return ''; } }
+    function setNick(n) { try { localStorage.setItem(NICK_KEY, n); } catch (e) {} root.style.visibility = ''; var el = document.getElementById('bpNick'); if (el) el.textContent = n; }
+    function openNickModal(first) {
+        closeModal();
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box"><h3>' + (first ? 'Как вас зовут в игре?' : 'Изменить ник') + '</h3><div class="sub">' + (first ? 'Введите ник нейм игрока. Под ним ваши результаты будут записаны в лидерборд. Его можно изменить в любой момент.' : 'Новый ник будет показан в лидерборде.') + '</div>' +
+            '<label>Ник нейм</label><input id="bpNickInput" maxlength="24" autocomplete="off" value="' + esc(getNick()) + '" placeholder="Ваш ник">' +
+            '<div class="err" id="bpErr"></div><div class="row">' + (first ? '' : '<button class="bp-btn ghost" id="bpCancel">Отмена</button>') + '<button class="bp-btn" id="bpOk">' + (first ? 'Начать' : 'Сохранить') + '</button></div></div>';
+        document.body.appendChild(m);
+        var inp = document.getElementById('bpNickInput'); inp.focus(); inp.select();
+        var c = document.getElementById('bpCancel'); if (c) c.onclick = closeModal;
+        function save() {
+            var v = inp.value.trim().replace(/\s+/g, ' ');
+            if (v.length < 2) { document.getElementById('bpErr').textContent = 'Ник должен быть не короче 2 символов'; return; }
+            setNick(v); closeModal(); toast('Ник сохранён');
+        }
+        document.getElementById('bpOk').onclick = save;
+        m.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') save(); if (ev.key === 'Escape' && !first) closeModal(); });
+    }
+
+    /* ---------- антиобман: сверка с итоговым отчётом игры ---------- */
+    var TOLERANCE_MS = 40000;                                           // допустимая погрешность между таймером сайта и временем из игры
+    function parseGameTime(str) {
+        var m = String(str).trim().match(/^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)$/);
+        if (!m) return null;
+        return ((m[1] ? +m[1] : 0) * 3600 + (+m[2]) * 60 + (+m[3])) * 1000;
+    }
+    function closeModal() { var m = document.getElementById('bpModal'); if (m) m.remove(); }
+    function openResultModal(key) {
+        closeModal();
+        var e = allEntries().filter(function (x) { return x.key === key; })[0];
+        var m = document.createElement('div'); m.className = 'bp-modal'; m.id = 'bpModal';
+        m.innerHTML = '<div class="box"><h3>Результат из игры</h3><div class="sub">«' + esc(e.item.trial.name) + '». Введите данные из итогового отчёта испытания в игре. Таймер сайта подстроится под ваше время, если разница не больше ' + (TOLERANCE_MS / 1000) + ' секунд.</div>' +
+            '<label>Время прохождения (мм:сс)</label><input id="bpGameTime" placeholder="10:00" autocomplete="off" inputmode="numeric">' +
+            '<label>Оценка</label><input id="bpGameGrade" placeholder="S" maxlength="3" autocomplete="off">' +
+            '<div class="err" id="bpErr"></div>' +
+            '<div class="row"><button class="bp-btn ghost" id="bpCancel">Отмена</button><button class="bp-btn" id="bpOk">Подтвердить</button></div></div>';
+        document.body.appendChild(m);
+        var tI = document.getElementById('bpGameTime'); tI.focus();
+        document.getElementById('bpCancel').onclick = closeModal;                  // таймер остаётся на паузе, результат не засчитан
+        document.getElementById('bpOk').onclick = function () {
+            var game = parseGameTime(tI.value), grade = document.getElementById('bpGameGrade').value.trim().toUpperCase(), err = document.getElementById('bpErr');
+            if (game == null) { err.textContent = 'Введите время в формате мм:сс, например 10:00'; return; }
+            if (!grade) { err.textContent = 'Укажите оценку'; return; }
+            var t = times[key], site = t.ms, diff = Math.abs(site - game), ok = diff <= TOLERANCE_MS, final = ok ? game : Math.max(site, game);   // таймер сайта не может быть короче игрового: пауза не даёт выгоды
+            t.ms = final; t.start = 0; t.done = false;
+            t.entry = { game: game, grade: grade, final: final, mismatch: !ok, diff: diff };
+            saveTimes(cur.week); tick();
+            var box = m.querySelector('.box');
+            box.innerHTML = '<h3>' + (ok ? 'Время принято' : 'Время не совпало') + '</h3><div class="res' + (ok ? '' : ' warn') + '">' +
+                (ok ? 'Таймер подстроен под время из игры: <b>' + fmt(final) + '</b><br>Разница с таймером сайта: ' + Math.round(diff / 1000) + ' с (допустимо до ' + (TOLERANCE_MS / 1000) + ' с).'
+                    : 'Разница с таймером сайта ' + Math.round(diff / 1000) + ' с больше допустимых ' + (TOLERANCE_MS / 1000) + ' с. Засчитывается ' + (site >= game ? 'время таймера сайта' : 'время из игры (таймер сайта не может быть короче)') + ': <b>' + fmt(final) + '</b>') +
+                '<br><br>Оценка: <b style="font-size:1rem">' + esc(grade) + '</b><br>Нажмите флажок на карточке, чтобы засчитать результат.</div>' +
+                '<div class="row"><button class="bp-btn" id="bpClose">Понятно</button></div>';
+            document.getElementById('bpClose').onclick = closeModal;
+        };
+        m.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') document.getElementById('bpOk') && document.getElementById('bpOk').click(); if (ev.key === 'Escape') closeModal(); });
+    }
+
     root.addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-act]'); if (!b) return;
         var act = b.getAttribute('data-act'), key = b.getAttribute('data-key'), t;
+        if (act === 'editnick') { openNickModal(false); return; }
+        if (act === 'rules') { openRulesModal(false); return; }
+        if (!rulesAccepted() || !getNick()) { gate(); return; }
         if (act === 'toggle') {
             t = times[key] = times[key] || { ms: 0 };
-            if (t.start) { t.ms += Date.now() - t.start; t.start = 0; } else { t.start = Date.now(); t.done = false; }
+            if (t.done) { toast('Результат уже засчитан. Чтобы пройти заново, нажмите сброс.'); return; }
+            if (t.start) {                                             // стоп → окно ввода результата из игры
+                t.ms += Date.now() - t.start; t.start = 0; saveTimes(cur.week); tick(); openResultModal(key); return;
+            }
+            t.start = Date.now(); t.entry = null;                      // новый запуск отменяет введённый, но не засчитанный результат
         } else if (act === 'done') {
-            t = times[key] = times[key] || { ms: 0 };
-            if (t.start) { t.ms += Date.now() - t.start; t.start = 0; }
-            t.done = !t.done;
-        } else if (act === 'reset') { delete times[key]; }
+            t = times[key];
+            if (!t || t.start) { toast('Сначала остановите таймер и введите результат из игры'); return; }
+            if (!t.entry) { toast('Сначала введите время и оценку из игры: остановите таймер'); return; }
+            if (t.done) return;
+            t.done = true;
+        } else if (act === 'reset') {
+            if (times[key] && times[key].done && !confirm('Результат уже засчитан. Сбросить его?')) return;
+            delete times[key];
+        }
         else if (act === 'resetall') { if (!confirm('Сбросить все таймеры этой недели?')) return; times = {}; }
         else if (act === 'copy') {
-            var lines = ['BREAKPOINT · неделя ' + (cur.week + 1), 'Вариатор недели: ' + cur.weekly.name, ''];
+            var lines = ['BREAKPOINT · неделя ' + (cur.week + 1) + ' · ' + (getNick() || 'без ника'), 'Еженедельное побочное задание: ' + cur.weekly.name, ''];
             var total = 0;
-            allEntries().forEach(function (e, i) { var ms = elapsed(e.key); total += ms; lines.push((e.big ? 'Генезис' : 'МК ' + (i + 1)) + ' · ' + e.item.trial.name + ' (' + e.item.mapName + '): ' + (ms ? fmt(ms) : '—') + ((times[e.key] && times[e.key].done) ? ' ✅' : '')); });
+            allEntries().forEach(function (e, i) {
+                var ms = elapsed(e.key), tt = times[e.key]; total += ms;
+                lines.push((e.big ? 'Генезис' : 'МК ' + (i + 1)) + ' · ' + e.item.trial.name + ' (' + e.item.mapName + '): ' + (ms ? fmt(ms) : '—') +
+                    ((tt && tt.entry) ? ' · оценка ' + tt.entry.grade + (tt.entry.mismatch ? ' · по таймеру сайта' : '') : '') + ((tt && tt.done) ? ' ✅' : ''));
+            });
             lines.push('', 'Итого: ' + fmt(total));
             var text = lines.join('\n');
             (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Результат скопирован'); }, function () { prompt('Скопируйте результат:', text); });
@@ -344,6 +484,7 @@
     });
 
     render();
+    gate();                                                              // первый заход: правила, затем ник
     setInterval(tick, 500);
     window.Breakpoint = { build: buildWeek, week: weekIndex };           // для проверки в консоли
 })();
