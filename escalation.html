@@ -3965,14 +3965,14 @@ var LOADING_HINTS = [
     "Не торопитесь исследовать незнакомые помещения. Сначала оцените возможные угрозы.",
     "Используйте прибор ночного видения в тёмных зонах, но не забывайте контролировать его заряд.",
     "Иногда самый безопасный путь — не самый короткий. Выбирайте маршрут с учётом расположения противников и препятствий.",
-    "Выполняйте испытания и получайте опыт для дальнейшего развития своего подопытного.",
+    "Выполняйте испытания и получайте опыт для дальнейшего развития своего реагента.",
     "Посещайте аптеку и изучайте доступные препараты. Каждый из них может повлиять на ваш стиль прохождения.",
     "Улучшайте Риги и открывайте новые возможности для более эффективного выполнения заданий.",
     "Подбирайте усиления с учётом особенностей выбранного испытания.",
     "Экспериментируйте с различными комбинациями препаратов и улучшений, чтобы найти подходящий стиль игры.",
     "Не забывайте выполнять дополнительные задачи, если хотите получить больше наград.",
     "Изучайте доступные испытания и постепенно переходите к более сложным уровням.",
-    "Развивайте своего подопытного с учётом командной роли и личных предпочтений.",
+    "Развивайте своего реагента с учётом командной роли и личных предпочтений.",
     "Регулярно проверяйте доступные улучшения и новые возможности развития.",
     "Не ограничивайтесь одним Ригом. Попробуйте разные варианты и оцените их эффективность в различных ситуациях.",
     "Компания Murkoff приветствует вас! Благодарим за участие в программе совершенствования человеческого потенциала.",
@@ -4003,7 +4003,7 @@ var LOADING_HINTS = [
     "Не забывайте пополнять запасы расходуемых предметов.",
     "Изучайте новые возможности развития.",
     "Используйте окружение в своих интересах.",
-    "Следите за состоянием своего подопытного.",
+    "Следите за состоянием своего реагента.",
     "Не пренебрегайте командной координацией.",
     "Каждый найденный предмет может оказаться полезным.",
     "Внимательно изучайте условия испытания.",
@@ -7084,7 +7084,8 @@ function perkCooldownLeft(idx, id) {
     if (u == null) return 0;
     return Math.max(0, u + PERK_COOLDOWN + 1 - escState.perkRound);
 }
-function perkReady(idx, id) { return perkOf(idx).indexOf(id) !== -1 && perkCooldownLeft(idx, id) === 0; }
+function perksEnabled() { return escState.players.length >= 2; }   // перки — только при 2–4 игроках
+function perkReady(idx, id) { return perksEnabled() && perkOf(idx).indexOf(id) !== -1 && perkCooldownLeft(idx, id) === 0; }
 function perkOwners(id) {
     var r = [];
     escState.players.forEach(function(_, i) { if (perkReady(i, id)) r.push(i); });
@@ -7403,7 +7404,7 @@ function renderPerkPicker(root, idx, onDone) {
 function renderEscPerks() {
     perkEnsure();
     var container = document.getElementById('escPerksContent');
-    if (!container) { generateEscResult(); return; }
+    if (!container || !perksEnabled()) { generateEscResult(); return; }
     container.innerHTML = '';
     var idx = -1;
     for (var i = 0; i < escState.players.length; i++) {
@@ -7419,19 +7420,26 @@ function renderEscPerks() {
 
 // выбор перков для игрока, добавленного во время эскалации
 function openCatchUpPerksModal() {
-    var idx = escState.pendingNewPlayer.index;
     var ov = perkEl('div', 'perk-overlay');
     ov.id = 'catchUpModal';
     var box = perkEl('div', 'perk-overlay-box');
     ov.appendChild(box);
     document.body.appendChild(ov);
-    renderPerkPicker(box, idx, function() { ov.remove(); processCatchUpQueue(); });
+    // выбор перков у всех, у кого их ещё нет (например, у первого игрока, когда к нему добавили второго)
+    (function next() {
+        var idx = -1;
+        for (var i = 0; i < escState.players.length; i++) { if (perkOf(i).length < PERK_PICK_COUNT) { idx = i; break; } }
+        if (idx === -1 || !perksEnabled()) { ov.remove(); processCatchUpQueue(); return; }
+        box.innerHTML = '';
+        renderPerkPicker(box, idx, next);
+    })();
 }
 
 // ============================================================
 // ПЕРКИ В БЛОКЕ «УЧАСТНИКИ»
 // ============================================================
 function perkBlockEl(idx) {
+    if (!perksEnabled()) return document.createDocumentFragment();
     var wrap = perkEl('div', 'perk-block');
     wrap.appendChild(perkEl('div', 'perk-block-title', '<i class="fas fa-star"></i> Перки'));
     var row = perkEl('div', 'perk-block-row');
