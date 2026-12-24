@@ -1643,13 +1643,13 @@
         .esc-loading .el-bg.on { opacity:1; }
         .esc-loading::after { content:''; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(0deg, rgba(0,0,0,.92), rgba(0,0,0,0)); pointer-events:none; }
         .esc-loading .el-bottom { position:relative; z-index:2; width:100%; display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding:0 3.5vw 3vh; }
-        .esc-loading .el-left { text-align:right; color:#f2eef8; font-size:1.7rem; font-weight:600; text-shadow:0 2px 8px #000; }
+        .esc-loading .el-left { flex:0 1 auto; min-width:0; max-width:48%; text-align:right; color:#f2eef8; font-size:clamp(1.1rem,1.9vw,1.7rem); font-weight:600; text-shadow:0 2px 8px #000; }
         .esc-loading .el-dots span { opacity:.15; animation:elDot 1.2s infinite; }
         .esc-loading .el-dots span:nth-child(2) { animation-delay:.2s; } .esc-loading .el-dots span:nth-child(3) { animation-delay:.4s; }
-        .esc-loading .el-hint { max-width:46%; text-align:left; color:#f2eef8; font-size:1rem; font-weight:500; line-height:1.45; text-shadow:0 2px 8px #000; }
+        .esc-loading .el-hint { flex:1 1 0; min-width:0; max-width:48%; overflow-wrap:anywhere; text-align:left; color:#f2eef8; font-size:clamp(1rem,1.45vw,1.35rem); font-weight:500; line-height:1.45; text-shadow:0 2px 8px #000; }
         .esc-loading .el-hint b { color:#f1c40f; font-weight:800; letter-spacing:1px; margin-right:6px; }
         @keyframes elDot { 0%, 100% { opacity:.15; } 40% { opacity:1; } }
-        @media (max-width:700px) { .esc-loading .el-bottom { flex-direction:column; align-items:flex-start; gap:10px; } .esc-loading .el-hint { max-width:100%; } .esc-loading .el-left { text-align:left; } }
+        @media (max-width:700px) { .esc-loading .el-bottom { flex-direction:column; align-items:flex-start; gap:10px; } .esc-loading .el-hint, .esc-loading .el-left { max-width:100%; } .esc-loading .el-left { text-align:left; } }
 
         /* ===== КАРТЫ СУДЬБЫ ===== */
         .fate-grid { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; margin:6px 0 18px; }
