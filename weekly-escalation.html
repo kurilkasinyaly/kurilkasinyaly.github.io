@@ -1759,9 +1759,9 @@
         .esc-loading .el-left { flex:0 0 auto; white-space:nowrap; margin-bottom:2.2vh; text-align:right; color:#f2eef8; font-size:clamp(.85rem,1.3vw,1.15rem); font-weight:600; text-shadow:0 2px 8px #000; }
         .esc-loading .el-dots span { opacity:.15; animation:elDot 1.2s infinite; }
         .esc-loading .el-dots span:nth-child(2) { animation-delay:.2s; } .esc-loading .el-dots span:nth-child(3) { animation-delay:.4s; }
-        .esc-loading .el-hint { flex:1 1 0; min-width:0; display:flex; align-items:flex-end; gap:14px; text-align:left; color:#fff; font-family:'Roboto Mono','JetBrains Mono',Consolas,'Courier New',monospace; font-size:clamp(.78rem,1.1vw,.98rem); font-weight:500; line-height:1.5; letter-spacing:.2px; text-shadow:0 2px 8px #000, 0 0 3px #000; }
+        .esc-loading .el-hint { flex:1 1 0; min-width:0; display:flex; align-items:center; gap:14px; text-align:left; color:#fff; font-family:'Roboto Mono','JetBrains Mono',Consolas,'Courier New',monospace; font-size:clamp(.78rem,1.1vw,.98rem); font-weight:500; line-height:1.5; letter-spacing:.2px; text-shadow:0 2px 8px #000, 0 0 3px #000; }
         .esc-loading .el-hint-text { min-width:0; overflow-wrap:anywhere; }
-        .esc-loading .el-hint-img { width:clamp(44px,4.5vw,64px); height:clamp(44px,4.5vw,64px); object-fit:contain; flex-shrink:0; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:4px; }
+        .esc-loading .el-hint-img { width:clamp(44px,4.5vw,64px); height:clamp(44px,4.5vw,64px); object-fit:contain; flex-shrink:0; background:none; border:none; border-radius:0; padding:0; }
         .esc-loading .el-hint b { color:#f1c40f; font-weight:700; letter-spacing:1px; margin-right:6px; }
         @keyframes elDot { 0%, 100% { opacity:.15; } 40% { opacity:1; } }
         @media (max-width:700px) { .esc-loading .el-bottom { flex-direction:column; align-items:flex-start; gap:10px; } .esc-loading .el-hint, .esc-loading .el-left { max-width:100%; white-space:normal; } .esc-loading .el-left { text-align:left; margin-bottom:0; } }
@@ -3383,7 +3383,10 @@ function showFullResult() {
 // ============================================================
 // Картинки лежат в папке loading/: заставка 1.webp … заставка 15.webp
 var LOADING_IMAGES = [];
-for (var li = 1; li <= 15; li++) LOADING_IMAGES.push('loading/заставка ' + li + '.webp');
+var LOADING_EXTS = ['webp', 'jpg', 'jpeg', 'png', 'avif', 'gif'];   // расширения, которые проверяются
+for (var li = 1; li <= 15; li++) LOADING_EXTS.forEach(function(e) { LOADING_IMAGES.push('loading/заставка ' + li + '.' + e); });
+// + фоны из папки images: фон-1, фон-2 … в любом из расширений выше (проверяются до фон-60, подхватываются только существующие)
+for (var fi = 1; fi <= 60; fi++) LOADING_EXTS.forEach(function(e) { LOADING_IMAGES.push('images/фон-' + fi + '.' + e); });
 var LOADING_MIN_MS = 10000, LOADING_MAX_MS = 16000;
 var LOADING_HINTS = [
     {
@@ -3742,7 +3745,10 @@ function loadingGetImages() {
     if (LOADING_IMAGES.length) {                                      // берём только те файлы, которые действительно загрузились
         loadingImagesPromise = Promise.all(LOADING_IMAGES.map(function(path) {
             return new Promise(function(res) { var im = new Image(); im.onload = function() { res(path); }; im.onerror = function() { res(null); }; im.src = encodeURI(path); });
-        })).then(function(r) { return r.filter(Boolean); });
+        })).then(function(r) {
+            var seen = {};   // один и тот же номер в разных расширениях не дублируем
+            return r.filter(Boolean).filter(function(pth) { var k = pth.replace(/\.[^.\/]+$/, ''); if (seen[k]) return false; seen[k] = 1; return true; });
+        });
         return loadingImagesPromise;
     }
     var tests = [];
