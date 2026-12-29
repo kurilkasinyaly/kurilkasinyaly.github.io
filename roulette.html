@@ -7,7 +7,7 @@
     <link rel="icon" href="images/лого.png" type="image/png" sizes="64x64">
     <link rel="shortcut icon" href="images/лого.png" type="image/png">
     <link rel="apple-touch-icon" href="images/лого.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -476,6 +476,7 @@
 
         /* ===== ЧЕЛЛЕНДЖИ ===== */
         .challenges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 1.5rem; }
+        .challenge-card, .challenge-card :not(i) { font-family: 'Roboto Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace; }   /* тот же шрифт, что у подсказок */
         .challenge-card {
             position: relative; overflow: visible;
             background: rgba(12, 10, 18, 0.92);
@@ -501,35 +502,40 @@
         .challenge-card .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
         .challenge-card .ch-num {
             display: flex; align-items: center; gap: 0.6rem;
-            font-family: 'Roboto Mono', 'Courier New', monospace;
-            font-size: 1rem; font-weight: 700; letter-spacing: 3px; color: #b9b3c4; text-transform: uppercase;
+            font-size: 0.95rem; font-weight: 700; letter-spacing: 2px; color: #b9b3c4; text-transform: uppercase;
         }
         .challenge-card .ch-num::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
         .challenge-card .ch-map {
             display: inline-flex; align-items: center; gap: 0.5rem;
             padding: 0.45rem 0.9rem; border-radius: 999px;
             background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-            font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 0.78rem; font-weight: 700; color: #e8e4f0; letter-spacing: 1px; text-transform: uppercase;
+            font-size: 0.75rem; font-weight: 700; color: #e8e4f0; letter-spacing: 1px; text-transform: uppercase;
         }
         .challenge-card .ch-map i { color: #2ecc71; }
-        .challenge-card .ch-title { margin-top: 1rem; font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 1.45rem; font-weight: 700; color: #f4f1fa; line-height: 1.25; }
-        .challenge-card .ch-author { margin-top: 0.3rem; font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 0.85rem; color: #8f889c; }
+        .challenge-card .ch-title { margin-top: 1rem; font-size: 1.2rem; font-weight: 700; color: #f4f1fa; line-height: 1.3; overflow-wrap: anywhere; }
+        .challenge-card .ch-author { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 500; color: #8f889c; }
         .challenge-card .ch-author b { color: #e8e4f0; }
+        .challenge-card .ch-diff { margin-top: 0.35rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; font-weight: 500; color: #8f889c; }
+        .challenge-card .ch-balls { display: inline-flex; gap: 6px; }
+        .challenge-card .ch-ball { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px var(--c); }
+        .challenge-card .ch-ball.off { background: rgba(255,255,255,0.14); box-shadow: none; }
         .modes-section .section-title .ch-timer { margin-left: auto; font-size: 0.95rem; }
-        .challenge-card .ch-vars { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; width: 306px; max-width: 100%; margin: 1.4rem auto 0; }   /* по 4 в строке, строго по центру */
+        .challenge-card .ch-vars { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 1.3rem auto 0; }   /* ряды: ≤5 — один ряд; 6 — 3+3; 7 — 4+3; 8 — 4+4 */
+        .challenge-card .ch-row { display: flex; justify-content: center; gap: 10px; }
         .challenge-card .ch-var {
-            position: relative; width: 63px; height: 63px; border-radius: 10px; cursor: default;
-            background: url('images/вариаторы фон.webp') center/cover no-repeat, rgba(255,255,255,0.05);
+            position: relative; width: 56px; height: 56px; border-radius: 10px; cursor: default; flex-shrink: 0;
+            background: url('images/вариаторы фон.webp') center/125% 125% no-repeat;   /* фон чуть увеличен — без прозрачной каймы по краям */
+            border: none; outline: none;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.5); transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, filter 0.2s ease;
         }
-        .challenge-card .ch-var img { width: 47px; height: 47px; object-fit: contain; filter: drop-shadow(0 0 4px rgba(0,0,0,0.8)); }
-        .challenge-card .ch-var:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(220, 90, 50, 0.3); z-index: 5; }
+        .challenge-card .ch-var img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 4px rgba(0,0,0,0.8)); }
+        .challenge-card .ch-var:hover { transform: translateY(-3px); filter: drop-shadow(0 6px 10px rgba(220, 90, 50, 0.35)); z-index: 5; }
         .challenge-card .ch-var::after {                       /* название появляется при наведении */
             content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 8px);
             transform: translateX(-50%) translateY(4px); width: max-content; max-width: 210px; white-space: normal; text-align: center; line-height: 1.25;
             background: rgba(12,10,18,0.97); border: 1px solid rgba(225,109,72,0.6); color: #ffbc9a;
-            font-size: 0.72rem; font-weight: 700; padding: 0.35rem 0.6rem; border-radius: 8px; letter-spacing: 0.3px;
+            font-size: 0.7rem; font-weight: 700; padding: 0.35rem 0.6rem; border-radius: 8px; letter-spacing: 0.3px;
             opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
         }
         .challenge-card .ch-var:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1748,6 +1754,43 @@ function getVariatorsForLevel(level, mapName, playerCount, trialName) {
     return result;
 }
 
+// ---------- СТРОГАЯ ПРОВЕРКА НАБОРА (правила совместимости — те же, что в эскалации) ----------
+// isVariatorCompatible проверяет вариатор только против уже выбранных, поэтому после генерации набор перепроверяется целиком:
+// каждый вариатор должен быть совместим со ВСЕМИ остальными и с испытанием (trialName), иначе он убирается и заменяется подходящим.
+var STRICT_KEEP = ['Психохирургия', 'Двойные задания'];
+function strictCheckAll(list, trialName, playerCount, level) {
+    var ok = list.slice(), changed = true;
+    while (changed) {
+        changed = false;
+        for (var i = 0; i < ok.length; i++) {
+            var others = ok.filter(function(_, k) { return k !== i; });
+            if (!isVariatorCompatible(ok[i], others, trialName, playerCount, level)) { ok.splice(i, 1); changed = true; break; }
+        }
+    }
+    return ok;
+}
+function strictVariatorSet(list, trialName, playerCount, level, max) {
+    var gates = ['Ворота С Детектором Звука','Дистанционные Ворота','Бесконтактные Ворота','Времянные Ворота','Закрытые Ворота'];
+    var res = strictCheckAll(list, trialName, playerCount, level);
+    if (res.length > max) {            // лишнее убираем с конца, обязательные оставляем
+        for (var k = res.length - 1; k >= 0 && res.length > max; k--) if (STRICT_KEEP.indexOf(res[k].name) === -1) res.splice(k, 1);
+    }
+    var hasSide = res.some(function(v) { return isSideQuestVariator(v.name); });
+    var pool = shuffleArray(allVariatorsData.filter(function(v) {
+        if (isExcludedVariator(v.name) || gates.indexOf(v.name) !== -1) return false;
+        if (res.some(function(x) { return x.name === v.name; })) return false;
+        if (isSideQuestVariator(v.name) && (hasSide || level > 20)) return false;
+        if (STRICT_KEEP.indexOf(v.name) !== -1) return false;
+        if (/^враги сильнее/i.test(v.name)) return false;
+        return true;
+    }));
+    for (var p = 0; p < pool.length && res.length < max; p++) {
+        var cand = res.concat([pool[p]]);
+        if (strictCheckAll(cand, trialName, playerCount, level).length === cand.length) { res.push(pool[p]); if (isSideQuestVariator(pool[p].name)) hasSide = true; }
+    }
+    return res;
+}
+
 // ---------- ЗАДАНИЕ ДНЯ ----------
 // Задание дня одинаково у всех игроков и на всех устройствах: зависит только от номера суточного периода.
 // Смена каждые 24 часа в 19:00 по МСК (16:00 UTC).
@@ -1781,6 +1824,7 @@ function getDailyMission() {
         if (!mapData || !mapData.trials || mapData.trials.length === 0) return null;
         var trial = mapData.trials[Math.floor(Math.random() * mapData.trials.length)];
         var variators = getVariatorsForLevel(DAILY_LEVEL, mapName, DAILY_PLAYER_COUNT, trial.name);
+        variators = strictVariatorSet(variators, trial.name, DAILY_PLAYER_COUNT, DAILY_LEVEL, getMaxVariatorsForLevel(DAILY_LEVEL));
         return { mapName: mapName, mapImage: mapData.image, trial: trial, variators: variators };
     } finally {
         Math.random = origRandom; getVariatorHistory = origGet; saveVariatorHistory = origSave;
@@ -1881,6 +1925,9 @@ var CHALLENGE_AUTHOR = 'Курилка Синьялы';
 var CHALLENGE_ANCHOR = Date.UTC(2026, 11, 22, 16, 0, 0);          // 22.12.2026 19:00 МСК — точка отсчёта 48-часовых периодов
 var CHALLENGE_PERIOD_MS = 48 * 3600 * 1000;
 var CHALLENGE_MIN_VARIATORS = 4, CHALLENGE_MAX_VARIATORS = 8;
+// Сложность 1–5: уровень N = N+3 вариатора. «Уровень эскалации», по которому действуют правила выпадения/совместимости (как в escalation.html):
+var CHALLENGE_RULE_LEVEL = { 4: 4, 5: 6, 6: 16, 7: 21, 8: 21 };
+var CHALLENGE_BALL_COLORS = ['#2ecc71', '#9bd93c', '#f1c40f', '#f39c12', '#e74c3c'];   // от зелёного до красного
 function challengePeriod() { return Math.floor((Date.now() - CHALLENGE_ANCHOR) / CHALLENGE_PERIOD_MS); }
 
 function challengeRng(seedStr) {                                   // детерминированный генератор по id
@@ -1894,7 +1941,7 @@ function challengeRng(seedStr) {                                   // детер
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 }
-function pickChallenges(period) {                                   // 9 разных испытаний на период
+function pickChallenges(period) {                                   // 9 разных испытаний на период, от лёгких к сложным
     var all = [];
     Object.keys(trialsData || {}).forEach(function(mapName) {
         ((trialsData[mapName] || {}).trials || []).forEach(function(t) { all.push({ mapName: mapName, mapImage: trialsData[mapName].image, trial: t }); });
@@ -1902,30 +1949,29 @@ function pickChallenges(period) {                                   // 9 раз�
     var rnd = challengeRng('period' + period);
     for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = all[i]; all[i] = all[j]; all[j] = t; }
     return all.slice(0, CHALLENGE_COUNT).map(function(it, idx) {
-        var id = 'p' + period + '_' + idx, r = challengeRng(id + 'n');
-        it.id = id;
-        it.count = CHALLENGE_MIN_VARIATORS + Math.floor(r() * (CHALLENGE_MAX_VARIATORS - CHALLENGE_MIN_VARIATORS + 1));
+        it.id = 'p' + period + '_' + idx;
+        it.difficulty = Math.min(5, 1 + Math.floor(idx / 2));                  // 1,1,2,2,3,3,4,4,5
+        it.count = it.difficulty + 3;                                          // 4…8 вариаторов
         return it;
-    });
+    }).sort(function(a, b) { return a.difficulty - b.difficulty; });          // сначала лёгкие: меньше сложность и меньше вариаторов
 }
+// Вариаторы — тем же алгоритмом, что и в эскалации (getVariatorsForLevel + правила совместимости с испытанием и друг с другом),
+// только со случайностью из номера периода, чтобы набор был одинаковым у всех игроков.
 function buildChallengeVariators(ch, trialName) {
-    var gates = ['Ворота С Детектором Звука','Дистанционные Ворота','Бесконтактные Ворота','Времянные Ворота','Закрытые Ворота'];
     var count = Math.max(CHALLENGE_MIN_VARIATORS, Math.min(CHALLENGE_MAX_VARIATORS, ch.count || 6));
-    var pool = allVariatorsData.filter(function(v) { return !isExcludedVariator(v.name) && gates.indexOf(v.name) === -1; });
-    var rnd = challengeRng(ch.id);
-    var order = pool.slice();
-    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
-    var queue = [];
-    queue = queue.concat(order);
-    var result = [], sideQuests = 0;
-    for (var k = 0; k < queue.length && result.length < count; k++) {
-        var v = queue[k];
-        if (isSideQuestVariator(v.name) && sideQuests >= 1) continue;          // не больше одного побочного задания
-        if (!isVariatorCompatible(v, result, trialName, DAILY_PLAYER_COUNT, DAILY_LEVEL)) continue;
-        result.push(v); if (isSideQuestVariator(v.name)) sideQuests++;
+    var level = CHALLENGE_RULE_LEVEL[count] || 21;
+    var origRandom = Math.random, origGet = getVariatorHistory, origSave = saveVariatorHistory;
+    Math.random = challengeRng(ch.id);
+    getVariatorHistory = function() { return []; };
+    saveVariatorHistory = function() {};
+    try {
+        var list = getVariatorsForLevel(level, ch.mapName, DAILY_PLAYER_COUNT, trialName);
+        return strictVariatorSet(list, trialName, DAILY_PLAYER_COUNT, level, count);
+    } finally {
+        Math.random = origRandom; getVariatorHistory = origGet; saveVariatorHistory = origSave;
     }
-    return result;
 }
+function challengeRows(n) { return n <= 5 ? [n] : n === 6 ? [3, 3] : n === 7 ? [4, 3] : [4, 4]; }
 function renderChallenges() {
     var grid = document.getElementById('challengesGrid'); if (!grid) return;
     var esc = function(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
@@ -1934,16 +1980,23 @@ function renderChallenges() {
     grid.innerHTML = pickChallenges(period).map(function(ch, idx) {
         var vars = buildChallengeVariators(ch, ch.trial.name);
         var bg = ch.trial.image || ch.mapImage || '';
-        var varsHtml = vars.map(function(v, i) {
-            var pos = i % 4 === 0 ? ' l' : (i % 4 === 3 ? ' r' : '');            // крайние в ряду: подсказка не выходит за блок
-            return '<div class="ch-var' + pos + '" data-name="' + esc(v.name) + '"><img src="' + esc(v.image) + '" alt="' + esc(v.name) + '" onerror="this.style.visibility=\'hidden\'"></div>';
-        }).join('');
+        var rowsHtml = '', pos = 0;
+        challengeRows(vars.length).forEach(function(len) {
+            var row = '';
+            for (var k = 0; k < len; k++, pos++) {
+                var v = vars[pos], cls = len > 1 ? (k === 0 ? ' l' : (k === len - 1 ? ' r' : '')) : '';   // крайние в ряду: подсказка не выходит за блок
+                row += '<div class="ch-var' + cls + '" data-name="' + esc(v.name) + '"><img src="' + esc(v.image) + '" alt="' + esc(v.name) + '" onerror="this.style.visibility=\'hidden\'"></div>';
+            }
+            rowsHtml += '<div class="ch-row">' + row + '</div>';
+        });
+        var balls = CHALLENGE_BALL_COLORS.map(function(c, i) { return '<span class="ch-ball' + (i < ch.difficulty ? '' : ' off') + '" style="--c:' + c + '"></span>'; }).join('');
         return '<div class="challenge-card" style="--ch-bg:url(\'' + esc(bg) + '\')">' +
             '<div class="ch-top"><div class="ch-num">Челлендж №' + (idx + 1) + '</div>' +
             '<div class="ch-map"><i class="fas fa-map"></i>' + esc(ch.mapName) + '</div></div>' +
             '<div class="ch-title">' + esc(ch.trial.name) + '</div>' +
             '<div class="ch-author">Автор: <b>' + CHALLENGE_AUTHOR + '</b></div>' +
-            '<div class="ch-vars">' + varsHtml + '</div></div>';
+            '<div class="ch-diff">Уровень сложности: <span class="ch-balls" title="' + ch.difficulty + ' из 5">' + balls + '</span></div>' +
+            '<div class="ch-vars">' + rowsHtml + '</div></div>';
     }).join('');
 }
 function updateChallengeTimer() {
