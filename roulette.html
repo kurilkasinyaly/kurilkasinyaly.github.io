@@ -512,7 +512,7 @@
             font-size: 0.75rem; font-weight: 700; color: #e8e4f0; letter-spacing: 1px; text-transform: uppercase;
         }
         .challenge-card .ch-map i { color: #2ecc71; }
-        .challenge-card .ch-title { margin-top: 1rem; font-size: 1.2rem; font-weight: 700; color: #f4f1fa; line-height: 1.3; overflow-wrap: anywhere; }
+        .challenge-card .ch-title { margin-top: 1rem; font-size: 1.45rem; font-weight: 700; color: #f4f1fa; line-height: 1.3; overflow-wrap: anywhere; }
         .challenge-card .ch-author { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 500; color: #8f889c; }
         .challenge-card .ch-author b { color: #e8e4f0; }
         .challenge-card .ch-diff { margin-top: 0.35rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; font-weight: 500; color: #8f889c; }
@@ -1241,9 +1241,9 @@ function updateWeeklyTimer() {
     var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
     if (days > 0) {
-        timerText.textContent = days + "ДН. " + hours + "Ч.";
+        timerText.textContent = days + "ДН.";
     } else if (hours > 0) {
-        timerText.textContent = hours + "Ч. " + minutes + "М.";
+        timerText.textContent = hours + "Ч.";
     } else {
         timerText.textContent = "СКОРО";
     }
@@ -2007,7 +2007,7 @@ function updateChallengeTimer() {
     if (grid && String(grid.getAttribute('data-period')) !== String(period)) renderChallenges();   // наступило время смены
     var diff = CHALLENGE_ANCHOR + (period + 1) * CHALLENGE_PERIOD_MS - Date.now();
     var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000);
-    el.textContent = h >= 1 ? h + 'Ч. ' + m + 'М.' : 'СКОРО ОБНОВЛЕНИЕ...';
+    el.textContent = h >= 1 ? h + 'Ч.' : 'СКОРО ОБНОВЛЕНИЕ...';
 }
 (function waitChallenges() {
     if (typeof trialsData === 'undefined' || typeof allVariatorsData === 'undefined') { setTimeout(waitChallenges, 200); return; }
