@@ -603,6 +603,9 @@
         /* Одиночный баннер строго по центру; у прозрачной картинки только свечение по контуру, без рамок и теней-прямоугольников */
         .escalation-rules.single { grid-template-columns: 1fr; justify-items: center; }
         .escalation-rules.single .escalation-rule-card { width: 438px; max-width: 100%; }
+        /* BREAKPOINT: название режима жирным */
+        .escalation-rule-card.glow-only .rule-name { font-weight: 900; font-size: 1.05rem; -webkit-text-stroke: 0.7px #f1c40f; letter-spacing: 2px; }
+        .escalation-rule-card.glow-only .rule-subtitle { font-weight: 800; }
         .escalation-rule-card.glow-only { box-shadow: none; background: transparent; transition: filter 0.3s ease; }
         .escalation-rule-card.glow-only:hover { transform: none; box-shadow: none; filter: drop-shadow(0 0 14px rgba(255, 150, 60, 0.75)) drop-shadow(0 0 28px rgba(220, 90, 50, 0.45)); }
 
@@ -1130,7 +1133,15 @@
             <a href="breakpoint.html" class="escalation-rule-card glow-only">
                 <img class="rule-bg" src="images/баннер breakpoint.webp" alt="">
                 <div class="rule-overlay">
-                <div class="rule-top"></div>
+                <div class="rule-top">
+                    <div class="rule-left">
+                        <!-- Таймер до смены недельного набора BREAKPOINT -->
+                        <div class="weekly-timer-badge">
+                            <img src="images/часы.webp" alt="Время">
+                            <span id="bpTimerText">Загрузка...</span>
+                        </div>
+                    </div>
+                </div>
                 <div class="rule-center-content">
                     <div class="rule-name-box">
                         <div class="rule-name">BREAKPOINT</div>
@@ -1216,7 +1227,8 @@ document.addEventListener('DOMContentLoaded', function() {
 var WEEKLY_RESET_UTC_HOUR = 16;
 function updateWeeklyTimer() {
     var timerText = document.getElementById('weeklyTimerText');
-    if (!timerText) return;
+    var bpText = document.getElementById('bpTimerText');   // BREAKPOINT обновляется в то же время (вторник 19:00 МСК)
+    if (!timerText && !bpText) return;
 
     var now = new Date();
     var targetDay = 2; // Вторник
@@ -1232,7 +1244,8 @@ function updateWeeklyTimer() {
     var diff = targetDate - now;
     
     if (diff <= 0) {
-        timerText.textContent = "СКОРО";
+        if (timerText) timerText.textContent = "СКОРО";
+        if (bpText) bpText.textContent = "СКОРО";
         return;
     }
 
@@ -1240,13 +1253,9 @@ function updateWeeklyTimer() {
     var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-    if (days > 0) {
-        timerText.textContent = days + "ДН.";
-    } else if (hours > 0) {
-        timerText.textContent = hours + "Ч.";
-    } else {
-        timerText.textContent = "СКОРО";
-    }
+    var label = days > 0 ? days + "ДН." : (hours > 0 ? hours + "Ч." : "СКОРО");
+    if (timerText) timerText.textContent = label;
+    if (bpText) bpText.textContent = label;
 }
 
 // ================================================================
