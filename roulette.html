@@ -519,7 +519,7 @@
         .challenge-card .ch-balls { display: inline-flex; gap: 6px; }
         .challenge-card .ch-ball { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px var(--c); }
         .challenge-card .ch-ball.off { background: rgba(255,255,255,0.14); box-shadow: none; }
-        .modes-section .section-title .ch-timer { margin-left: auto; font-size: 0.95rem; }
+        .modes-section .section-title .ch-timer { margin-left: auto; font-size: 1.45rem; }
         .challenge-card .ch-vars { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 1.3rem auto 0; }   /* ряды: ≤5 — один ряд; 6 — 3+3; 7 — 4+3; 8 — 4+4 */
         .challenge-card .ch-row { display: flex; justify-content: center; gap: 14px; }
         .challenge-card .ch-var {
@@ -713,8 +713,8 @@
             font-family: 'Roboto Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace;   /* шрифт как у челленджей */
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
+            gap: 10px;
+            font-size: 1.45rem;
             color: #f1c40f;
             font-weight: 800;
             letter-spacing: 0.5px;
@@ -722,8 +722,8 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
         }
         .weekly-timer-badge img {
-            width: 24px;
-            height: 24px;
+            width: 1.5em;   /* часики масштабируются вместе с текстом */
+            height: 1.5em;
             object-fit: contain;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
         }
@@ -950,8 +950,8 @@
             .escalation-rule-card .rule-subtitle { font-size: 0.5rem; }
             .escalation-rule-card .rule-variator-name { font-size: 0.55rem; }
             .escalation-rule-card .rule-variator-slot { width: 60px; height: 60px; }
-            .weekly-timer-badge { font-size: 0.8rem; gap: 6px; }
-            .weekly-timer-badge img { width: 20px; height: 20px; }
+            .weekly-timer-badge { font-size: 1.05rem; gap: 6px; }
+            .weekly-timer-badge img { width: 1.5em; height: 1.5em; }
             .mission-trial-block .trial-frame { width: 220px; }
             .mission-trial-block .trial-info .trial-name { font-size: 1.3rem; }
             .mission-trial-block .trial-info .trial-desc { font-size: 0.85rem; padding: 0.5rem 0.7rem; }
@@ -1241,9 +1241,9 @@ function updateWeeklyTimer() {
     var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
     if (days > 0) {
-        timerText.textContent = days + " ДН. " + hours + " Ч.";
+        timerText.textContent = days + "ДН. " + hours + "Ч.";
     } else if (hours > 0) {
-        timerText.textContent = hours + " Ч. " + minutes + " М.";
+        timerText.textContent = hours + "Ч. " + minutes + "М.";
     } else {
         timerText.textContent = "СКОРО";
     }
@@ -2007,7 +2007,7 @@ function updateChallengeTimer() {
     if (grid && String(grid.getAttribute('data-period')) !== String(period)) renderChallenges();   // наступило время смены
     var diff = CHALLENGE_ANCHOR + (period + 1) * CHALLENGE_PERIOD_MS - Date.now();
     var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000);
-    el.textContent = h >= 1 ? h + ' Ч. ' + m + ' М.' : 'СКОРО ОБНОВЛЕНИЕ...';
+    el.textContent = h >= 1 ? h + 'Ч. ' + m + 'М.' : 'СКОРО ОБНОВЛЕНИЕ...';
 }
 (function waitChallenges() {
     if (typeof trialsData === 'undefined' || typeof allVariatorsData === 'undefined') { setTimeout(waitChallenges, 200); return; }
