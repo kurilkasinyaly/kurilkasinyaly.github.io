@@ -605,7 +605,9 @@
         .escalation-rules.single .escalation-rule-card { width: 438px; max-width: 100%; }
         /* BREAKPOINT: название режима жирным */
         .escalation-rule-card.glow-only .rule-name { font-weight: 900; font-size: 1.05rem; -webkit-text-stroke: 0.7px #f1c40f; letter-spacing: 2px; }
-        .escalation-rule-card.glow-only .rule-subtitle { font-weight: 800; }
+        /* таймер внутри рамки баннера, на тёмной «плашке» — читается на светлой картинке */
+        .escalation-rule-card.glow-only .rule-top { padding: 0; position: static; min-height: 0; }
+        .escalation-rule-card.glow-only .weekly-timer-badge { position: absolute; top: 15%; left: 9%; z-index: 3; padding: 0; background: none; border: none; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.9); font-size: 1.15rem; }
         .escalation-rule-card.glow-only { box-shadow: none; background: transparent; transition: filter 0.3s ease; }
         .escalation-rule-card.glow-only:hover { transform: none; box-shadow: none; filter: drop-shadow(0 0 14px rgba(255, 150, 60, 0.75)) drop-shadow(0 0 28px rgba(220, 90, 50, 0.45)); }
 
