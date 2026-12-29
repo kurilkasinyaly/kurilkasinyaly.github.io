@@ -3878,6 +3878,7 @@ function showFullResult() {
         rc.classList.add('active');
         rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    if (postPerkStage) setTimeout(runPostPreviewPerks, 450);
 }
 
 function generateEscResultCore() {
@@ -3898,24 +3899,44 @@ function generateEscResultCore() {
 
     document.querySelectorAll('.step-container').forEach(function(el) { el.classList.add('hidden'); });
 
-    // [PERKS] ДЕЛО РАСКРЫТО (смена испытания) -> вариаторы -> перки вариаторов
-    perkPhaseTrial(function() {
-        var map = escState.map, trial = escState.trial;
-        // [MOD] при кооперативе используем актуальный состав
-        var effectiveCount = isCoopMode() ? escState.players.length : 1;
-        escState.variators = getVariatorsForLevel(escState.level, map.name, effectiveCount);
-        escState.replaceLeft = 2;   // 2 попытки замены на каждое испытание
+    // [PERKS] ДЕЛО РАСКРЫТО и БЛЕФ показываются уже на экране испытания — после показа вариаторов и карты (см. runPostPreviewPerks)
+    escState.perkBluff = null;
+    postPerkStage = 'trial';
+    startTrialScreen(d);
+}
 
+// собирает вариаторы для текущего испытания, применяет остальные перки вариаторов и показывает карточку испытания
+function startTrialScreen(d) {
+    var map = escState.map, trial = escState.trial;
+    // [MOD] при кооперативе используем актуальный состав
+    var effectiveCount = isCoopMode() ? escState.players.length : 1;
+    escState.variators = getVariatorsForLevel(escState.level, map.name, effectiveCount);
+    escState.replaceLeft = 2;   // 2 попытки замены на каждое испытание
+    perkPhaseVariators(function() {
+        showPreviewModal(trial.name, map.name, escState.variators, escState.level);
+        prepareFullResult(map.name, map.image, trial, d);
+    });
+}
+
+// после показа вариаторов и карточки: сначала ДЕЛО РАСКРЫТО (смена испытания), затем БЛЕФ
+var postPerkStage = null;
+function runPostPreviewPerks() {
+    if (!postPerkStage) return;
+    if (postPerkStage === 'trial') {
+        postPerkStage = 'bluff';
+        perkPhaseTrial(function(changed) {
+            if (changed) startTrialScreen(getDifficultyByLevel(escState.level));   // новое испытание показываем заново, БЛЕФ — после него
+            else runPostPreviewPerks();
+        });
+    } else if (postPerkStage === 'bluff') {
+        postPerkStage = null;
         perkPhaseVariators(function() {
-            showPreviewModal(trial.name, map.name, escState.variators, escState.level);
-            prepareFullResult(map.name, map.image, trial, d);
-            // [PERKS] БЛЕФ: сразу даём выбрать вариатор в блоке «ВАРИАТОРЫ»
-            if (escState.perkBluff) {
+            if (escState.perkBluff) {   // БЛЕФ: сразу даём выбрать вариатор в блоке «ВАРИАТОРЫ»
                 replaceState.mode = 'bluff'; replaceState.active = true; replaceState.selectedIndex = null;
                 renderResultVariators();
             }
-        });
-    });
+        }, 'bluff');
+    }
 }
 
 
@@ -7848,10 +7869,10 @@ function perkBlockEl(idx) {
 // --- 1. Перед испытанием: ДЕЛО РАСКРЫТО (смена испытания) ---
 function perkPhaseTrial(done) {
     perkEnsure();
-    var declined = {};
+    var declined = {}, changed = false;
     (function loop() {
         var owners = perkOwners('case').filter(function(i) { return !declined[i]; });
-        if (!owners.length || !escState.trial) { done(); return; }
+        if (!owners.length || !escState.trial) { done(changed); return; }
         var idx = owners[0];
         declined[idx] = true;
         perkOfferModal({
@@ -7865,6 +7886,7 @@ function perkPhaseTrial(done) {
                         escState.map = { name: sel.mapName, image: sel.mapImage };
                         escState.trial = sel.trial;
                         perkMarkUsed(idx, 'case');
+                        changed = true;
                         showToast('Новое испытание: «' + sel.trial.name + '»', '#2ecc71');
                     } else {
                         showToast('Не удалось подобрать другое испытание (перк не потрачен)', '#e74c3c');
@@ -7914,7 +7936,7 @@ function perkBluffCancel() {
     showToast('БЛЕФ: вариатор «' + v.name + '» убран', '#2ecc71');
 }
 
-function perkPhaseVariators(done) {
+function perkPhaseVariators(done, mode) {   // mode === 'bluff' — только БЛЕФ, иначе все перки вариаторов, кроме БЛЕФА
     perkEnsure();
     escState.perkBluff = null;
     var declined = {};
@@ -7922,6 +7944,7 @@ function perkPhaseVariators(done) {
         var found = null;
         PERK_VAR_ORDER.forEach(function(pid) {
             if (found) return;
+            if (mode === 'bluff' ? pid !== 'bluff' : pid === 'bluff') return;
             perkOwners(pid).forEach(function(idx) {
                 if (found || declined[idx + ':' + pid]) return;
                 if (pid === 'bluff') {
