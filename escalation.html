@@ -7292,7 +7292,7 @@ function showBreakModal() {
 // ============================================================
 // Картинки перков лежат в папке cards/ и называются так же, как перк: перк-эко-щит.webp и т.д.
 // (пробуются расширения webp / png / jpg). Портреты персонажей: cards/майор-гом.webp, cards/lili.webp ...
-var PERK_COOLDOWN = 1;        // после использования перк недоступен на 1 следующий выбор (перерыв)
+var PERK_COOLDOWN = 3;        // перезарядка перка — в ВЫБОРАХ (перерыв/выбор карты идёт раз в испытание): после использования перк недоступен на 3 следующих выбора
 var PERK_PICK_COUNT = 3;      // сколько перков выбирает участник
 var PERK_IMG_DIR = 'cards/';
 var PERK_IMG_EXT = ['webp'];
@@ -7500,7 +7500,7 @@ function perkMarkUsed(idx, id) {
     if (!escState.perkUse[idx]) escState.perkUse[idx] = {};
     escState.perkUse[idx][id] = escState.perkRound;
     var p = perkById(id);
-    showToast('Перк «' + p.name + '» использован: ' + escState.players[idx] + ' · перезарядка 1 выбор', '#8e44ad');
+    showToast('Перк «' + p.name + '» использован: ' + escState.players[idx] + ' · перезарядка ' + PERK_COOLDOWN + ' ' + (PERK_COOLDOWN === 1 ? 'выбор' : PERK_COOLDOWN < 5 ? 'выбора' : 'выборов'), '#8e44ad');
 }
 function perkParanoiaActive() {
     var p = escState.perkParanoia;
