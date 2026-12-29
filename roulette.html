@@ -520,16 +520,16 @@
         .challenge-card .ch-ball { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px var(--c); }
         .challenge-card .ch-ball.off { background: rgba(255,255,255,0.14); box-shadow: none; }
         .modes-section .section-title .ch-timer { margin-left: auto; font-size: 0.95rem; }
-        .challenge-card .ch-vars { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 1.3rem auto 0; }   /* ряды: ≤5 — один ряд; 6 — 3+3; 7 — 4+3; 8 — 4+4 */
-        .challenge-card .ch-row { display: flex; justify-content: center; gap: 10px; }
+        .challenge-card .ch-vars { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 1.3rem auto 0; }   /* ряды: ≤5 — один ряд; 6 — 3+3; 7 — 4+3; 8 — 4+4 */
+        .challenge-card .ch-row { display: flex; justify-content: center; gap: 14px; }
         .challenge-card .ch-var {
-            position: relative; width: 56px; height: 56px; border-radius: 10px; cursor: default; flex-shrink: 0;
+            position: relative; width: 52px; height: 52px; border-radius: 0; cursor: default; flex-shrink: 0;
             background: url('images/вариаторы фон.webp') center/125% 125% no-repeat;   /* фон чуть увеличен — без прозрачной каймы по краям */
             border: none; outline: none;
             display: flex; align-items: center; justify-content: center;
             transition: transform 0.2s ease, filter 0.2s ease;
         }
-        .challenge-card .ch-var img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 4px rgba(0,0,0,0.8)); }
+        .challenge-card .ch-var img { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 4px rgba(0,0,0,0.8)); }
         .challenge-card .ch-var:hover { transform: translateY(-3px); filter: drop-shadow(0 6px 10px rgba(220, 90, 50, 0.35)); z-index: 5; }
         .challenge-card .ch-var::after {                       /* название появляется при наведении */
             content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 8px);
