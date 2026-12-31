@@ -10,6 +10,7 @@ const allVariatorsData = [
     { name: "Вечная Мерзлота", image: "images/вариатор-вечная-мерзлота.webp", category: "special" },
     { name: "Самое Главное", image: "images/вариатор-самое-главное.webp", category: "special" },
     { name: "Главная Рулетка", image: "images/вариатор-главная-рулетка.webp", category: "special" },
+    { name: "Утечка Химикатов", image: "images/вариатор-утечка-химикатов.webp", category: "special" },
     
     // ===== БОССЫ =====
     { name: "Лиланд Койл", image: "images/вариатор-лиланд-койл.webp", category: "boss" },
