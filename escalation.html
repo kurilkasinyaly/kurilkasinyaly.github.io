@@ -3054,6 +3054,10 @@ function isVariatorCompatible(v, selected, trialName, playerCount, level) {
         }
     }
 
+    var chemBlocked = ['Токсический Шок','Резкое Похолодание','Вечная Мерзлота'];
+    if (name === 'Утечка Химикатов') { for (i = 0; i < chemBlocked.length; i++) if (names.indexOf(chemBlocked[i]) !== -1) return false; }
+    if (chemBlocked.indexOf(name) !== -1) { if (names.indexOf('Утечка Химикатов') !== -1) return false; }
+
     if (name === 'Вечная Мерзлота') {
         if (names.indexOf('Резкое Похолодание') !== -1) return false;
         if (names.indexOf('Токсический Шок') !== -1) return false;
@@ -5347,44 +5351,9 @@ function openCatchUpAmpModal() {
 // МОДАЛКА СБОРА ИНФОРМАЦИИ
 // ============================================================
 // ---------- аватары (папка loading/) ----------
-var AVATAR_PREFIXES = ['аватар ', 'аватар-', 'аватар_', 'аватар', 'avatar ', 'avatar-', 'avatar_', 'avatar'];
-var AVATAR_EXTS = ['webp', 'png', 'jpg', 'jpeg', 'avif', 'gif'];
-var avatarListPromise = null;
-function probeImg(src) {
-    return new Promise(function(res) {
-        var im = new Image();
-        im.onload = function() { res(true); };
-        im.onerror = function() { res(false); };
-        im.src = src;
-    });
-}
-function loadAvatarList() {
-    if (avatarListPromise) return avatarListPromise;
-    avatarListPromise = (async function() {
-        var found = [], pref = null, start = 1;
-        // ищем первый подходящий шаблон имени (аватар 1.webp, avatar-1.png и т.п.)
-        outer: for (var n = 0; n <= 1; n++) {
-            for (var pi = 0; pi < AVATAR_PREFIXES.length; pi++) {
-                for (var ei = 0; ei < AVATAR_EXTS.length; ei++) {
-                    var src = 'loading/' + AVATAR_PREFIXES[pi] + n + '.' + AVATAR_EXTS[ei];
-                    if (await probeImg(src)) { pref = AVATAR_PREFIXES[pi]; start = n; found.push(src); break outer; }
-                }
-            }
-        }
-        if (pref === null) return found;
-        var miss = 0;
-        for (var k = start + 1; k < 80 && miss < 4; k++) {
-            var ok = false;
-            for (var e2 = 0; e2 < AVATAR_EXTS.length; e2++) {
-                var s2 = 'loading/' + pref + k + '.' + AVATAR_EXTS[e2];
-                if (await probeImg(s2)) { found.push(s2); ok = true; break; }
-            }
-            if (ok) miss = 0; else miss++;
-        }
-        return found;
-    })();
-    return avatarListPromise;
-}
+var AVATAR_LIST = [];
+for (var avI = 1; avI <= 33; avI++) AVATAR_LIST.push('loading/аватар ' + avI + '.webp');
+function loadAvatarList() { return Promise.resolve(AVATAR_LIST); }
 var playerAvatars = {};
 function assignAvatars(list) {
     var used = {};
