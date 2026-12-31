@@ -3450,7 +3450,7 @@ function showPreviewModal(trialName, mapName, variators, level) {
     }).join('');
 
     modalContent.innerHTML = `
-        <div style="margin-bottom: 2px;"><span class="preview-label">Эскалационная терапия</span></div>
+        <div style="margin-bottom: 2px;"><span class="preview-label">Еженедельная эскалационная терапия</span></div>
         <div class="preview-level-number">#${level}</div>
         <div class="preview-trial-name">${trialName.toUpperCase()}</div>
         <div class="preview-map-name">${mapName.toUpperCase()}</div>
@@ -5622,7 +5622,7 @@ function doInit() {
 
     if (summaryCopy) {
         summaryCopy.addEventListener('click', function() {
-            var text = 'ЭСКАЛАЦИОННАЯ ТЕРАПИЯ\n';
+            var text = 'ЕЖЕНЕДЕЛЬНАЯ ЭСКАЛАЦИОННАЯ ТЕРАПИЯ\n';
             text += '='.repeat(40) + '\n';
             var sorted = collectedRecords.slice().sort(function(a, b) { return (a.levelNum || 0) - (b.levelNum || 0); });
             var totalSeconds = 0;
