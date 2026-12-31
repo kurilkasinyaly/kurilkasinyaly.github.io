@@ -90,6 +90,8 @@ const variatorsData = [
     { name: "Острое Стекло", image: "images/вариатор-острое-стекло.webp" },
     { name: "Опасные Трубы", image: "images/вариатор-опасные-трубы.webp" },
     { name: "Огнеметы", image: "images/вариатор-огнеметы.webp" },
+    { name: "Ледяные Ловушки", image: "images/вариатор-ледяные-ловушки.webp" },
+    { name: "Огненные Ловушки", image: "images/вариатор-огненные-ловушки.webp" },
     // ПСИХОЗ
     { name: "Бэд Трип", image: "images/вариатор-бэд-трип.webp" },
     { name: "Бэд Трип II", image: "images/вариатор-бэд-трип-2.webp" },
