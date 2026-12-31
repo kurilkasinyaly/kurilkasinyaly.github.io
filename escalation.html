@@ -1144,8 +1144,8 @@
         .res-head { text-align: left; }
         .res-title { font-size: min(2.6vw, 4.6vh); font-weight: 700; letter-spacing: 3px; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 8px #000; }
         .res-trial { font-size: min(1.8vw, 3.2vh); color: #f1c40f; letter-spacing: 2px; text-transform: uppercase; margin-top: .3rem; text-shadow: 0 2px 8px #000; }
-        .res-vars { display: flex; flex-wrap: wrap; gap: min(1.8vw, 3.2vh); margin-top: 1.4vh; }
-        .res-var { width: min(5.73vw, 10.2vh); height: min(5.73vw, 10.2vh); flex-shrink: 0; background-color: transparent; outline: 0; background-position: center, center; background-size: 70% 70%, 100% 100%; background-repeat: no-repeat, no-repeat; border: 0; border-radius: 0; }
+        .res-vars { display: flex; flex-wrap: wrap; gap: min(2.2vw, 3.8vh); margin-top: 1.2vh; }
+        .res-var { width: min(7.4vw, 13.2vh); height: min(7.4vw, 13.2vh); flex-shrink: 0; background-color: transparent; outline: 0; background-position: center, center; background-size: 76% 76%, 100% 100%; background-repeat: no-repeat, no-repeat; border: 0; border-radius: 0; }
         .res-var.noimg { display: flex; align-items: center; justify-content: center; color: #fff; text-shadow: 0 0 4px #000; font-size: .55rem; text-align: center; padding: 2px; word-break: break-word; }
         .res-players { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; gap: min(5vw, 8vh); flex-wrap: nowrap; padding: 0; }
         .res-player { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; width: min(11vw, 20vh); }
@@ -1179,13 +1179,14 @@
         .res-confirm { display: none; position: fixed; inset: 0; z-index: 4300; background: rgba(0,0,0,.82); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
         .res-confirm.active { display: flex; }
         .res-confirm-box { max-width: 520px; width: 100%; text-align: center; background: #0a0a0f; border: 2px solid #c0392b; padding: 2rem 1.8rem; color: #fff; font-family: 'Oswald', sans-serif; box-shadow: 0 0 40px rgba(192,57,43,.45); }
+        .res-lose-list { text-align: left; color: #e8b4a8; font-size: .85rem; line-height: 1.6; margin: 0 0 1.4rem 1.2rem; padding: 0; }
         .res-confirm-skull { font-size: 3rem; color: #c0392b; }
         .res-confirm-box h2 { letter-spacing: 3px; margin: .8rem 0; font-size: 1.3rem; }
         .res-confirm-box p { color: #ccc; font-size: .9rem; line-height: 1.5; margin-bottom: 1.5rem; }
         .res-confirm-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
         @media (max-width: 800px) {
             .res-title { font-size: min(4.6vw, 4vh); } .res-trial { font-size: min(3.6vw, 3vh); }
-            .res-var { width: min(12vw, 9vh); height: min(12vw, 9vh); }
+            .res-var { width: min(14vw, 10vh); height: min(14vw, 10vh); }
             .res-players { gap: 3vw; } .res-player { width: min(20vw, 17vh); }
             .res-nick { font-size: min(3vw, 2.2vh); } .res-grade { width: min(12vw, 9vh); height: min(12vw, 9vh); font-size: min(5vw, 4vh); }
             .res-cell-label { font-size: min(2.4vw, 1.8vh); letter-spacing: 1px; } .res-cell-val, .res-cell-input { font-size: min(6vw, 4.6vh); }
@@ -2279,7 +2280,8 @@
     <div class="res-confirm-box">
         <div class="res-confirm-skull"><i class="fas fa-triangle-exclamation"></i></div>
         <h2>ПОКИНУТЬ ЭСКАЛАЦИЮ?</h2>
-        <p>Если вы обновите страницу или вернётесь к рулетке, весь прогресс эскалации будет потерян.</p>
+        <p>Если вы обновите страницу или вернётесь к рулетке, весь текущий прогресс эскалации будет потерян безвозвратно.</p>
+        <ul class="res-lose-list" id="leaveLoseList"></ul>
         <div class="res-confirm-btns">
             <button class="res-btn res-btn-main" id="leaveStay">ОСТАТЬСЯ</button>
             <button class="res-btn res-btn-death" id="leaveGo">ВСЁ РАВНО УЙТИ</button>
@@ -5681,7 +5683,20 @@ var escLeaveBypass = false, escLeaveAction = null;
 function escProgressActive() {
     return !escLeaveBypass && typeof escState !== 'undefined' && ((escState.players && escState.players.length > 0) || escState.currentStep > 1);
 }
+function fillLeaveList() {
+    var ul = document.getElementById('leaveLoseList'); if (!ul) return;
+    var pts = 0, n = (escState.players || []).length;
+    for (var i = 0; i < n; i++) pts += getPoints(i);
+    var items = [];
+    if (n) items.push('Игроки: ' + escState.players.join(', '));
+    items.push('Пройдено испытаний: ' + collectedRecords.length + (escState.level ? ' (текущее — №' + escState.level + ')' : ''));
+    if (pts) items.push('Набранные очки: ' + pts);
+    items.push('Выбранные перки, карты судьбы, амфы и снаряжение');
+    items.push('Результаты не попадут в таблицу лидеров');
+    ul.innerHTML = items.map(function(t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('');
+}
 function askLeave(action) {
+    fillLeaveList();
     escLeaveAction = action;
     var m = document.getElementById('leaveConfirm'); if (m) m.classList.add('active');
 }
