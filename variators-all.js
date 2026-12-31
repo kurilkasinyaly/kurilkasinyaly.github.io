@@ -102,6 +102,8 @@ const allVariatorsData = [
     { name: "Острое Стекло", image: "images/вариатор-острое-стекло.webp", category: "traps" },
     { name: "Опасные Трубы", image: "images/вариатор-опасные-трубы.webp", category: "traps" },
     { name: "Огнеметы", image: "images/вариатор-огнеметы.webp", category: "traps" },
+    { name: "Ледяные Ловушки", image: "images/вариатор-ледяные-ловушки.webp", category: "traps" },
+    { name: "Огненные Ловушки", image: "images/вариатор-огненные-ловушки.webp", category: "traps" },
     
     // ===== ПСИХОЗ =====
     { name: "Бэд Трип", image: "images/вариатор-бэд-трип.webp", category: "psychosis" },
