@@ -1566,6 +1566,10 @@ function isVariatorCompatible(v, selected, trialName, playerCount, level) {
         }
     }
 
+    var chemBlocked = ['Токсический Шок','Резкое Похолодание','Вечная Мерзлота'];
+    if (name === 'Утечка Химикатов') { for (i = 0; i < chemBlocked.length; i++) if (names.indexOf(chemBlocked[i]) !== -1) return false; }
+    if (chemBlocked.indexOf(name) !== -1) { if (names.indexOf('Утечка Химикатов') !== -1) return false; }
+
     if (name === 'Вечная Мерзлота') {
         if (names.indexOf('Резкое Похолодание') !== -1) return false;
         if (names.indexOf('Токсический Шок') !== -1) return false;
