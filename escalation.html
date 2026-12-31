@@ -7,7 +7,7 @@
     <link rel="icon" href="images/лого.png" type="image/png" sizes="64x64">
     <link rel="shortcut icon" href="images/лого.png" type="image/png">
     <link rel="apple-touch-icon" href="images/лого.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1130,6 +1130,61 @@
         /* ============================================================
            МОДАЛКА СБОРА ИНФОРМАЦИИ
            ============================================================ */
+
+        /* ===== ЭКРАН СБОРА ИНФОРМАЦИИ (итоги испытания) ===== */
+        .res-screen {
+            display: none; position: fixed; inset: 0; z-index: 1700;
+            background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.6)), url('images/эскалация итоги.webp') center/cover no-repeat, #0a0a0f;
+            overflow-y: auto; color: #fff; font-family: 'Oswald', 'Bebas Neue', 'Arial Narrow', sans-serif;
+        }
+        .res-screen.active { display: block; }
+        .res-close { position: fixed; top: 14px; right: 18px; z-index: 2; background: none; border: 0; color: #ccc; font-size: 2rem; cursor: pointer; line-height: 1; }
+        .res-close:hover { color: #fff; }
+        .res-wrap { min-height: 100%; display: flex; flex-direction: column; padding: 3vh 4vw 3vh; gap: 2.2vh; box-sizing: border-box; }
+        .res-head { text-align: left; }
+        .res-title { font-size: clamp(1.3rem, 2.8vw, 2.3rem); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 2px 8px #000; }
+        .res-trial { font-size: clamp(1rem, 1.8vw, 1.5rem); color: #f1c40f; letter-spacing: 2px; text-transform: uppercase; margin-top: .3rem; text-shadow: 0 2px 8px #000; }
+        .res-vars { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 1.2rem; }
+        .res-var { width: clamp(70px, 8vw, 118px); height: clamp(70px, 8vw, 118px); background: rgba(0,0,0,.45) center/125% 125% no-repeat; border: 0; border-radius: 0; }
+        .res-var.noimg { display: flex; align-items: center; justify-content: center; font-size: .55rem; text-align: center; padding: 2px; word-break: break-word; }
+        .res-players { flex: 1; display: flex; justify-content: center; align-items: center; gap: clamp(16px, 5vw, 80px); flex-wrap: wrap; padding: 1vh 0; }
+        .res-player { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; width: clamp(100px, 11vw, 150px); }
+        .res-avatar { width: 100%; aspect-ratio: 1/1; background: rgba(0,0,0,.4) center/cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: rgba(255,255,255,.35); box-shadow: 0 6px 24px rgba(0,0,0,.6); }
+        .res-nick { font-weight: 700; letter-spacing: 2px; font-size: clamp(.9rem, 1.4vw, 1.25rem); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 8px #000; text-transform: uppercase; }
+        .res-grade { position: relative; width: clamp(64px, 7vw, 96px); height: clamp(64px, 7vw, 96px); border: 2px solid rgba(255,255,255,.55); background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 700; color: #fff; }
+        .res-grade.chosen { border-color: #f1c40f; color: #f1c40f; }
+        .res-grade select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+        .res-grade select option { color: #000; }
+        .res-table { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid rgba(255,255,255,.55); background: rgba(0,0,0,.55); max-width: 1100px; width: 100%; margin: 0 auto; }
+        .res-cell { padding: 1rem 1.2rem 1.2rem; text-align: center; border-right: 2px solid rgba(255,255,255,.55); display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+        .res-cell:last-child { border-right: 0; }
+        .res-cell-label { font-size: clamp(.7rem, 1.1vw, .95rem); letter-spacing: 2px; color: #ddd; }
+        .res-cell-val { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; color: #f1c40f; min-height: 1.3em; }
+        .res-cell-input { width: 100%; max-width: 200px; background: transparent; border: 0; border-bottom: 2px solid rgba(255,255,255,.4); color: #fff; font-family: inherit; font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; text-align: center; outline: none; padding: 0; }
+        .res-cell-input:focus { border-bottom-color: #f1c40f; }
+        .res-cell-input.input-error { border-bottom-color: #e74c3c; }
+        .res-cell-input.input-valid { border-bottom-color: #2ecc71; }
+        .res-cell-select { appearance: none; -webkit-appearance: none; cursor: pointer; text-align-last: center; }
+        .res-cell-select option { color: #000; font-size: 1rem; }
+        .res-cell-hint { font-size: .68rem; color: #aaa; min-height: 1em; }
+        .res-cell-hint.error { color: #e74c3c; } .res-cell-hint.valid { color: #2ecc71; }
+        .res-actions { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+        .res-btn { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: rgba(0,0,0,.6); color: #fff; border: 2px solid rgba(255,255,255,.55); padding: .9rem 1.8rem; font-size: clamp(.75rem, 1.1vw, .95rem); cursor: pointer; transition: all .2s; }
+        .res-btn:hover:not(:disabled) { background: rgba(255,255,255,.15); }
+        .res-btn:disabled { opacity: .4; cursor: not-allowed; }
+        .res-btn-main { border-color: #f1c40f; color: #f1c40f; }
+        .res-btn-main:hover:not(:disabled) { background: #f1c40f; color: #000; }
+        .res-btn-death { border-color: #c0392b; color: #ff6b5b; }
+        .res-btn-death:hover:not(:disabled) { background: #c0392b; color: #fff; }
+        .res-confirm { display: none; position: fixed; inset: 0; z-index: 4300; background: rgba(0,0,0,.82); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+        .res-confirm.active { display: flex; }
+        .res-confirm-box { max-width: 520px; width: 100%; text-align: center; background: #0a0a0f; border: 2px solid #c0392b; padding: 2rem 1.8rem; color: #fff; font-family: 'Oswald', sans-serif; box-shadow: 0 0 40px rgba(192,57,43,.45); }
+        .res-confirm-skull { font-size: 3rem; color: #c0392b; }
+        .res-confirm-box h2 { letter-spacing: 3px; margin: .8rem 0; font-size: 1.3rem; }
+        .res-confirm-box p { color: #ccc; font-size: .9rem; line-height: 1.5; margin-bottom: 1.5rem; }
+        .res-confirm-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        @media (max-width: 700px) { .res-table { grid-template-columns: 1fr; } .res-cell { border-right: 0; border-bottom: 2px solid rgba(255,255,255,.55); } .res-cell:last-child { border-bottom: 0; } }
+
         .info-modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/фон сбор-таблица.webp') center/cover no-repeat;
@@ -2177,51 +2232,50 @@
 </div>
 
 <!-- ====== МОДАЛКА СБОРА ИНФОРМАЦИИ ====== -->
-<div class="info-modal-overlay" id="infoModal">
-    <div class="info-modal">
-        <div class="info-modal-header">
-            <h2><i class="fas fa-clipboard-list"></i> Сбор информации об испытании</h2>
-            <button class="info-modal-close" id="infoModalClose">&times;</button>
+<div class="res-screen" id="infoModal">
+    <button class="res-close" id="infoModalClose" title="Закрыть">&times;</button>
+    <div class="res-wrap">
+        <div class="res-head">
+            <div class="res-title">ИСПЫТАНИЕ ЭСКАЛАЦИИ №<span id="infoLevelNum">1</span></div>
+            <div class="res-trial" id="infoTrialInput">—</div>
+            <div class="res-vars" id="infoVariatorList"></div>
         </div>
 
-        <div class="info-form-grid">
-            <div class="info-form-group">
-                <label><i class="fas fa-hashtag"></i> Номер эскалации</label>
-                <input type="text" id="infoLevelNum" class="readonly-field" readonly>
-            </div>
+        <div class="res-players" id="infoGradesRow"></div>
 
-            <div class="info-form-group">
-                <label><i class="fas fa-clock"></i> Время прохождения</label>
-                <input type="text" id="infoTime" placeholder="ММ:СС, например 02:46" maxlength="5" inputmode="numeric" autocomplete="off">
-                <div class="info-form-hint" id="infoTimeHint">Введите время в формате ММ:СС (например 02:46)</div>
+        <div class="res-table">
+            <div class="res-cell">
+                <div class="res-cell-label">ОЦЕНКА ГРУППЫ</div>
+                <div class="res-cell-val" id="infoGroupGrade">—</div>
             </div>
-
-            <div class="info-form-group full-width" id="infoDefibRow" style="display:none;">
-                <label style="cursor:pointer; display:flex; align-items:center; gap:8px;"><input type="checkbox" id="infoDefibChk"> <i class="fas fa-heartbeat"></i> Все участники проиграли испытание</label>
-                <div class="info-form-hint">Доступен перк «ДЕФИБРИЛЛЯТОР»: можно вернуться в испытание ещё раз</div>
+            <div class="res-cell">
+                <div class="res-cell-label">ВРЕМЯ ВЫПОЛНЕНИЯ</div>
+                <input type="text" id="infoTime" class="res-cell-input" placeholder="00:00" maxlength="5" inputmode="numeric" autocomplete="off">
+                <div class="res-cell-hint" id="infoTimeHint">Вводите только цифры</div>
             </div>
-
-            <div class="info-form-group full-width" id="infoGradesGroup">
-                <label><i class="fas fa-star"></i> Оценки игроков</label>
-                <div class="info-grades-row" id="infoGradesRow"></div>
-            </div>
-
-            <div class="info-form-group full-width">
-                <label><i class="fas fa-map"></i> Испытание</label>
-                <input type="text" id="infoTrialInput" class="readonly-field" readonly>
+            <div class="res-cell">
+                <div class="res-cell-label">СМЕРТИ</div>
+                <select id="infoDeaths" class="res-cell-input res-cell-select"></select>
             </div>
         </div>
 
-        <div class="info-form-group full-width" style="margin-bottom: 1.2rem;">
-            <label><i class="fas fa-tags"></i> Вариаторы (определены автоматически)</label>
-            <div class="readonly-variators" id="infoVariatorList">
-                <div class="readonly-variators-empty">Загрузка...</div>
-            </div>
+        <div class="res-actions">
+            <button class="res-btn res-btn-death" id="infoModalDeath">СМЕРТЬ</button>
+            <button class="res-btn" id="infoModalCancel">ОТМЕНА</button>
+            <button class="res-btn res-btn-main" id="infoModalSave" disabled>СОХРАНИТЬ И ПРОДОЛЖИТЬ</button>
         </div>
+    </div>
+</div>
 
-        <div class="info-modal-actions">
-            <button class="btn-secondary" id="infoModalCancel">Отмена</button>
-            <button class="btn-primary" id="infoModalSave" disabled>Сохранить и продолжить →</button>
+<!-- Подтверждение: эскалация окончена -->
+<div class="res-confirm" id="failConfirm">
+    <div class="res-confirm-box">
+        <div class="res-confirm-skull"><i class="fas fa-skull-crossbones"></i></div>
+        <h2>ЭСКАЛАЦИЯ ОКОНЧЕНА?</h2>
+        <p>Все участники потерпели неудачу. Результаты будут отправлены в таблицу лидеров, а эскалация закроется.</p>
+        <div class="res-confirm-btns">
+            <button class="res-btn" id="failConfirmNo">ОТМЕНА</button>
+            <button class="res-btn res-btn-death" id="failConfirmYes">ДА, ЭСКАЛАЦИЯ ОКОНЧЕНА</button>
         </div>
     </div>
 </div>
@@ -2251,6 +2305,7 @@
             <div class="stats" id="summaryStats"></div>
             <div class="summary-actions">
                 <button class="btn-copy" id="summaryCopy"><i class="fas fa-copy"></i> Скопировать</button>
+                <button class="btn-copy" id="summaryCancelBtn" style="display:none;">ОТМЕНА</button>
                 <button class="btn-close" id="summaryCloseBtn">Закрыть</button>
             </div>
         </div>
@@ -5269,46 +5324,118 @@ function openCatchUpAmpModal() {
 // ============================================================
 // МОДАЛКА СБОРА ИНФОРМАЦИИ
 // ============================================================
+// ---------- аватары (папка loading/) ----------
+var AVATAR_PREFIXES = ['аватар ', 'аватар-', 'аватар_', 'аватар', 'avatar ', 'avatar-', 'avatar_', 'avatar'];
+var AVATAR_EXTS = ['webp', 'png', 'jpg', 'jpeg', 'avif', 'gif'];
+var avatarListPromise = null;
+function probeImg(src) {
+    return new Promise(function(res) {
+        var im = new Image();
+        im.onload = function() { res(true); };
+        im.onerror = function() { res(false); };
+        im.src = src;
+    });
+}
+function loadAvatarList() {
+    if (avatarListPromise) return avatarListPromise;
+    avatarListPromise = (async function() {
+        var found = [], pref = null, start = 1;
+        // ищем первый подходящий шаблон имени (аватар 1.webp, avatar-1.png и т.п.)
+        outer: for (var n = 0; n <= 1; n++) {
+            for (var pi = 0; pi < AVATAR_PREFIXES.length; pi++) {
+                for (var ei = 0; ei < AVATAR_EXTS.length; ei++) {
+                    var src = 'loading/' + AVATAR_PREFIXES[pi] + n + '.' + AVATAR_EXTS[ei];
+                    if (await probeImg(src)) { pref = AVATAR_PREFIXES[pi]; start = n; found.push(src); break outer; }
+                }
+            }
+        }
+        if (pref === null) return found;
+        var miss = 0;
+        for (var k = start + 1; k < 80 && miss < 4; k++) {
+            var ok = false;
+            for (var e2 = 0; e2 < AVATAR_EXTS.length; e2++) {
+                var s2 = 'loading/' + pref + k + '.' + AVATAR_EXTS[e2];
+                if (await probeImg(s2)) { found.push(s2); ok = true; break; }
+            }
+            if (ok) miss = 0; else miss++;
+        }
+        return found;
+    })();
+    return avatarListPromise;
+}
+var playerAvatars = {};
+function assignAvatars(list) {
+    var used = {};
+    Object.keys(playerAvatars).forEach(function(k) { used[playerAvatars[k]] = 1; });
+    escState.players.forEach(function(nick) {
+        if (playerAvatars[nick] || !list.length) return;
+        var free = list.filter(function(x) { return !used[x]; });
+        var pool = free.length ? free : list;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        playerAvatars[nick] = pick; used[pick] = 1;
+    });
+}
+
+function groupGradeFrom() {
+    if (!infoGradesComplete()) return null;
+    var sum = 0, n = escState.players.length;
+    escState.players.forEach(function(_, i) { sum += GRADE_POINTS[infoFormState.grades[i]] || 0; });
+    var avg = sum / n, best = GRADES[0], bd = Infinity;
+    GRADES.forEach(function(g) { var d = Math.abs(GRADE_POINTS[g] - avg); if (d < bd) { bd = d; best = g; } });
+    return best;
+}
+function updateGroupGrade() {
+    var el = document.getElementById('infoGroupGrade');
+    var g = groupGradeFrom();
+    infoFormState.groupGrade = g;
+    if (el) el.textContent = g || '—';
+}
+
 function openInfoModal() {
     var modal = document.getElementById('infoModal');
     if (!modal) return;
 
-    infoFormState = { grades: {}, levelNum: escState.level, trialName: null, trialObj: null, variatorNames: [], time: '' };
+    infoFormState = { grades: {}, levelNum: escState.level, trialName: null, trialObj: null, variatorNames: [], time: '', deaths: 0 };
 
-    var levelInput = document.getElementById('infoLevelNum');
-    levelInput.value = escState.level;
+    document.getElementById('infoLevelNum').textContent = escState.level;
 
     var timeInput = document.getElementById('infoTime');
     timeInput.value = '';
     timeInput.classList.remove('input-error', 'input-valid');
-
     var timeHint = document.getElementById('infoTimeHint');
-    timeHint.textContent = 'Введите время в формате ММ:СС (например 02:46)';
-    timeHint.className = 'info-form-hint';
+    timeHint.textContent = 'Вводите только цифры';
+    timeHint.className = 'res-cell-hint';
+
+    var dsel = document.getElementById('infoDeaths');
+    if (dsel && !dsel.options.length) {
+        for (var d = 0; d <= 9; d++) { var o = document.createElement('option'); o.value = d; o.textContent = d === 0 ? '—' : d; dsel.appendChild(o); }
+    }
+    if (dsel) dsel.value = '0';
 
     var trialInput = document.getElementById('infoTrialInput');
     if (escState.trial && escState.trial.name) {
-        trialInput.value = escState.trial.name;
+        trialInput.textContent = escState.trial.name;
         infoFormState.trialName = escState.trial.name;
         infoFormState.trialObj = escState.trial;
     } else {
-        trialInput.value = '—';
+        trialInput.textContent = '—';
     }
 
     var preselected = [];
-    if (escState.variators && escState.variators.length > 0) {
-        escState.variators.forEach(function(v) {
-            if (v && v.name) preselected.push(v.name);
-        });
-    }
+    (escState.variators || []).forEach(function(v) { if (v && v.name) preselected.push(v.name); });
     infoFormState.variatorNames = preselected.slice();
 
     renderGradeInputs();
     renderReadonlyVariators();
+    updateGroupGrade();
     updateInfoModalSaveButton();
-    perkSetupInfoModal();   // [PERKS]
 
     modal.classList.add('active');
+    modal.scrollTop = 0;
+    loadAvatarList().then(function(list) {
+        assignAvatars(list);
+        renderGradeInputs(true);
+    });
 }
 
 function closeInfoModal() {
@@ -5316,32 +5443,38 @@ function closeInfoModal() {
     if (modal) modal.classList.remove('active');
 }
 
-// Ряд оценок: сверху ники игроков (1–4), под ними выпадающие списки оценок
-function renderGradeInputs() {
+// Игроки: аватар, ник, квадрат с индивидуальной оценкой
+function renderGradeInputs(keep) {
     var row = document.getElementById('infoGradesRow');
     if (!row) return;
-    var n = Math.max(1, Math.min(4, escState.players.length));
-    row.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
     row.innerHTML = '';
-    escState.players.forEach(function(nick) {
-        var d = document.createElement('div');
-        d.className = 'info-grade-nick';
-        d.title = nick;
-        d.textContent = nick;
-        row.appendChild(d);
-    });
     escState.players.forEach(function(nick, i) {
+        var box = document.createElement('div');
+        box.className = 'res-player';
+        var av = document.createElement('div');
+        av.className = 'res-avatar';
+        if (playerAvatars[nick]) av.style.backgroundImage = "url('" + playerAvatars[nick] + "')";
+        else av.innerHTML = '<i class="fas fa-user"></i>';
+        var nk = document.createElement('div');
+        nk.className = 'res-nick'; nk.title = nick; nk.textContent = nick;
+        var gr = document.createElement('div');
+        gr.className = 'res-grade';
+        var cur = infoFormState.grades[i];
+        gr.textContent = cur || '?';
+        if (cur) gr.classList.add('chosen');
         var sel = document.createElement('select');
-        sel.className = 'info-grade-select';
         sel.setAttribute('aria-label', 'Оценка: ' + nick);
-        sel.innerHTML = '<option value="" disabled selected>Оценка</option>' +
-            GRADES.map(function(g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
+        sel.innerHTML = '<option value="" disabled' + (cur ? '' : ' selected') + '>Оценка</option>' +
+            GRADES.map(function(g) { return '<option value="' + g + '"' + (g === cur ? ' selected' : '') + '>' + g + '</option>'; }).join('');
         sel.addEventListener('change', function() {
             infoFormState.grades[i] = sel.value;
-            sel.classList.add('chosen');
+            gr.textContent = sel.value; gr.classList.add('chosen');
+            updateGroupGrade();
             updateInfoModalSaveButton();
         });
-        row.appendChild(sel);
+        gr.appendChild(sel);
+        box.appendChild(av); box.appendChild(nk); box.appendChild(gr);
+        row.appendChild(box);
     });
 }
 
@@ -5372,26 +5505,18 @@ function renderReadonlyVariators() {
     var container = document.getElementById('infoVariatorList');
     if (!container) return;
     container.innerHTML = '';
-
-    if (!infoFormState.variatorNames || infoFormState.variatorNames.length === 0) {
-        container.innerHTML = '<div class="readonly-variators-empty">Нет вариаторов</div>';
-        return;
-    }
-
-    infoFormState.variatorNames.forEach(function(vName) {
-        var vObj = typeof allVariatorsData !== 'undefined'
-            ? allVariatorsData.find(function(x) { return x.name === vName; })
-            : null;
-
-        var item = document.createElement('div');
-        item.className = 'readonly-variator-item';
-
-        var imgSrc = vObj && vObj.image ? vObj.image : '';
-        item.innerHTML = `
-            ${imgSrc ? `<img src="${imgSrc}" onerror="this.style.display='none'" alt="">` : ''}
-            <span>${vName}</span>
-        `;
-        container.appendChild(item);
+    (infoFormState.variatorNames || []).forEach(function(vName) {
+        var vObj = typeof allVariatorsData !== 'undefined' ? allVariatorsData.find(function(x) { return x.name === vName; }) : null;
+        var it = document.createElement('div');
+        it.className = 'res-var';
+        it.title = vName;
+        if (vObj && vObj.image) {
+            it.style.backgroundImage = "url('" + vObj.image + "')";
+            var t = new Image();
+            t.onerror = function() { it.style.backgroundImage = ''; it.classList.add('noimg'); it.textContent = vName; };
+            t.src = vObj.image;
+        } else { it.classList.add('noimg'); it.textContent = vName; }
+        container.appendChild(it);
     });
 }
 
@@ -5530,14 +5655,20 @@ function buildSummaryTable() {
     }
 }
 
+var summaryFinalMode = false, summaryFinalConfirmed = false;
 function openSummaryModal() {
     var modal = document.getElementById('summaryModal');
     if (!modal) return;
     buildSummaryTable();
+    var cb = document.getElementById('summaryCloseBtn'), cn = document.getElementById('summaryCancelBtn');
+    if (cb) cb.textContent = summaryFinalMode ? 'ПРОДОЛЖИТЬ' : 'Закрыть';
+    if (cn) cn.style.display = summaryFinalMode ? '' : 'none';
+    summaryFinalConfirmed = false;
     modal.classList.add('active');
 }
 
 function closeSummaryModal() {
+    summaryFinalMode = false;
     var modal = document.getElementById('summaryModal');
     if (modal) modal.classList.remove('active');
 }
@@ -8381,22 +8512,22 @@ function doInit() {
 
             if (formatted.length === 0) {
                 this.classList.remove('input-error', 'input-valid');
-                timeHint.textContent = 'Введите время в формате ММ:СС (например 02:46)';
-                timeHint.className = 'info-form-hint';
+                timeHint.textContent = 'Вводите только цифры';
+                timeHint.className = 'res-cell-hint';
             } else if (isValid) {
                 this.classList.remove('input-error');
                 this.classList.add('input-valid');
-                timeHint.textContent = '✓ Формат корректен';
-                timeHint.className = 'info-form-hint valid';
+                timeHint.textContent = '✓';
+                timeHint.className = 'res-cell-hint valid';
             } else {
                 this.classList.remove('input-valid');
                 this.classList.add('input-error');
                 if (formatted.length < 5) {
-                    timeHint.textContent = 'Введите время полностью: ММ:СС (например 02:46)';
+                    timeHint.textContent = 'Введите 4 цифры, например 0246';
                 } else {
                     timeHint.textContent = 'Неверное время (секунды 00–59, минуты 00–99)';
                 }
-                timeHint.className = 'info-form-hint error';
+                timeHint.className = 'res-cell-hint error';
             }
 
             updateInfoModalSaveButton();
@@ -8419,32 +8550,19 @@ function doInit() {
         });
     }
 
+    var infoDeaths = document.getElementById('infoDeaths');
+    if (infoDeaths) infoDeaths.addEventListener('change', function() { infoFormState.deaths = parseInt(this.value, 10) || 0; });
+
     if (infoModalSave) {
         infoModalSave.addEventListener('click', function() {
             if (!isValidTimeFormat(infoFormState.time)) {
-                alert('Пожалуйста, введите корректное время в формате ММ:СС (например 02:46)');
+                alert('Введите время прохождения: 4 цифры (например 0246).');
                 return;
             }
             if (!infoGradesComplete()) {
                 alert('Выберите оценку для каждого игрока.');
                 return;
             }
-            // [PERKS] ДЕФИБРИЛЛЯТОР: все участники проиграли
-            var defibChk = document.getElementById('infoDefibChk');
-            if (defibChk && defibChk.checked && !infoFormState._defibAsked) {
-                infoFormState._defibAsked = true;
-                perkOfferDefib(function(used) {
-                    if (used) {
-                        infoFormState._defibAsked = false;
-                        closeInfoModal();
-                        showToast('ДЕФИБРИЛЛЯТОР: испытание проходится ещё раз', '#8e44ad');
-                    } else {
-                        infoModalSave.click();
-                    }
-                });
-                return;
-            }
-            infoFormState._defibAsked = false;
             var pointsParts = awardTrialPoints();
 
             var record = {
@@ -8453,6 +8571,8 @@ function doInit() {
                 trialObj: infoFormState.trialObj,
                 variators: infoFormState.variatorNames.slice(),
                 time: infoFormState.time,
+                deaths: infoFormState.deaths || 0,
+                groupGrade: infoFormState.groupGrade || null,
                 mapImage: escState.map ? escState.map.image : null,
                 timestamp: Date.now()
             };
@@ -8462,12 +8582,43 @@ function doInit() {
 
             escState.level++;
             updateLevelCounter();
-
             escState.currentEquipPlayerIndex = 0;
-
             showBreakModal();
         });
     }
+
+    // СМЕРТЬ: все участники проиграли
+    var infoDeath = document.getElementById('infoModalDeath');
+    function finishEscalationScreen() {
+        closeInfoModal();
+        summaryFinalMode = true;
+        openSummaryModal();
+    }
+    if (infoDeath) {
+        infoDeath.addEventListener('click', function() {
+            if (typeof perkOwners === 'function' && perkOwners('defib').length) {
+                perkOfferDefib(function(used) {
+                    if (used) {
+                        closeInfoModal();
+                        showToast('ДЕФИБРИЛЛЯТОР: испытание проходится ещё раз', '#8e44ad');
+                    } else finishEscalationScreen();
+                });
+            } else finishEscalationScreen();
+        });
+    }
+    var failNo = document.getElementById('failConfirmNo'), failYes = document.getElementById('failConfirmYes');
+    if (failNo) failNo.addEventListener('click', function() { document.getElementById('failConfirm').classList.remove('active'); });
+    if (failYes) failYes.addEventListener('click', function() {
+        document.getElementById('failConfirm').classList.remove('active');
+        summaryFinalConfirmed = true;
+        document.getElementById('summaryCloseBtn').click();
+    });
+    var summaryCancelBtn = document.getElementById('summaryCancelBtn');
+    if (summaryCancelBtn) summaryCancelBtn.addEventListener('click', function() {
+        summaryFinalMode = false;
+        closeSummaryModal();
+        document.getElementById('infoModal').classList.add('active');
+    });
 
     var summaryClose = document.getElementById('summaryClose');
     var summaryCloseBtn = document.getElementById('summaryCloseBtn');
@@ -8478,6 +8629,10 @@ function doInit() {
     // ==== ИСПРАВЛЕНО: Сохранение в БД и выход ====
     if (summaryCloseBtn) {
         summaryCloseBtn.addEventListener('click', async function() {
+            if (summaryFinalMode && !summaryFinalConfirmed) {
+                document.getElementById('failConfirm').classList.add('active');
+                return;
+            }
             summaryCloseBtn.disabled = true;
             summaryCloseBtn.textContent = 'Сохранение...';
 
